@@ -1,0 +1,10 @@
+node_modules/
+.next/
+out/
+extension/dist/
+*.zip
+.env
+.env*.local
+*.tsbuildinfo
+next-env.d.ts
+.vercel

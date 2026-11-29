@@ -1,0 +1,100 @@
+import { describe, expect, it } from "vitest";
+import { evaluateHeuristics } from "./heuristics";
+import { imageFindings, pickSearchPhrase, withoutOwnListing } from "./matches";
+import { runCheck } from "./run-check";
+import { scoreFindings } from "./scoring";
+import type { AdSnapshot } from "./types";
+
+const base: AdSnapshot = {
+  platform: "kleinanzeigen",
+  url: "https://www.kleinanzeigen.de/s-anzeige/rennrad/2912345678-217-1234",
+  adId: "2912345678",
+  title: "Rennrad Carbon 56",
+  price: 900,
+  description: "Gut gepflegtes Rennrad, wurde nur bei schönem Wetter gefahren und immer trocken gelagert. Abholung in Köln.",
+  imageUrls: ["https://img.kleinanzeigen.de/api/v1/prod-ads/images/aa/aa11?rule=$_59.AUTO"],
+  seller: { name: "Eva", activeSince: "2018-05-01", isCommercial: false },
+  shippingOnly: false,
+};
+const today = new Date("2026-11-29T12:00:00Z");
+const codes = (ad: AdSnapshot) => evaluateHeuristics(ad, today).map((f) => f.code).sort();
+
+describe("heuristics", () => {
+  it("a normal listing has no findings", () => {
+    expect(codes(base)).toEqual([]);
+  });
+
+  it("detects the classic scam mix", () => {
+    const ad: AdSnapshot = {
+      ...base,
+      description: "Bin zur Zeit im Ausland auf Montage. Versand nur, Zahlung per PayPal Freunde. Schreib mir auf WhatsApp 0176 1234567.",
+      seller: { ...base.seller, activeSince: "2026-11-25" },
+      shippingOnly: true,
+    };
+    expect(codes(ad)).toEqual(
+      ["foreign_seller_story", "friends_payment", "new_seller_expensive", "off_platform_contact", "shipping_only_expensive"].sort(),
+    );
+    expect(scoreFindings(evaluateHeuristics(ad, today)).level).toBe("high");
+  });
+
+  it("flags external links but not kleinanzeigen links", () => {
+    expect(codes({ ...base, description: "Siehe https://www.kleinanzeigen.de/s-bestandsliste.html" })).toEqual([]);
+    expect(codes({ ...base, description: "Bezahlen hier: https://kleinanzeigen-sicher-zahlen.top/pay" })).toEqual(["phishing_link"]);
+  });
+
+  it("new accounts are fine for cheap items and commercial sellers", () => {
+    const fresh = { ...base.seller, activeSince: "2026-11-25" };
+    expect(codes({ ...base, price: 30, seller: fresh })).toEqual([]);
+    expect(codes({ ...base, seller: { ...fresh, isCommercial: true } })).toEqual([]);
+  });
+});
+
+describe("matches", () => {
+  it("drops the listing itself and duplicates", () => {
+    const hits = [
+      { title: "self", url: "https://www.kleinanzeigen.de/s-anzeige/x/2912345678-217-1234?ref=1", source: "" },
+      { title: "copy", url: "https://www.kleinanzeigen.de/s-anzeige/y/2999999999-217-99", source: "" },
+      { title: "copy", url: "https://www.kleinanzeigen.de/s-anzeige/y/2999999999-217-99", source: "" },
+    ];
+    expect(withoutOwnListing(hits, base.url, base.adId).map((h) => h.title)).toEqual(["copy"]);
+  });
+
+  it("shop images weigh more", () => {
+    const f = imageFindings([{ title: "", url: "https://www.amazon.de/dp/123", source: "Amazon" }]);
+    expect(f).toEqual([{ code: "image_found_on_shop", weight: 30, params: { count: 1, host: "amazon.de" } }]);
+  });
+
+  it("picks a distinctive phrase and skips contact lines", () => {
+    expect(pickSearchPhrase(base.description)).toBe("Gut gepflegtes Rennrad, wurde nur bei schönem Wetter gefahren und immer trocken gelagert");
+    expect(pickSearchPhrase("Preis 900 € VB. Versand möglich.")).toBeNull();
+  });
+});
+
+describe("runCheck", () => {
+  it("without API key it runs on heuristics only", async () => {
+    const r = await runCheck(base, { serpApiKey: undefined, today });
+    expect(r.providers).toEqual({ reverseImage: "skipped", textMatch: "skipped" });
+    expect(r.level).toBe("low");
+  });
+
+  it("combines provider hits", async () => {
+    const fakeFetch = (async (input: URL | RequestInfo) => {
+      const engine = new URL(String(input)).searchParams.get("engine");
+      const body =
+        engine === "google_lens"
+          ? { visual_matches: [{ title: "Rennrad", link: "https://www.amazon.de/dp/1", source: "Amazon" }] }
+          : { organic_results: [{ title: "Rennrad", link: "https://www.willhaben.at/iad/123", displayed_link: "willhaben.at" }] };
+      return new Response(JSON.stringify(body), { status: 200 });
+    }) as typeof fetch;
+    const r = await runCheck(base, { serpApiKey: "k", fetchImpl: fakeFetch, today });
+    expect(r.providers).toEqual({ reverseImage: "ok", textMatch: "ok" });
+    expect(r.findings.map((f) => f.code)).toEqual(["image_found_on_shop", "text_found_elsewhere"]);
+    expect(r.level).toBe("high");
+  });
+
+  it("a failing provider does not fail the check", async () => {
+    const failing = (async () => new Response("nope", { status: 500 })) as typeof fetch;
+    const r = await runCheck(base, { serpApiKey: "k", fetchImpl: failing, today });
+    expect(r.providers).toEqual({ reverseImage: "error", textMatch: "error" });
+  });
+});
