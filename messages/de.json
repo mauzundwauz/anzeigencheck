@@ -1,0 +1,18 @@
+{
+  "meta": {
+    "title": "Anzeigencheck – Betrug auf Kleinanzeigen erkennen",
+    "description": "Prüft eine Kleinanzeige mit einem Klick: Rückwärts-Bildersuche, Textabgleich und typische Betrugsmuster."
+  },
+  "home": {
+    "headline": "Erst prüfen, dann kaufen.",
+    "intro": "Anzeigencheck prüft eine Kleinanzeige mit einem Klick auf typische Betrugsmerkmale, direkt auf der Angebotsseite.",
+    "steps": {
+      "one": "Erweiterung installieren und eine Anzeige auf kleinanzeigen.de öffnen.",
+      "two": "Auf „Anzeige prüfen“ klicken. Wir suchen das Foto im Netz, gleichen den Text ab und achten auf bekannte Maschen.",
+      "three": "Du bekommst eine Ampel mit Gründen und den Fundstellen zum Selbst-Nachsehen."
+    },
+    "privacyTitle": "Datenschutz",
+    "privacy": "Wir speichern keine Anzeigen und keine Nutzerdaten. Für das Tageslimit zählen wir nur Prüfungen pro Gerät, verschlüsselt und höchstens zwei Tage lang.",
+    "disclaimer": "Die Bewertung ist ein Hinweis, kein Urteil. Anzeigencheck gehört nicht zu Kleinanzeigen."
+  }
+}

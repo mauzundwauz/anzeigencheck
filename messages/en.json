@@ -1,0 +1,18 @@
+{
+  "meta": {
+    "title": "Anzeigencheck – spot scams on Kleinanzeigen",
+    "description": "Checks a classified listing in one click: reverse image search, text match and typical scam patterns."
+  },
+  "home": {
+    "headline": "Check first, then buy.",
+    "intro": "Anzeigencheck checks a classified listing for typical scam signs with one click, right on the listing page.",
+    "steps": {
+      "one": "Install the extension and open a listing on kleinanzeigen.de.",
+      "two": "Click “Check listing”. We look for the photo on the web, match the text and watch for known scams.",
+      "three": "You get a traffic light with reasons and the matches to look at yourself."
+    },
+    "privacyTitle": "Privacy",
+    "privacy": "We store no listings and no user data. For the daily limit we only count checks per device, hashed and for at most two days.",
+    "disclaimer": "The rating is a hint, not a verdict. Anzeigencheck is not affiliated with Kleinanzeigen."
+  }
+}

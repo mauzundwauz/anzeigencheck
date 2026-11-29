@@ -1,0 +1,28 @@
+// Builds the extension into extension/dist (load unpacked in chrome://extensions).
+// API_BASE_URL decides which backend the extension talks to.
+import { build } from "esbuild";
+import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const out = join(here, "dist");
+const api = (process.env.API_BASE_URL ?? "http://localhost:3000").replace(/\/$/, "");
+
+rmSync(out, { recursive: true, force: true });
+mkdirSync(out, { recursive: true });
+
+await build({
+  entryPoints: { content: join(here, "src/content.ts"), background: join(here, "src/background.ts") },
+  outdir: out,
+  bundle: true,
+  format: "iife", // content scripts cannot be ES modules
+  target: "chrome120",
+  minify: process.env.NODE_ENV === "production",
+  define: { __API_BASE_URL__: JSON.stringify(api) },
+});
+
+const manifest = readFileSync(join(here, "manifest.json"), "utf8").replace("__API_ORIGIN__", new URL(api).origin);
+writeFileSync(join(out, "manifest.json"), manifest);
+cpSync(join(here, "_locales"), join(out, "_locales"), { recursive: true });
+console.log(`extension built for ${api} -> ${out}`);

@@ -1,0 +1,78 @@
+/**
+ * Shared contract between the browser extension and the check API.
+ * The extension extracts an `AdSnapshot` from the listing page, the API
+ * answers with a `CheckResult`. Nothing of either is stored server-side.
+ */
+
+export type Platform = "kleinanzeigen";
+
+export type AdSnapshot = {
+  platform: Platform;
+  /** Canonical listing URL, used to recognise the listing itself in search hits. */
+  url: string;
+  adId: string | null;
+  title: string;
+  /** Price in whole euros, null for "VB"/"Zu verschenken"/unparseable. */
+  price: number | null;
+  description: string;
+  /** Main image first, at most a handful. */
+  imageUrls: string[];
+  seller: {
+    name: string | null;
+    /** ISO date (YYYY-MM-DD) from "Aktiv seit", if shown. */
+    activeSince: string | null;
+    isCommercial: boolean;
+  };
+  shippingOnly: boolean;
+};
+
+export type RiskLevel = "low" | "medium" | "high";
+
+/**
+ * A single finding. `code` is a stable key that clients translate
+ * (extension: chrome.i18n, web: next-intl); `params` fill placeholders.
+ */
+export type Finding = {
+  code: FindingCode;
+  weight: number;
+  params?: Record<string, string | number>;
+};
+
+export type FindingCode =
+  | "image_found_elsewhere"
+  | "image_found_on_shop"
+  | "text_found_elsewhere"
+  | "off_platform_contact"
+  | "off_platform_payment"
+  | "friends_payment"
+  | "advance_payment"
+  | "urgency"
+  | "phishing_link"
+  | "new_seller_expensive"
+  | "shipping_only_expensive"
+  | "foreign_seller_story";
+
+export type SearchHit = {
+  title: string;
+  url: string;
+  source: string;
+};
+
+export type ProviderStatus = "ok" | "skipped" | "error";
+
+export type CheckResult = {
+  level: RiskLevel;
+  /** 0..100, higher = riskier. */
+  score: number;
+  findings: Finding[];
+  imageMatches: SearchHit[];
+  textMatches: SearchHit[];
+  providers: {
+    reverseImage: ProviderStatus;
+    textMatch: ProviderStatus;
+  };
+  usage: {
+    remaining: number;
+    limit: number;
+  };
+};

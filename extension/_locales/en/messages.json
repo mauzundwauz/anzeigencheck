@@ -1,0 +1,98 @@
+{
+  "ext_name": {
+    "message": "Anzeigencheck – scam check for Kleinanzeigen"
+  },
+  "ext_description": {
+    "message": "Checks a classified listing in one click: image search, text match and typical scam patterns."
+  },
+  "button_check": {
+    "message": "Check listing for scams"
+  },
+  "button_checking": {
+    "message": "Checking …"
+  },
+  "checking_hint": {
+    "message": "We are looking for the photo on the web and matching the text. This takes a few seconds."
+  },
+  "level_low": {
+    "message": "No suspicious signs"
+  },
+  "level_medium": {
+    "message": "Careful: some warning signs"
+  },
+  "level_high": {
+    "message": "High scam risk"
+  },
+  "no_findings": {
+    "message": "We found no typical scam signs. Stay careful anyway: prefer pickup and pay cash or via secure payment."
+  },
+  "image_matches": {
+    "message": "The photo also appears here:"
+  },
+  "text_matches": {
+    "message": "The text also appears here:"
+  },
+  "provider_image_missing": {
+    "message": "Image search was not available right now."
+  },
+  "provider_text_missing": {
+    "message": "Text matching was not possible or not needed."
+  },
+  "remaining": {
+    "message": "$1 of $2 free checks left today."
+  },
+  "disclaimer": {
+    "message": "A hint, not a verdict. Anzeigencheck is not affiliated with Kleinanzeigen."
+  },
+  "error_limit_reached": {
+    "message": "You have used all $1 free checks for today. See you tomorrow."
+  },
+  "error_invalid_request": {
+    "message": "We could not read this listing."
+  },
+  "error_network": {
+    "message": "No connection to the check service."
+  },
+  "error_unavailable": {
+    "message": "The check service is unavailable right now. Please try again later."
+  },
+  "error_not_a_listing": {
+    "message": "We found no listing on this page."
+  },
+  "finding_image_found_on_shop": {
+    "message": "The photo probably comes from an online shop ($1). Real private sellers usually take their own photos."
+  },
+  "finding_image_found_elsewhere": {
+    "message": "The photo appears in $1 other places on the web, possibly copied."
+  },
+  "finding_text_found_elsewhere": {
+    "message": "The description appears word for word in $1 other listings or pages."
+  },
+  "finding_off_platform_contact": {
+    "message": "The seller wants to talk outside Kleinanzeigen (WhatsApp, email, phone)."
+  },
+  "finding_off_platform_payment": {
+    "message": "An unusual payment method is mentioned (gift card, crypto, Western Union)."
+  },
+  "finding_friends_payment": {
+    "message": "PayPal “Friends and Family” is requested. It has no buyer protection."
+  },
+  "finding_advance_payment": {
+    "message": "Prepayment or a deposit is requested."
+  },
+  "finding_urgency": {
+    "message": "The listing creates time pressure."
+  },
+  "finding_phishing_link": {
+    "message": "The listing contains an external link. Do not enter payment or login data there."
+  },
+  "finding_new_seller_expensive": {
+    "message": "The account is only $1 days old, but the item is expensive."
+  },
+  "finding_shipping_only_expensive": {
+    "message": "Expensive item, but shipping only, no pickup."
+  },
+  "finding_foreign_seller_story": {
+    "message": "Typical story: the seller is supposedly abroad and can only ship."
+  }
+}
