@@ -10,6 +10,7 @@ const PLATFORMS = [
   { name: "willhaben", src: "/platforms/willhaben.webp", w: 189, h: 96, size: 1.45 },
   { name: "markt.de", src: "/platforms/markt-de.svg", w: 2625, h: 522, size: 0.78 },
   { name: "Vinted", src: "/platforms/vinted.webp", w: 297, h: 96, size: 0.85 },
+  { name: "eBay", src: "/platforms/ebay.svg", w: 150, h: 80, size: 1.05 },
 ] as const;
 
 export const PLATFORM_NAMES = PLATFORMS.map((p) => p.name);

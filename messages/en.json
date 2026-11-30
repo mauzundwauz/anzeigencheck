@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Anzeigenlupe – spot scams in online listings",
-    "description": "Checks listings on Kleinanzeigen, willhaben, markt.de and Vinted with one click: reverse image search, text matching and typical scam patterns. No account, nothing stored."
+    "description": "Checks listings on Kleinanzeigen, willhaben, markt.de, Vinted and eBay with one click: reverse image search, text matching and typical scam patterns. No account, nothing stored."
   },
   "nav": {
     "start": "Home",
@@ -105,7 +105,7 @@
     "q4": "Is Anzeigenlupe part of one of these platforms?",
     "a4": "No. Anzeigenlupe is an independent tool and does not belong to any of the supported platforms.",
     "q5": "Which sites are supported?",
-    "a5": "Kleinanzeigen, willhaben, markt.de and Vinted (vinted.de and vinted.at). More marketplaces will follow.",
+    "a5": "Kleinanzeigen, willhaben, markt.de, Vinted (vinted.de and vinted.at) and eBay (ebay.de and ebay.at). More marketplaces will follow.",
     "q6": "How do I cancel Pro?",
     "a6": "Under “My account”, one click on “Manage subscription”. Pro runs until the end of the paid month.",
     "more": "All questions and answers"
@@ -129,7 +129,7 @@
     "help": "Help / FAQ",
     "contact": "Contact",
     "extTitle": "Chrome extension",
-    "extBody": "Check listings with one click right on Kleinanzeigen, willhaben, markt.de and Vinted.",
+    "extBody": "Check listings with one click right on Kleinanzeigen, willhaben, markt.de, Vinted and eBay.",
     "copyright": "© {year} Anzeigenlupe. All rights reserved.",
     "terms": "Terms",
     "withdrawal": "Withdrawal notice",
@@ -292,7 +292,7 @@
     "s2t": "Controller",
     "s2b": "The controller is the provider named in the legal notice. We answer privacy questions at the e-mail address given there.",
     "s3t": "Checking a listing (extension)",
-    "s3b": "The extension only runs on listing pages of Kleinanzeigen, willhaben, markt.de and Vinted and only reads what you already see there in your browser. When you click “Check listing”, it sends the listing’s title, description, price, photo addresses and public seller details to our server. For the image and text search we pass photo addresses (only from the platform’s own image servers: img.kleinanzeigen.de, cache.willhaben.at, imagecache.markt.de, images*.vinted.net) and short text excerpts to the search service SerpApi (SerpApi, LLC, USA). The data is processed only to answer the request and is not stored. Legal basis is Art. 6(1)(b) GDPR (use of the service). Transfers to the USA rely on standard contractual clauses or the EU-US Data Privacy Framework where the provider is certified.",
+    "s3b": "The extension only runs on listing pages of Kleinanzeigen, willhaben, markt.de, Vinted and eBay and only reads what you already see there in your browser. On eBay it also reads the visible text of the item description, which eBay shows in a separate frame from itm.ebaydesc.com, likewise only after your click. When you click “Check listing”, it sends the listing’s title, description, price, photo addresses and public seller details (e.g. name, member since, number of ratings, location) to our server. For the image and text search we pass photo addresses (only from the platform’s own image servers: img.kleinanzeigen.de, cache.willhaben.at, imagecache.markt.de, images*.vinted.net, i.ebayimg.com) and short text excerpts to the search service SerpApi (SerpApi, LLC, USA). For private eBay offers from €200 we also pass the words of the title (no photos) to SerpApi (Google Shopping) to compare the price with the market price. The data is processed only to answer the request and is not stored. Legal basis is Art. 6(1)(b) GDPR (use of the service). Transfers to the USA rely on standard contractual clauses or the EU-US Data Privacy Framework where the provider is certified.",
     "s4t": "Daily limit and device id",
     "s4b": "On first start the extension creates a random device id. We store only an encrypted check value (HMAC) of it together with the date and the number of checks, and delete these counters after two days at the latest. Legal basis is Art. 6(1)(f) GDPR; our legitimate interest is protecting paid searches against abuse.",
     "s5t": "Account, Pro subscription and single analyses",
@@ -391,7 +391,7 @@
     "none": "We found no typical scam tricks in the text. Stay careful anyway: prefer pickup, do not open links and never share codes or card details.",
     "limits": "The text check spots typical phrasing. Whether the photo or text already appears in other listings and how old the seller account is, the extension checks right in the listing.",
     "extTitle": "Check the whole listing with one click",
-    "extBody": "The Chrome extension reads the listing right on Kleinanzeigen, willhaben, markt.de and Vinted and also checks photos (reverse image search), copied texts, seller account and price. You never paste a link: we do not fetch listings from our server.",
+    "extBody": "The Chrome extension reads the listing right on Kleinanzeigen, willhaben, markt.de, Vinted and eBay and also checks photos (reverse image search), copied texts, seller account and price. You never paste a link: we do not fetch listings from our server.",
     "platforms": "Platforms:",
     "meter": "Risk indicator"
   },
@@ -464,7 +464,7 @@
     "twoT": "In seconds",
     "twoB": "Analysis in a moment",
     "threeT": "Platforms",
-    "threeB": "Kleinanzeigen, willhaben, markt.de and Vinted",
+    "threeB": "Kleinanzeigen, willhaben, markt.de, Vinted and eBay",
     "fourT": "Clear results",
     "fourB": "Clear assessment with reasons",
     "fiveT": "Safe & anonymous",
@@ -502,7 +502,7 @@
     "titleAccent": "safety",
     "titleAfter": "in online trading.",
     "lead": "Anzeigenlupe helps you spot scam listings early – simple, fast and traceable.",
-    "body": "Anzeigenlupe is a small, independent project from Germany. We started with Kleinanzeigen, now also check willhaben, markt.de and Vinted, and keep extending the check step by step.",
+    "body": "Anzeigenlupe is a small, independent project from Germany. We started with Kleinanzeigen, now also check willhaben, markt.de, Vinted and eBay, and keep extending the check step by step.",
     "goalT": "Our goal",
     "goalB": "Reduce scams in online trading.",
     "approachT": "Our approach",
@@ -529,11 +529,11 @@
     "general": [
       {
         "q": "What is Anzeigenlupe?",
-        "a": "Anzeigenlupe is a Chrome extension that checks listings on Kleinanzeigen, willhaben, markt.de and Vinted for typical scam signs with one click and gives you an understandable risk assessment."
+        "a": "Anzeigenlupe is a Chrome extension that checks listings on Kleinanzeigen, willhaben, markt.de, Vinted and eBay for typical scam signs with one click and gives you an understandable risk assessment."
       },
       {
         "q": "Which sites are supported?",
-        "a": "Kleinanzeigen, willhaben, markt.de and Vinted (vinted.de and vinted.at). More marketplaces will follow."
+        "a": "Kleinanzeigen, willhaben, markt.de, Vinted (vinted.de and vinted.at) and eBay (ebay.de and ebay.at). More marketplaces will follow."
       },
       {
         "q": "Is Anzeigenlupe part of one of these platforms?",
