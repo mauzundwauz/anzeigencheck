@@ -1,3 +1,4 @@
+import type { AnalyzeRequest, AnalyzeResult } from "../../src/lib/ai/schema";
 import type { AdSnapshot, CheckResult } from "../../src/lib/check/types";
 import { connectUrl } from "./connect";
 
@@ -12,6 +13,11 @@ export type CheckMessage = { type: "check"; ad: AdSnapshot };
 export type ConnectMessage = { type: "connect" };
 /** Background -> content script: the user marked text and picked "check chat". */
 export type ChatMessage = { type: "chat"; text: string };
+/** Content script -> background: AI analysis (Pro). Texts are already redacted. */
+export type AnalyzeMessage = { type: "analyze"; request: Omit<AnalyzeRequest, "deviceId"> };
+export type AnalyzeReply =
+  | { ok: true; result: AnalyzeResult }
+  | { ok: false; error: "pro_required" | "limit_reached" | "invalid_request" | "network" | "unavailable"; limit?: number };
 export type CheckReply =
   | { ok: true; result: CheckResult }
   | { ok: false; error: "limit_reached" | "invalid_request" | "network" | "unavailable"; limit?: number };
@@ -43,11 +49,35 @@ async function check(ad: AdSnapshot): Promise<CheckReply> {
   }
 }
 
+async function analyze(request: AnalyzeMessage["request"]): Promise<AnalyzeReply> {
+  try {
+    const res = await fetch(`${__API_BASE_URL__}/api/analyze`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ deviceId: await deviceId(), ...request }),
+    });
+    if (res.status === 402) return { ok: false, error: "pro_required" };
+    if (res.status === 429) {
+      const body = (await res.json()) as { limit?: number };
+      return { ok: false, error: "limit_reached", limit: body.limit };
+    }
+    if (res.status === 400) return { ok: false, error: "invalid_request" };
+    if (!res.ok) return { ok: false, error: "unavailable" };
+    return { ok: true, result: (await res.json()) as AnalyzeResult };
+  } catch {
+    return { ok: false, error: "network" };
+  }
+}
+
 async function connect(): Promise<void> {
   await chrome.tabs.create({ url: connectUrl(__API_BASE_URL__, await deviceId(), chrome.i18n.getUILanguage()) });
 }
 
-chrome.runtime.onMessage.addListener((msg: CheckMessage | ConnectMessage, _sender, sendResponse) => {
+chrome.runtime.onMessage.addListener((msg: CheckMessage | ConnectMessage | AnalyzeMessage, _sender, sendResponse) => {
+  if (msg?.type === "analyze") {
+    analyze(msg.request).then(sendResponse);
+    return true;
+  }
   if (msg?.type === "connect") {
     connect().then(() => sendResponse({ ok: true }));
     return true;

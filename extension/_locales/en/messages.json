@@ -123,7 +123,7 @@
     "message": "We found no typical scam tricks in the marked chat. Stay careful anyway: do not open links and never share codes or card details."
   },
   "chat_local": {
-    "message": "Checked right in your browser. The chat is neither sent nor stored."
+    "message": "Checked right in your browser. The chat is only sent if you start the AI analysis, and then without names, numbers and addresses."
   },
   "close": {
     "message": "Close"
@@ -139,5 +139,38 @@
   },
   "finding_overpayment": {
     "message": "Allegedly too much was paid and you should send back the difference. This is a known scam."
+  },
+  "ai_button": {
+    "message": "Start AI analysis (Pro)"
+  },
+  "ai_running": {
+    "message": "The AI is reading along. This takes a few seconds …"
+  },
+  "ai_title": {
+    "message": "AI analysis"
+  },
+  "ai_score": {
+    "message": "Risk estimate: $1 out of 100"
+  },
+  "ai_price": {
+    "message": "Price:"
+  },
+  "ai_disclaimer": {
+    "message": "Non-binding AI assessment, not a judgement about any person. Names, numbers, IBANs and addresses were removed in your browser first."
+  },
+  "ai_error_pro_required": {
+    "message": "The AI analysis comes with Pro."
+  },
+  "ai_error_limit_reached": {
+    "message": "You have used all $1 AI analyses for today. More tomorrow."
+  },
+  "ai_error_invalid_request": {
+    "message": "There is not enough text for the AI analysis."
+  },
+  "ai_error_network": {
+    "message": "No connection to the check service."
+  },
+  "ai_error_unavailable": {
+    "message": "The AI analysis is unavailable right now. Please try again later."
   }
 }
