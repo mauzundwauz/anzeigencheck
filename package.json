@@ -13,7 +13,8 @@
     "test:sql": "bash scripts/test-sql.sh",
     "ext:build": "node extension/build.mjs",
     "gate": "npm run typecheck && npm run lint && npm run check && npm run test",
-    "ext:zip": "NODE_ENV=production API_BASE_URL=${API_BASE_URL:-https://anzeigenlupe.de} node extension/build.mjs && cd extension/dist && zip -qr ../anzeigenlupe-$(node -p \"require('./manifest.json').version\").zip . && echo extension/anzeigenlupe-$(node -p \"require('./manifest.json').version\").zip"
+    "ext:zip": "NODE_ENV=production API_BASE_URL=${API_BASE_URL:-https://anzeigenlupe.de} node extension/build.mjs && cd extension/dist && zip -qr ../anzeigenlupe-$(node -p \"require('./manifest.json').version\").zip . && echo extension/anzeigenlupe-$(node -p \"require('./manifest.json').version\").zip",
+    "mail:templates": "node scripts/build-mail-templates.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0",
@@ -24,6 +25,7 @@
     "lucide-react": "^1.84.0",
     "next": "^15.5.21",
     "next-intl": "^4.13.3",
+    "nodemailer": "^7.0.13",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "server-only": "^0.0.1",
@@ -36,6 +38,7 @@
     "@tailwindcss/postcss": "^4.3.3",
     "@types/chrome": "^0.3.9",
     "@types/node": "^22.20.7",
+    "@types/nodemailer": "^8.0.2",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "esbuild": "^0.28.2",

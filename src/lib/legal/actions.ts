@@ -2,10 +2,11 @@
 
 import { headers } from "next/headers";
 import { getTranslations } from "next-intl/server";
-import { sendMail } from "@/lib/mail";
+import { sendMail, siteUrl } from "@/lib/mail/send";
+import { renderMailHtml, renderMailText, type MailContent } from "@/lib/mail/template";
 import { contactEmail } from "@/lib/store";
 import { verifyHuman } from "@/lib/turnstile/verify";
-import { formatDay, formatReceived, parseContractRequest, requestLines, type ContractRequest } from "./contract-request";
+import { formatDay, formatReceived, parseContractRequest, requestLines, requestRows, type ContractRequest } from "./contract-request";
 
 export type ContractState = {
   error?: "invalid" | "captcha" | "send";
@@ -43,32 +44,33 @@ export async function submitContractRequest(_prev: ContractState, formData: Form
   if (!human.ok) return { done: { ...done, mailed: true } };
 
   const cancel = request.mode === "cancel";
-  const body = [`${t("form.receivedAt")}: ${receivedAt}`, "", ...lines, "", effect].join("\n");
+  const rows: [string, string][] = [[t("form.receivedAt"), receivedAt], ...requestRows(request, labels)];
 
   // our copy first: without it the statement would be lost
   const owner = await sendMail({
     to: contactEmail(),
     replyTo: request.email,
     subject: `${cancel ? t("mail.ownerCancel") : t("mail.ownerWithdraw")}: ${request.name}`,
-    text: body,
+    text: [...rows.map(([k, v]) => `${k}: ${v}`), "", effect].join("\n"),
   });
   if (!owner) return { error: "send" };
 
+  const mail: MailContent = {
+    lang: request.locale,
+    preheader: cancel ? t("mail.cancelIntro", { date: receivedAt }) : t("mail.withdrawIntro", { date: receivedAt }),
+    heading: cancel ? t("mail.cancelSubject") : t("mail.withdrawSubject"),
+    paragraphs: [t("mail.hello"), cancel ? t("mail.cancelIntro", { date: receivedAt }) : t("mail.withdrawIntro", { date: receivedAt })],
+    rows,
+    after: [effect, t("mail.bye")],
+    note: t("mail.keepNote"),
+    siteUrl: siteUrl(),
+  };
   const mailed = await sendMail({
     to: request.email,
     replyTo: contactEmail(),
-    subject: cancel ? t("mail.cancelSubject") : t("mail.withdrawSubject"),
-    text: [
-      t("mail.hello"),
-      "",
-      cancel ? t("mail.cancelIntro", { date: receivedAt }) : t("mail.withdrawIntro", { date: receivedAt }),
-      "",
-      ...lines,
-      "",
-      effect,
-      "",
-      t("mail.bye"),
-    ].join("\n"),
+    subject: mail.heading,
+    text: renderMailText(mail),
+    html: renderMailHtml(mail),
   });
   return { done: { ...done, mailed } };
 }

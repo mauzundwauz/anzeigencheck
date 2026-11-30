@@ -296,7 +296,7 @@
     "s4t": "Tageslimit und Geräte-ID",
     "s4b": "Die Erweiterung erzeugt beim ersten Start eine zufällige Geräte-ID. Wir speichern davon nur einen verschlüsselten Prüfwert (HMAC) zusammen mit dem Datum und der Zahl der Prüfungen. Diese Zähler löschen wir nach spätestens zwei Tagen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse ist, kostenpflichtige Suchen vor Missbrauch zu schützen.",
     "s5t": "Konto, Pro-Abo und Einzelanalysen",
-    "s5b": "Für ein Konto speichern wir deine E-Mail-Adresse (Anmeldung per Link, ohne Passwort), die verschlüsselten Prüfwerte deiner verbundenen Geräte, den Abo-Status, je Kalendermonat die Zahl der verbrauchten Prüfungen und KI-Analysen (für das Pro-Kontingent) sowie gekaufte Einzelanalysen mit der Kennung des Stripe-Bezahlvorgangs (damit ein Kauf nicht doppelt gutgeschrieben wird). Die Bezahlung wickelt Stripe Payments Europe, Ltd. (Irland) ab; Zahlungsdaten sehen wir nicht. Konto und Datenbank liegen bei Supabase in einem Rechenzentrum in der EU. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Wenn du dein Konto löschen möchtest, schreib uns; wir löschen es mit allen verbundenen Geräten. Rechnungsdaten bewahren wir nur so lange auf, wie das Steuerrecht es verlangt. Vertragsbestätigungen sowie Eingangsbestätigungen für Kündigungen und Widerrufe versenden wir per E-Mail über Resend (Plus Five Five, Inc., USA; Standardvertragsklauseln). Kündigungen und Widerrufe über die Formulare „Verträge hier kündigen“ und „Vertrag widerrufen“ speichern wir nicht in einer Datenbank; sie gehen als E-Mail an uns und an dich und werden so lange aufbewahrt, wie es für den Nachweis und das Steuer- und Handelsrecht nötig ist (Art. 6 Abs. 1 lit. b und c DSGVO).",
+    "s5b": "Für ein Konto speichern wir deine E-Mail-Adresse (Anmeldung per Link, ohne Passwort), die verschlüsselten Prüfwerte deiner verbundenen Geräte, den Abo-Status, je Kalendermonat die Zahl der verbrauchten Prüfungen und KI-Analysen (für das Pro-Kontingent) sowie gekaufte Einzelanalysen mit der Kennung des Stripe-Bezahlvorgangs (damit ein Kauf nicht doppelt gutgeschrieben wird). Die Bezahlung wickelt Stripe Payments Europe, Ltd. (Irland) ab; Zahlungsdaten sehen wir nicht. Konto und Datenbank liegen bei Supabase in einem Rechenzentrum in der EU. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Wenn du dein Konto löschen möchtest, schreib uns; wir löschen es mit allen verbundenen Geräten. Rechnungsdaten bewahren wir nur so lange auf, wie das Steuerrecht es verlangt. Vertragsbestätigungen sowie Eingangsbestätigungen für Kündigungen und Widerrufe versenden wir per E-Mail über unseren eigenen Mailserver. Kündigungen und Widerrufe über die Formulare „Verträge hier kündigen“ und „Vertrag widerrufen“ speichern wir nicht in einer Datenbank; sie gehen als E-Mail an uns und an dich und werden so lange aufbewahrt, wie es für den Nachweis und das Steuer- und Handelsrecht nötig ist (Art. 6 Abs. 1 lit. b und c DSGVO).",
     "s6t": "Webseite und Hosting",
     "s6b": "Die Webseite läuft bei Vercel Inc. (Server in Frankfurt). Beim Aufruf werden technisch nötige Daten wie IP-Adresse und Zeitpunkt kurzzeitig in Server-Protokollen verarbeitet. Wir verwenden keine Analyse- oder Werbe-Cookies. Nach der Anmeldung setzen wir nur die für den Login nötigen Cookies (§ 25 Abs. 2 TDDDG). Zum Schutz des Anmeldeformulars vor Bots kann Cloudflare Turnstile eingesetzt werden.",
     "s7t": "Deine Rechte",
@@ -826,7 +826,9 @@
       "orderAttached": "Unten findest du unsere AGB und die Widerrufsbelehrung mit Muster-Widerrufsformular.",
       "orderPerMonth": " pro Monat",
       "orderPricePro": "4,99 €",
-      "orderPriceSingle": "1,99 €"
+      "orderPriceSingle": "1,99 €",
+      "keepNote": "Bitte bewahre diese E-Mail als Nachweis auf. Fragen? Antworte einfach auf diese E-Mail.",
+      "orderButton": "Zu meinem Konto"
     }
   }
 }

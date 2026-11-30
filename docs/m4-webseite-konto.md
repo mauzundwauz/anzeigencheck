@@ -41,7 +41,7 @@ Marke: **Anzeigenlupe** (Domain anzeigenlupe.de, seit 30.11.2026; Code und Repo 
    `0001_check_usage.sql` und `0002_accounts.sql` nacheinander ausführen.
    Authentication → URL Configuration: Site URL `https://anzeigenlupe.de`,
    Redirect URLs `https://anzeigenlupe.de/auth/callback` und `https://anzeigencheck.vercel.app/auth/callback`.
-   Authentication → SMTP: eigenen Mailversand eintragen (z. B. Resend), denn der eingebaute
+   Authentication → SMTP: eigenen Mailversand eintragen (eigener SMTP-Server), denn der eingebaute
    Versand schickt nur an Team-Adressen und wenige Mails pro Stunde.
 2. **Stripe**: Produkt „Anzeigencheck Pro“, Preis 3,99 € monatlich → `price_…`.
    Webhook auf `https://anzeigenlupe.de/api/stripe/webhook` mit den Ereignissen
