@@ -20,6 +20,34 @@ const SHOP_HOSTS = [
   "temu.",
 ];
 
+/**
+ * Sites that list nearly every product by name (buy-back, refurbished,
+ * price comparison, marketplaces). A text hit there only means the product
+ * exists, not that someone copied the listing.
+ */
+const GENERIC_PRODUCT_HOSTS = [
+  ...SHOP_HOSTS,
+  "ebay.",
+  "rebuy.",
+  "tm24.de",
+  "verkaufen.de",
+  "myswooop.",
+  "sk-phone.",
+  "wirkaufens.",
+  "clevertronic.",
+  "zoxs.",
+  "momox.",
+  "backmarket.",
+  "asgoodasnew.",
+  "refurbed.",
+  "handyverkauf.",
+  "geizhals.",
+  "check24.",
+  "billiger.de",
+  "preis.de",
+  "kaufland.",
+];
+
 export function hostOf(url: string): string {
   try {
     return new URL(url).hostname.replace(/^www\./, "");
@@ -45,6 +73,56 @@ export function withoutOwnListing(hits: SearchHit[], ownUrl: string, ownAdId: st
     seen.add(h.url);
     return true;
   });
+}
+
+/** Kleinanzeigen pages that are not a single listing (search, category, profile). */
+export function isKleinanzeigenNonListing(url: string): boolean {
+  const host = hostOf(url);
+  if (host !== "kleinanzeigen.de" && !host.endsWith(".kleinanzeigen.de")) return false;
+  return !/\/s-anzeige\//.test(url);
+}
+
+function words(s: string): string[] {
+  return s
+    .toLowerCase()
+    .normalize("NFKC")
+    .replace(/[^\p{L}\p{N}\s]/gu, " ")
+    .split(/\s+/)
+    .filter(Boolean);
+}
+
+/** Minimum run of consecutive phrase words a snippet must contain to count as a copy. */
+export const MIN_SHARED_WORDS = 5;
+
+/** True if `text` contains at least MIN_SHARED_WORDS consecutive words of `phrase`. */
+export function sharesPhrase(text: string, phrase: string): boolean {
+  const p = words(phrase);
+  const t = ` ${words(text).join(" ")} `;
+  const n = Math.min(MIN_SHARED_WORDS, p.length);
+  for (let i = 0; i + n <= p.length; i++) {
+    if (t.includes(` ${p.slice(i, i + n).join(" ")} `)) return true;
+  }
+  return false;
+}
+
+/**
+ * Keeps only hits that really reuse the listing text: no generic product
+ * pages, no Kleinanzeigen search pages, and the snippet must contain a run of
+ * the searched phrase (search engines loosen quoted queries).
+ */
+export function verifiedTextHits(hits: SearchHit[], phrase: string | null): SearchHit[] {
+  if (!phrase) return [];
+  return hits.filter(
+    (h) =>
+      !GENERIC_PRODUCT_HOSTS.some((g) => hostOf(h.url).includes(g)) &&
+      !isKleinanzeigenNonListing(h.url) &&
+      sharesPhrase(`${h.title} ${h.snippet ?? ""}`, phrase),
+  );
+}
+
+/** Image hits without Kleinanzeigen search/category pages (those show many ads at once). */
+export function relevantImageHits(hits: SearchHit[]): SearchHit[] {
+  return hits.filter((h) => !isKleinanzeigenNonListing(h.url));
 }
 
 export function imageFindings(hits: SearchHit[]): Finding[] {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { evaluateHeuristics } from "./heuristics";
-import { imageFindings, pickSearchPhrase, withoutOwnListing } from "./matches";
+import { imageFindings, pickSearchPhrase, relevantImageHits, sharesPhrase, verifiedTextHits, withoutOwnListing } from "./matches";
 import { runCheck } from "./run-check";
 import { scoreFindings } from "./scoring";
 import type { AdSnapshot } from "./types";
@@ -70,6 +70,35 @@ describe("matches", () => {
   });
 });
 
+describe("match verification", () => {
+  const phrase = "wurde nur bei schönem Wetter gefahren und immer trocken gelagert";
+
+  it("needs five consecutive words of the phrase", () => {
+    expect(sharesPhrase("Rad wurde nur bei schönem Wetter gefahren!", phrase)).toBe(true);
+    expect(sharesPhrase("nur bei Wetter gefahren und trocken", phrase)).toBe(false);
+  });
+
+  it("drops buy-back sites, Kleinanzeigen search pages and loose matches", () => {
+    const snippet = `Rennrad ${phrase}`;
+    const hits = [
+      { title: "a", url: "https://www.rebuy.de/verkaufen/x", source: "", snippet },
+      { title: "b", url: "https://www.kleinanzeigen.de/s-rennrad/k0?x=1", source: "", snippet },
+      { title: "c", url: "https://www.kleinanzeigen.de/s-anzeige/rad/2999999999-217-1", source: "", snippet },
+      { title: "d", url: "https://forum.example/t/1", source: "" },
+    ];
+    expect(verifiedTextHits(hits, phrase).map((h) => h.title)).toEqual(["c"]);
+    expect(verifiedTextHits(hits, null)).toEqual([]);
+  });
+
+  it("image hits skip Kleinanzeigen search pages but keep listings", () => {
+    const hits = [
+      { title: "a", url: "https://www.kleinanzeigen.de/s-rennrad/k0", source: "" },
+      { title: "b", url: "https://www.kleinanzeigen.de/s-anzeige/rad/2999999999-217-1", source: "" },
+    ];
+    expect(relevantImageHits(hits).map((h) => h.title)).toEqual(["b"]);
+  });
+});
+
 describe("runCheck", () => {
   it("without API key it runs on heuristics only", async () => {
     const r = await runCheck(base, { serpApiKey: undefined, today });
@@ -83,13 +112,27 @@ describe("runCheck", () => {
       const body =
         engine === "google_lens"
           ? { visual_matches: [{ title: "Rennrad", link: "https://www.amazon.de/dp/1", source: "Amazon" }] }
-          : { organic_results: [{ title: "Rennrad", link: "https://www.willhaben.at/iad/123", displayed_link: "willhaben.at" }] };
+          : {
+                organic_results: [
+                  {
+                    title: "Rennrad",
+                    link: "https://www.willhaben.at/iad/123",
+                    displayed_link: "willhaben.at",
+                    snippet: "... wurde nur bei schönem Wetter gefahren und immer trocken gelagert ...",
+                  },
+                  // generic buy-back page and a loose match: must not count
+                  { title: "Rennrad verkaufen", link: "https://www.rebuy.de/verkaufen/rennrad", snippet: "Rennrad nur bei schönem Wetter gefahren" },
+                  { title: "Rennrad", link: "https://www.example.org/x", snippet: "Rennrad gut gepflegt, Wetter egal" },
+                ],
+              };
       return new Response(JSON.stringify(body), { status: 200 });
     }) as typeof fetch;
     const r = await runCheck(base, { serpApiKey: "k", fetchImpl: fakeFetch, today });
     expect(r.providers).toEqual({ reverseImage: "ok", textMatch: "ok" });
     expect(r.findings.map((f) => f.code)).toEqual(["image_found_on_shop", "text_found_elsewhere"]);
     expect(r.level).toBe("high");
+    expect(r.textMatches.map((m) => m.url)).toEqual(["https://www.willhaben.at/iad/123"]);
+    expect(r.textMatches[0]).not.toHaveProperty("snippet");
   });
 
   it("a failing provider does not fail the check", async () => {

@@ -15,7 +15,7 @@ const MAX_HITS = 10;
 
 type Fetch = typeof fetch;
 
-type SerpItem = { title?: unknown; link?: unknown; source?: unknown; displayed_link?: unknown };
+type SerpItem = { title?: unknown; link?: unknown; source?: unknown; displayed_link?: unknown; snippet?: unknown };
 
 function toHits(items: unknown): SearchHit[] {
   if (!Array.isArray(items)) return [];
@@ -31,6 +31,7 @@ function toHits(items: unknown): SearchHit[] {
           : typeof i.displayed_link === "string"
             ? i.displayed_link
             : "",
+      ...(typeof i.snippet === "string" ? { snippet: i.snippet } : {}),
     }));
 }
 
