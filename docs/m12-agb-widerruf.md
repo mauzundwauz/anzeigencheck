@@ -1,6 +1,6 @@
 # M12 · AGB, Widerruf und Kündigungsbutton
 
-**Entwurf.** Die Texte sind nach gesetzlichen Mustern und üblicher Praxis formuliert, aber nicht anwaltlich geprüft. Vor dem Live-Schalten echter Zahlungen von einer Anwältin/einem Anwalt oder einem AGB-Dienst (z. B. IT-Recht Kanzlei, Händlerbund, Trusted Shops) prüfen lassen.
+Die Texte folgen den gesetzlichen Mustern und üblicher Praxis; Thomas hat entschieden (30.11.2026), sie ohne anwaltliche Prüfung zu verwenden.
 
 ## So sieht es aus
 
@@ -18,17 +18,15 @@
 - Texte: `messages/*.json` → `legal` (de verbindlich, en Übersetzung). Version der Zustimmung: `LEGAL_VERSION` in `src/lib/legal/consent.ts`; bei Textänderung hochsetzen.
 - Formular: `src/components/legal/contract-form.tsx`, Server-Action `src/lib/legal/actions.ts`, Prüfung `src/lib/legal/contract-request.ts` (zod). Spam-Schutz wie Login (Honeypot, Mindestzeit, Turnstile falls eingerichtet).
 - Keine Speicherung: Kündigung/Widerruf gehen als E-Mail an `hallo@anzeigenlupe.de` (Antwort-an = Kunde) und als Eingangsbestätigung an den Kunden. Bearbeitung von Hand in Stripe (Abo kündigen bzw. erstatten), weil ein Formular ohne Login sonst fremde Abos beenden könnte. Schlägt die E-Mail an uns fehl, sieht der Kunde einen Fehler und die Kontaktadresse.
-- E-Mail: `src/lib/mail.ts` über Resend (`RESEND_API_KEY`, `MAIL_FROM`). Ohne Schlüssel funktionieren die Formulare nicht (Fehlermeldung) und es gibt keine Vertragsbestätigung.
+- E-Mail: `src/lib/mail/send.ts` über den eigenen SMTP-Server (`SMTP_*`, siehe `docs/m13-mails.md`). Ohne SMTP funktionieren die Formulare nicht (Fehlermeldung) und es gibt keine Vertragsbestätigung.
 - Checkout: `/api/billing/checkout` und `/api/billing/credit` lehnen ohne `consent=1` ab (`?billing=consent`), schreiben `consent`, `consent_version`, `locale` in die Stripe-Metadaten und zeigen unter dem Bezahlknopf den AGB-Hinweis (`custom_text`).
 - Webhook: Vertragsbestätigung nach `checkout.session.completed` (Abo) bzw. nach erstmaliger Gutschrift der Einzelanalyse (`grant_credits` = true, also genau einmal je Kauf).
 
 ## Einrichtung (Thomas)
 
-1. Resend-Konto, Domain `anzeigenlupe.de` verifizieren (DNS-Einträge bei Vercel), API-Key anlegen.
-2. Vercel (Production): `RESEND_API_KEY`, optional `MAIL_FROM="Anzeigenlupe <hallo@anzeigenlupe.de>"`.
-3. Texte prüfen lassen, offene Punkte unten klären.
+1. SMTP-Variablen in Vercel setzen (siehe `docs/m13-mails.md`).
 
-## Offene Punkte für die Prüfung
+## Bekannte Grenzen
 
 - Du-Form in der Widerrufsbelehrung statt Muster-„Sie“ (Gesetzlichkeitsfiktion).
 - Stripe-Bezahlknopf heißt „Abonnieren“/„Bezahlen“, nicht „zahlungspflichtig bestellen“ (§ 312j Abs. 3 BGB); Hinweistext steht darunter.
@@ -38,5 +36,5 @@
 
 ## Test
 
-- `npm run gate` (u. a. `src/lib/legal/contract-request.test.ts`: Formularprüfung, Datumsformat, Zustimmung, Resend-Aufruf).
-- Von Hand: `/de/cancel` ausfüllen → Bestätigungsschritt → „Jetzt kündigen“; mit Resend kommen zwei E-Mails, ohne erscheint die Fehlermeldung.
+- `npm run gate` (u. a. `src/lib/legal/contract-request.test.ts`: Formularprüfung, Datumsformat, Zustimmung).
+- Von Hand: `/de/cancel` ausfüllen → Bestätigungsschritt → „Jetzt kündigen“; mit SMTP kommen zwei E-Mails, ohne erscheint die Fehlermeldung.

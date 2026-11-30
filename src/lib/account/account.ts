@@ -62,7 +62,11 @@ export type Usage = { checksUsed: number; aiUsed: number; aiCredits: number };
 /** This month's counters and bought analyses of the own account (0004 my_usage); null before 0004. */
 export async function loadUsage(db: SupabaseClient): Promise<Usage | null> {
   const { data, error } = await db.rpc("anzeigencheck_my_usage");
-  if (error) return null;
+  if (error) {
+    // shows as "not available" on the page instead of a wrong 0; details in the Vercel logs
+    console.error("account: my_usage failed", error.message);
+    return null;
+  }
   const row = ((Array.isArray(data) ? data[0] : data) ?? null) as { checks_used: number; ai_used: number; ai_credits: number } | null;
   return row ? { checksUsed: row.checks_used, aiUsed: row.ai_used, aiCredits: row.ai_credits } : null;
 }

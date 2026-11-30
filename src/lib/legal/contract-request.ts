@@ -51,22 +51,26 @@ export function parseContractRequest(form: FormData): ContractRequest | null {
   return r;
 }
 
-/** Lines that describe the request, used in both e-mails and on the confirmation page. */
-export function requestLines(r: ContractRequest, labels: Record<string, string>): string[] {
-  const lines = [
-    `${labels.name}: ${r.name}`,
-    `${labels.email}: ${r.email}`,
-    ...(r.accountEmail ? [`${labels.accountEmail}: ${r.accountEmail}`] : []),
-    `${labels.contract}: ${labels[`contract_${r.contract}`]}`,
+/** Label/value pairs that describe the request (e-mails, confirmation page). */
+export function requestRows(r: ContractRequest, labels: Record<string, string>): [string, string][] {
+  const rows: [string, string][] = [
+    [labels.name, r.name],
+    [labels.email, r.email],
+    ...(r.accountEmail ? [[labels.accountEmail, r.accountEmail] as [string, string]] : []),
+    [labels.contract, labels[`contract_${r.contract}`]],
   ];
   if (r.mode === "cancel") {
-    lines.push(`${labels.cancelType}: ${labels[`cancel_${r.cancelType}`]}`);
-    lines.push(`${labels.cancelDate}: ${r.cancelDate ? formatDay(r.cancelDate, r.locale) : labels.cancelDateNext}`);
+    rows.push([labels.cancelType, labels[`cancel_${r.cancelType}`]]);
+    rows.push([labels.cancelDate, r.cancelDate ? formatDay(r.cancelDate, r.locale) : labels.cancelDateNext]);
   } else if (r.orderDate) {
-    lines.push(`${labels.orderDate}: ${formatDay(r.orderDate, r.locale)}`);
+    rows.push([labels.orderDate, formatDay(r.orderDate, r.locale)]);
   }
-  if (r.reason) lines.push(`${labels.reason}: ${r.reason}`);
-  return lines;
+  if (r.reason) rows.push([labels.reason, r.reason]);
+  return rows;
+}
+
+export function requestLines(r: ContractRequest, labels: Record<string, string>): string[] {
+  return requestRows(r, labels).map(([k, v]) => `${k}: ${v}`);
 }
 
 /** "2026-12-31" → "31. Dezember 2026" (date inputs send ISO days). */

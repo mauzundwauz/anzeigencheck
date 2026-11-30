@@ -190,7 +190,9 @@
     "billingCredit": "Thank you! Your single analysis is ready as soon as Stripe confirms the payment (usually within seconds).",
     "billingConsent": "Please tick the box for the immediate start first.",
     "cancelLink": "Cancel contracts here",
-    "withdrawLink": "Withdraw from contract"
+    "withdrawLink": "Withdraw from contract",
+    "billingActive": "Thank you! Your Pro subscription is active.",
+    "usageUnavailable": "Usage is not available right now. Please reload the page."
   },
   "admin": {
     "title": "Admin",
@@ -296,7 +298,7 @@
     "s4t": "Daily limit and device id",
     "s4b": "On first start the extension creates a random device id. We store only an encrypted check value (HMAC) of it together with the date and the number of checks, and delete these counters after two days at the latest. Legal basis is Art. 6(1)(f) GDPR; our legitimate interest is protecting paid searches against abuse.",
     "s5t": "Account, Pro subscription and single analyses",
-    "s5b": "For an account we store your e-mail address (sign-in by link, no password), the encrypted check values of your connected devices, the subscription status, per calendar month the number of checks and AI analyses used (for the Pro allowance) and bought single analyses with the ID of the Stripe checkout (so a purchase is never credited twice). Payment is handled by Stripe Payments Europe, Ltd. (Ireland); we never see payment details. Account and database are hosted by Supabase in an EU data centre. Legal basis is Art. 6(1)(b) GDPR. To delete your account, write to us; we delete it with all connected devices. Invoice data is kept only as long as tax law requires. We send contract confirmations and confirmations of receipt for cancellations and withdrawals by e-mail via Resend (Plus Five Five, Inc., USA; standard contractual clauses). Cancellations and withdrawals sent via the forms “Cancel contracts here” and “Withdraw from contract” are not stored in a database; they go as e-mail to us and to you and are kept as long as needed as proof and under tax and commercial law (Art. 6(1)(b) and (c) GDPR).",
+    "s5b": "For an account we store your e-mail address (sign-in by link, no password), the encrypted check values of your connected devices, the subscription status, per calendar month the number of checks and AI analyses used (for the Pro allowance) and bought single analyses with the ID of the Stripe checkout (so a purchase is never credited twice). Payment is handled by Stripe Payments Europe, Ltd. (Ireland); we never see payment details. Account and database are hosted by Supabase in an EU data centre. Legal basis is Art. 6(1)(b) GDPR. To delete your account, write to us; we delete it with all connected devices. Invoice data is kept only as long as tax law requires. We send contract confirmations and confirmations of receipt for cancellations and withdrawals by e-mail via our own mail server. Cancellations and withdrawals sent via the forms “Cancel contracts here” and “Withdraw from contract” are not stored in a database; they go as e-mail to us and to you and are kept as long as needed as proof and under tax and commercial law (Art. 6(1)(b) and (c) GDPR).",
     "s6t": "Website and hosting",
     "s6b": "The website runs on Vercel Inc. (servers in Frankfurt). Technically necessary data such as IP address and time are processed briefly in server logs. We use no analytics or advertising cookies. After sign-in we only set the cookies needed for the login (§ 25(2) TDDDG). Cloudflare Turnstile may be used to protect the sign-in form against bots.",
     "s7t": "Your rights",
@@ -826,7 +828,9 @@
       "orderAttached": "Below you find our terms and the withdrawal notice with the model withdrawal form.",
       "orderPerMonth": " per month",
       "orderPricePro": "€4.99",
-      "orderPriceSingle": "€1.99"
+      "orderPriceSingle": "€1.99",
+      "keepNote": "Please keep this e-mail as proof. Questions? Just reply to this e-mail.",
+      "orderButton": "Go to my account"
     }
   }
 }

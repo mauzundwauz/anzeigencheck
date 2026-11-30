@@ -1,5 +1,4 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
-import { sendMail } from "@/lib/mail";
+import { describe, expect, it } from "vitest";
 import { formatDay, formatReceived, parseContractRequest, requestLines } from "./contract-request";
 import { consentMetadata, hasConsent, LEGAL_VERSION } from "./consent";
 
@@ -52,26 +51,5 @@ describe("consent", () => {
     expect(hasConsent(form({}))).toBe(false);
     expect(hasConsent(null)).toBe(false);
     expect(consentMetadata("en")).toEqual({ consent: "immediate_start", consent_version: LEGAL_VERSION, locale: "en" });
-  });
-});
-
-describe("sendMail", () => {
-  afterEach(() => vi.unstubAllEnvs());
-  it("sends nothing without a key", async () => {
-    vi.stubEnv("RESEND_API_KEY", "");
-    const fetchImpl = vi.fn();
-    expect(await sendMail({ to: "a@b.de", subject: "s", text: "t" }, fetchImpl)).toBe(false);
-    expect(fetchImpl).not.toHaveBeenCalled();
-  });
-  it("posts to Resend and reports the result", async () => {
-    vi.stubEnv("RESEND_API_KEY", "re_test");
-    vi.stubEnv("MAIL_FROM", "Anzeigenlupe <hallo@anzeigenlupe.de>");
-    const fetchImpl = vi.fn().mockResolvedValue(new Response("{}", { status: 200 }));
-    expect(await sendMail({ to: "a@b.de", subject: "s", text: "t", replyTo: "c@d.de" }, fetchImpl)).toBe(true);
-    const [url, init] = fetchImpl.mock.calls[0] as [string, RequestInit];
-    expect(url).toBe("https://api.resend.com/emails");
-    expect(JSON.parse(String(init.body))).toEqual({ from: "Anzeigenlupe <hallo@anzeigenlupe.de>", to: ["a@b.de"], subject: "s", text: "t", reply_to: "c@d.de" });
-    fetchImpl.mockResolvedValueOnce(new Response("{}", { status: 422 }));
-    expect(await sendMail({ to: "a@b.de", subject: "s", text: "t" }, fetchImpl)).toBe(false);
   });
 });
