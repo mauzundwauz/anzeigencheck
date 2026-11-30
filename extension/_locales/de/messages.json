@@ -1,6 +1,6 @@
 {
   "ext_name": {
-    "message": "Anzeigencheck – Betrugsprüfung für Kleinanzeigen"
+    "message": "{{PRODUCT_NAME}} – Betrugsprüfung für Inserate"
   },
   "ext_description": {
     "message": "Prüft eine Kleinanzeige mit einem Klick: Bildersuche, Textabgleich und typische Betrugsmuster."
@@ -42,7 +42,7 @@
     "message": "Heute noch $1 von $2 kostenlosen Prüfungen."
   },
   "disclaimer": {
-    "message": "Hinweis, kein Urteil. Anzeigencheck gehört nicht zu Kleinanzeigen."
+    "message": "Hinweis, kein Urteil. {{PRODUCT_NAME}} gehört nicht zu Kleinanzeigen."
   },
   "error_limit_reached": {
     "message": "Du hast heute alle $1 kostenlosen Prüfungen genutzt. Morgen geht es weiter."

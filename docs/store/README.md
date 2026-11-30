@@ -1,15 +1,22 @@
-# Chrome Web Store: Eintrag für Anzeigencheck
+# Chrome Web Store: Eintrag für Anzeigenlupe
+
+> Name entschieden am 30.11.2026: **Anzeigenlupe**, Domain **anzeigenlupe.de**.
+> Der Name steht in der Erweiterung nur in `extension/build.mjs` (überschreibbar mit `PRODUCT_NAME`);
+> Bilder neu: `npm run ext:build && node scripts/store/assets.mjs`.
+> „Kleinanzeigen“ darf nicht in den Namen.
+>
+> **Vor dem Hochladen:** anzeigenlupe.de muss mit dem Vercel-Projekt verbunden sein. Das Store-Paket
+> (`npm run ext:zip`) spricht `https://anzeigenlupe.de` an, und die Prüfer testen die Erweiterung live.
 
 Alles, was beim Anlegen im [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole)
-abgefragt wird. Das Paket baut `npm run ext:zip` (→ `extension/anzeigencheck-<version>.zip`).
+abgefragt wird. Das Paket baut `npm run ext:zip` (→ `extension/anzeigenlupe-<version>.zip`).
 
 ## Vorher klären
 
 - **Entwicklerkonto:** einmalig 5 US-$, auf P² Ventures UG (Anbietername, Adresse, E-Mail).
-- **Datenschutzerklärung:** Pflicht-URL. Kommt aus dem Webseiten-Thread (`/de/datenschutz`).
-- **Name mit „Kleinanzeigen“:** beschreibende Nennung („für Kleinanzeigen“) ist üblich, der
-  Hinweis „gehört nicht zu Kleinanzeigen“ steht im Panel und unten in der Beschreibung. Falls
-  Google das als Markenproblem wertet: Name auf „Anzeigencheck – Betrugsprüfung für Online-Inserate“ ändern.
+- **Datenschutzerklärung:** `https://anzeigenlupe.de/de/privacy` (en: `/en/privacy`), Impressum `/de/imprint`. Live mit dem Webseiten-PR.
+- **Kleinanzeigen nur beschreibend:** nicht im Namen, nur im Text („funktioniert auf Kleinanzeigen.de“)
+  mit dem Hinweis „gehört nicht zu Kleinanzeigen“.
 
 ## Grunddaten
 
@@ -23,14 +30,14 @@ abgefragt wird. Das Paket baut `npm run ext:zip` (→ `extension/anzeigencheck-<
 
 ## Texte Deutsch
 
-**Name:** Anzeigencheck – Betrugsprüfung für Kleinanzeigen
+**Name:** Anzeigenlupe – Betrugsprüfung für Inserate
 
 **Kurzbeschreibung (max. 132 Zeichen):**
 Prüft eine Kleinanzeige mit einem Klick: Bildersuche, Textabgleich und typische Betrugsmuster.
 
 **Beschreibung:**
 
-Schon mal fast auf eine Fake-Anzeige reingefallen? Anzeigencheck prüft ein Inserat auf
+Schon mal fast auf eine Fake-Anzeige reingefallen? Anzeigenlupe prüft ein Inserat auf
 Kleinanzeigen mit einem Klick und zeigt dir, was verdächtig ist.
 
 So funktioniert's
@@ -53,19 +60,19 @@ Datenschutz
 • Für das Tageslimit zählen wir pro Gerät mit einer zufälligen ID, gespeichert wird nur ein
   nicht umkehrbarer Hash.
 
-Hinweis: Das Ergebnis ist eine Einschätzung, kein Urteil. Anzeigencheck ist ein unabhängiges
+Hinweis: Das Ergebnis ist eine Einschätzung, kein Urteil. Anzeigenlupe ist ein unabhängiges
 Angebot und gehört nicht zu Kleinanzeigen.
 
 ## Texte Englisch
 
-**Name:** Anzeigencheck – scam check for Kleinanzeigen
+**Name:** Anzeigenlupe – scam check for classified ads
 
 **Short description:**
 Checks a Kleinanzeigen listing in one click: reverse image search, text match and typical scam patterns.
 
 **Description:**
 
-Almost fell for a fake listing? Anzeigencheck checks a listing on Kleinanzeigen in one click and
+Almost fell for a fake listing? Anzeigenlupe checks a listing on Kleinanzeigen in one click and
 shows you what looks suspicious.
 
 How it works
@@ -86,7 +93,7 @@ Privacy
 • We store no listings and no personal data. A listing is only processed for the check and then discarded.
 • For the daily limit we count per device with a random ID; only an irreversible hash is stored.
 
-Note: the result is an assessment, not a verdict. Anzeigencheck is independent and not affiliated with Kleinanzeigen.
+Note: the result is an assessment, not a verdict. Anzeigenlupe is independent and not affiliated with Kleinanzeigen.
 
 ## Datenschutz-Angaben im Dashboard („Privacy practices“)
 
@@ -98,7 +105,7 @@ Kleinanzeigen-Inserate auf Betrugsmerkmale prüfen und das Ergebnis auf der Anze
 | Berechtigung | Begründung |
 |---|---|
 | `storage` | Speichert lokal eine zufällige Geräte-ID für das kostenlose Tageslimit und die Verbindung zum Pro-Konto. |
-| Host `https://anzeigencheck.vercel.app/*` | Die Erweiterung schickt die geöffnete Anzeige zur Prüfung an unsere API und erhält das Ergebnis. |
+| Host `https://anzeigenlupe.de/*` | Die Erweiterung schickt die geöffnete Anzeige zur Prüfung an unsere API und erhält das Ergebnis. |
 | Content Script auf `https://www.kleinanzeigen.de/s-anzeige/*` | Liest Titel, Preis, Beschreibung, Foto-URL und Verkäuferangaben der geöffneten Anzeige und zeigt Knopf und Ergebnis an. Läuft nur auf Anzeigenseiten. |
 
 **Remote Code:** Nein. Der gesamte Code ist im Paket enthalten.

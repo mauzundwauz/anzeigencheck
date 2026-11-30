@@ -25,3 +25,10 @@
 - Playwright mit geladener Erweiterung: Panel für hohes Risiko, unauffällig und Tageslimit (Screenshots).
 - Connect-Link gegen einen lokalen Server geklickt: neuer Tab öffnet
   `http://127.0.0.1:4011/de/connect#device=<gespeicherte Geräte-ID>`.
+
+## Produktname austauschbar
+
+Name seit 30.11.2026: **Anzeigenlupe** („Anzeigencheck“ kollidierte mit anzeigencheck.de). Er steht
+in der Erweiterung nur als `{{PRODUCT_NAME}}` in `_locales` und wird beim Build gesetzt
+(`PRODUCT_NAME=…`, Standard „Anzeigenlupe“). Das Store-Paket spricht `https://anzeigenlupe.de` an. „Kleinanzeigen“ steht nicht mehr im Namen.
+Store-Bilder neu erzeugen: `PRODUCT_NAME=… npm run ext:build && PRODUCT_NAME=… node scripts/store/assets.mjs`.

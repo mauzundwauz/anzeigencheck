@@ -7,6 +7,8 @@ import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const out = join(here, "dist");
+// Product name lives only here (and docs/store); PRODUCT_NAME overrides it.
+const productName = process.env.PRODUCT_NAME ?? "Anzeigenlupe";
 const api = (process.env.API_BASE_URL ?? "http://localhost:3000").replace(/\/$/, "");
 
 rmSync(out, { recursive: true, force: true });
@@ -24,7 +26,11 @@ await build({
 
 const manifest = readFileSync(join(here, "manifest.json"), "utf8").replace("__API_ORIGIN__", new URL(api).origin);
 writeFileSync(join(out, "manifest.json"), manifest);
-cpSync(join(here, "_locales"), join(out, "_locales"), { recursive: true });
+for (const lang of ["de", "en"]) {
+  mkdirSync(join(out, "_locales", lang), { recursive: true });
+  const messages = readFileSync(join(here, "_locales", lang, "messages.json"), "utf8").replaceAll("{{PRODUCT_NAME}}", productName);
+  writeFileSync(join(out, "_locales", lang, "messages.json"), messages);
+}
 mkdirSync(join(out, "icons"));
 for (const size of [16, 32, 48, 128]) cpSync(join(here, `icons/icon-${size}.png`), join(out, `icons/icon-${size}.png`));
-console.log(`extension built for ${api} -> ${out}`);
+console.log(`${productName} built for ${api} -> ${out}`);
