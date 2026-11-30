@@ -106,7 +106,8 @@ Kleinanzeigen-Inserate auf Betrugsmerkmale prüfen und das Ergebnis auf der Anze
 |---|---|
 | `storage` | Speichert lokal eine zufällige Geräte-ID für das kostenlose Tageslimit und die Verbindung zum Pro-Konto. |
 | Host `https://anzeigenlupe.de/*` | Die Erweiterung schickt die geöffnete Anzeige zur Prüfung an unsere API und erhält das Ergebnis. |
-| Content Script auf `https://www.kleinanzeigen.de/s-anzeige/*` | Liest Titel, Preis, Beschreibung, Foto-URL und Verkäuferangaben der geöffneten Anzeige und zeigt Knopf und Ergebnis an. Läuft nur auf Anzeigenseiten. |
+| `contextMenus` | Eintrag „Markierten Chat prüfen“ im Rechtsklick-Menü, nur auf kleinanzeigen.de und nur bei markiertem Text. |
+| Content Script auf `https://www.kleinanzeigen.de/*` | Auf Anzeigenseiten: liest Titel, Preis, Beschreibung, Foto-URL und Verkäuferangaben und zeigt Knopf und Ergebnis an. Auf Nachrichtenseiten: prüft vom Nutzer markierten Chat-Text direkt im Browser; der Text wird nicht gesendet. |
 
 **Remote Code:** Nein. Der gesamte Code ist im Paket enthalten.
 
