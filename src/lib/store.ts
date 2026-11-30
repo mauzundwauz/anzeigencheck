@@ -4,8 +4,10 @@ export function chromeStoreUrl(): string | null {
   return url && url.startsWith("https://") ? url : null;
 }
 
-/** Public contact address for the site; until set, contact links go to the imprint. */
-export function contactEmail(): string | null {
+const DEFAULT_CONTACT_EMAIL = "hallo@anzeigenlupe.de";
+
+/** Public contact address for the site (also in the imprint); NEXT_PUBLIC_CONTACT_EMAIL overrides it. */
+export function contactEmail(): string {
   const mail = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim();
-  return mail && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail) ? mail : null;
+  return mail && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail) ? mail : DEFAULT_CONTACT_EMAIL;
 }

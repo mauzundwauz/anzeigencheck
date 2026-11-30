@@ -8,20 +8,20 @@ import { Send } from "lucide-react";
  * Contact form without a backend: it opens the visitor's mail program with
  * subject and text filled in. Nothing is sent to or stored by us.
  */
-export function ContactForm({ email }: { email: string | null }) {
+export function ContactForm({ email }: { email: string }) {
   const t = useTranslations("contactPage");
   const [name, setName] = useState("");
   const [topic, setTopic] = useState("");
   const [message, setMessage] = useState("");
   const topics = [t("topicQuestion"), t("topicFeedback"), t("topicScam"), t("topicPro"), t("topicOther")];
-  const ready = email !== null && topic !== "" && message.trim() !== "";
+  const ready = topic !== "" && message.trim() !== "";
 
   return (
     <form
       className="card rounded-2xl p-6"
       onSubmit={(e) => {
         e.preventDefault();
-        if (!ready || !email) return;
+        if (!ready) return;
         const body = name.trim() ? `${message}\n\n${name.trim()}` : message;
         window.location.href = `mailto:${email}?subject=${encodeURIComponent(`Anzeigenlupe: ${topic}`)}&body=${encodeURIComponent(body)}`;
       }}
@@ -41,7 +41,7 @@ export function ContactForm({ email }: { email: string | null }) {
       <button type="submit" className="btn btn-primary mt-5 w-full rounded-xl py-3.5 font-display text-[13px]" disabled={!ready} aria-disabled={!ready}>
         <Send className="size-4" aria-hidden /> {t("send")}
       </button>
-      <p className="mt-3 text-[10.5px] leading-snug text-muted">{email ? t("mailHint") : t("noEmail")}</p>
+      <p className="mt-3 text-[10.5px] leading-snug text-muted">{t("mailHint")}</p>
     </form>
   );
 }

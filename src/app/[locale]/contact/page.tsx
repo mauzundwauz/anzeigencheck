@@ -32,11 +32,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
                 <Mail className="mt-0.5 size-6 shrink-0 text-brand" aria-hidden />
                 <div>
                   <p className="font-display font-bold">{t("emailT")}</p>
-                  {mail ? (
-                    <a href={`mailto:${mail}`} className="text-[14px] text-brand hover:underline">{mail}</a>
-                  ) : (
-                    <Link href="/imprint" className="text-[14px] text-brand hover:underline">{t("emailImprint")}</Link>
-                  )}
+                  <a href={`mailto:${mail}`} className="text-[14px] text-brand hover:underline">{mail}</a>
                 </div>
               </div>
               <div className={box}>

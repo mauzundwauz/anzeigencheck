@@ -15,8 +15,9 @@ Marke: **Anzeigenlupe** (Domain anzeigenlupe.de, seit 30.11.2026; Code und Repo 
   Abo verwalten (Stripe-Kundenportal), verbundene Geräte (bis 5, einzeln entfernbar).
 - **Verbinden** `/de/connect#device=<id>`: öffnet die Erweiterung. Nach dem Login wird das
   Gerät dem Konto zugeordnet; ab dann gilt Pro in diesem Chrome.
-- **Datenschutz** `/de/privacy`, **Impressum** `/de/imprint` (Platzhalter in eckigen Klammern
-  müssen vor dem Store-Eintrag gefüllt werden).
+- **Datenschutz** `/de/privacy`, **Impressum** `/de/imprint`: Anbieter ist Anzeigenlupe c/o
+  P² Ventures UG (haftungsbeschränkt), Kontakt hallo@anzeigenlupe.de (30.11.2026). Dieselbe Adresse
+  nutzt die Kontaktseite, solange `NEXT_PUBLIC_CONTACT_EMAIL` nichts anderes vorgibt.
 
 ## Technik
 
