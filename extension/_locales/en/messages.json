@@ -1,6 +1,6 @@
 {
   "ext_name": {
-    "message": "Anzeigencheck – scam check for Kleinanzeigen"
+    "message": "{{PRODUCT_NAME}} – scam check for classified ads"
   },
   "ext_description": {
     "message": "Checks a classified listing in one click: image search, text match and typical scam patterns."
@@ -42,7 +42,7 @@
     "message": "$1 of $2 free checks left today."
   },
   "disclaimer": {
-    "message": "A hint, not a verdict. Anzeigencheck is not affiliated with Kleinanzeigen."
+    "message": "A hint, not a verdict. {{PRODUCT_NAME}} is not affiliated with Kleinanzeigen."
   },
   "error_limit_reached": {
     "message": "You have used all $1 free checks for today. See you tomorrow."
@@ -72,7 +72,7 @@
     "message": "The seller wants to talk outside Kleinanzeigen (WhatsApp, email, phone)."
   },
   "finding_off_platform_payment": {
-    "message": "An unusual payment method is mentioned (gift card, crypto, Western Union)."
+    "message": "An unusual payment method is mentioned (gift or credit card like Steam or Paysafe, crypto, Western Union)."
   },
   "finding_friends_payment": {
     "message": "PayPal “Friends and Family” is requested. It has no buyer protection."
@@ -94,5 +94,17 @@
   },
   "finding_foreign_seller_story": {
     "message": "Typical story: the seller is supposedly abroad and can only ship."
+  },
+  "plan_pro": {
+    "message": "Pro: unlimited checks (fair use)"
+  },
+  "connect_account": {
+    "message": "Connect your account or get Pro"
+  },
+  "connect_pro": {
+    "message": "Get Pro or connect your account"
+  },
+  "finding_courier_story": {
+    "message": "A supposed courier or shipping company is to bring the goods or the money. This is a known trick."
   }
 }

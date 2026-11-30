@@ -1,4 +1,5 @@
 import type { AdSnapshot, CheckResult } from "../../src/lib/check/types";
+import { connectUrl } from "./connect";
 
 /**
  * Service worker: owns the device id and talks to the API, so the content
@@ -8,6 +9,7 @@ import type { AdSnapshot, CheckResult } from "../../src/lib/check/types";
 declare const __API_BASE_URL__: string;
 
 export type CheckMessage = { type: "check"; ad: AdSnapshot };
+export type ConnectMessage = { type: "connect" };
 export type CheckReply =
   | { ok: true; result: CheckResult }
   | { ok: false; error: "limit_reached" | "invalid_request" | "network" | "unavailable"; limit?: number };
@@ -39,7 +41,15 @@ async function check(ad: AdSnapshot): Promise<CheckReply> {
   }
 }
 
-chrome.runtime.onMessage.addListener((msg: CheckMessage, _sender, sendResponse) => {
+async function connect(): Promise<void> {
+  await chrome.tabs.create({ url: connectUrl(__API_BASE_URL__, await deviceId(), chrome.i18n.getUILanguage()) });
+}
+
+chrome.runtime.onMessage.addListener((msg: CheckMessage | ConnectMessage, _sender, sendResponse) => {
+  if (msg?.type === "connect") {
+    connect().then(() => sendResponse({ ok: true }));
+    return true;
+  }
   if (msg?.type !== "check") return false;
   check(msg.ad).then(sendResponse);
   return true; // async response

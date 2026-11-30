@@ -1,6 +1,6 @@
 {
   "ext_name": {
-    "message": "Anzeigencheck – Betrugsprüfung für Kleinanzeigen"
+    "message": "{{PRODUCT_NAME}} – Betrugsprüfung für Inserate"
   },
   "ext_description": {
     "message": "Prüft eine Kleinanzeige mit einem Klick: Bildersuche, Textabgleich und typische Betrugsmuster."
@@ -42,7 +42,7 @@
     "message": "Heute noch $1 von $2 kostenlosen Prüfungen."
   },
   "disclaimer": {
-    "message": "Hinweis, kein Urteil. Anzeigencheck gehört nicht zu Kleinanzeigen."
+    "message": "Hinweis, kein Urteil. {{PRODUCT_NAME}} gehört nicht zu Kleinanzeigen."
   },
   "error_limit_reached": {
     "message": "Du hast heute alle $1 kostenlosen Prüfungen genutzt. Morgen geht es weiter."
@@ -72,7 +72,7 @@
     "message": "Der Verkäufer will außerhalb von Kleinanzeigen schreiben (WhatsApp, E-Mail, Telefon)."
   },
   "finding_off_platform_payment": {
-    "message": "Es wird eine unübliche Zahlart genannt (Gutscheinkarte, Krypto, Western Union)."
+    "message": "Es wird eine unübliche Zahlart genannt (Gutschein- oder Guthabenkarte wie Steam oder Paysafe, Krypto, Western Union)."
   },
   "finding_friends_payment": {
     "message": "PayPal „Freunde und Familie“ wird verlangt. Dabei gibt es keinen Käuferschutz."
@@ -94,5 +94,17 @@
   },
   "finding_foreign_seller_story": {
     "message": "Typische Geschichte: Verkäufer ist angeblich im Ausland und kann nur versenden."
+  },
+  "plan_pro": {
+    "message": "Pro: unbegrenzt prüfen (fair use)"
+  },
+  "connect_account": {
+    "message": "Mit Konto verbinden oder Pro holen"
+  },
+  "connect_pro": {
+    "message": "Pro holen oder mit Konto verbinden"
+  },
+  "finding_courier_story": {
+    "message": "Ein angeblicher Kurier oder eine Spedition soll Ware oder Geld bringen. Das ist eine bekannte Masche."
   }
 }

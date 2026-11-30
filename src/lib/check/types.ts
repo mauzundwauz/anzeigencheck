@@ -50,7 +50,8 @@ export type FindingCode =
   | "phishing_link"
   | "new_seller_expensive"
   | "shipping_only_expensive"
-  | "foreign_seller_story";
+  | "foreign_seller_story"
+  | "courier_story";
 
 export type SearchHit = {
   title: string;
@@ -76,7 +77,7 @@ export type CheckResult = {
   usage: {
     remaining: number;
     limit: number;
-    /** "pro" when the device is linked to an account with an active subscription (0002). */
+    /** "pro" when the device is linked to an account with an active subscription (0002); absent means free. */
     plan?: "free" | "pro";
   };
 };
