@@ -41,7 +41,7 @@ const TEXT_RULES: Rule[] = [
     patterns: [
       /western\s*union/i,
       /moneygram/i,
-      /\b(paysafe|amazon|apple|google\s*play)[-\s]?(karte|card|gutschein)/i,
+      /\b(paysafe|amazon|apple|google\s*play|steam|itunes|xbox|playstation|psn)[-\s]?(karte|card|gutschein|guthaben)/i,
       /\bkrypto|bitcoin|\busdt\b/i,
     ],
   },
@@ -80,6 +80,17 @@ const TEXT_RULES: Rule[] = [
       /\b(bin|lebe|wohne|arbeite)\s+(gerade|zur\s+zeit|derzeit|momentan)?\s*(im|in)\s+(ausland|spanien|england|frankreich|italien|polen|rumänien)/i,
       /\b(montage|soldat|bohrinsel)\b/i,
       /\bversand\s+(per|über|mit)\s+(dhl|dpd|ups)\s+(express\s+)?(aus|von)\s+(dem\s+)?ausland/i,
+    ],
+  },
+  {
+    // "my courier/shipping company picks it up and brings the money" – classic for buyers and sellers
+    code: "courier_story",
+    weight: 20,
+    patterns: [
+      /\b(mein|ein|unser|der)\s+(kurier|kurierdienst|spediteur|fahrer|transportunternehmen|spedition)\b/i,
+      /\b(kurier|spedition|spediteur)\w*\s+(holt|abholt|bringt|kommt|liefert)/i,
+      /\b(dhl|dpd|ups|hermes|gls)\s+(holt|abholt|bringt\s+das\s+geld|bezahlt)/i,
+      /\b(per|über|mit)\s+(kurier|spedition)\b/i,
     ],
   },
 ];
