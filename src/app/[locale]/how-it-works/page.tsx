@@ -93,18 +93,15 @@ export default async function HowItWorksPage({ params }: { params: Promise<{ loc
         </Section>
 
         <section className="mx-auto max-w-[1024px] px-4 sm:px-9">
-          <div className="grid items-center gap-6 rounded-2xl bg-[linear-gradient(90deg,#e6f7ec_0%,#f1fbf5_100%)] px-6 py-6 md:grid-cols-[1fr_1.6fr]">
+          <div className="grid items-center gap-6 rounded-2xl bg-[linear-gradient(90deg,#e6f7ec_0%,#f1fbf5_100%)] px-6 py-6 md:grid-cols-[1fr_2fr]">
             <div>
               <h2 className="font-display text-[21.5px] font-extrabold leading-tight tracking-[-0.02em]">{t("platformsTitle")}</h2>
               <p className="mt-1.5 text-[14px] leading-snug text-ink/80">{t("platformsLead")}</p>
             </div>
-            <ul className="flex flex-wrap gap-2.5 md:flex-nowrap md:justify-end">
-              <li className="flex items-center gap-2 rounded-xl border border-line bg-white px-5 py-3.5 font-display font-bold shadow-sm">
-                <span className="size-2.5 rounded-full bg-go" aria-hidden /> Kleinanzeigen <span className="text-xs font-semibold text-brand">{t("live")}</span>
-              </li>
-              {["Vinted", "willhaben"].map((name) => (
-                <li key={name} className="flex items-center gap-2 rounded-xl border border-line bg-white/70 px-5 py-3.5 font-display font-bold text-ink/60 shadow-sm">
-                  {name} <span className="text-xs font-semibold">{t("planned")}</span>
+            <ul className="flex flex-wrap gap-2.5 md:justify-end">
+              {["Kleinanzeigen", "willhaben", "markt.de", "Vinted"].map((name) => (
+                <li key={name} className="flex items-center gap-2 whitespace-nowrap rounded-xl border border-line bg-white px-3.5 py-3 font-display font-bold shadow-sm">
+                  <span className="size-2.5 rounded-full bg-go" aria-hidden /> {name}
                 </li>
               ))}
             </ul>

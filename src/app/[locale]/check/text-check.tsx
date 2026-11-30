@@ -138,9 +138,9 @@ export function TextCheck({ installButton }: { installButton: ReactNode }) {
 
       <div className="mt-4 flex flex-wrap items-center gap-2.5 text-[14px]">
         <span className="mr-1 text-ink/80">{t("platforms")}</span>
-        <span className="rounded-lg border border-line bg-white px-3 py-1.5 font-bold shadow-sm">Kleinanzeigen</span>
-        <span className="rounded-lg border border-line bg-white px-3 py-1.5 text-ink/75 shadow-sm">{t("planned", { name: "Vinted" })}</span>
-        <span className="rounded-lg border border-line bg-white px-3 py-1.5 text-ink/75 shadow-sm">{t("planned", { name: "willhaben" })}</span>
+        {["Kleinanzeigen", "willhaben", "markt.de", "Vinted"].map((name) => (
+          <span key={name} className="rounded-lg border border-line bg-white px-3 py-1.5 font-bold shadow-sm">{name}</span>
+        ))}
         <span className="ml-auto flex items-center gap-1.5 text-ink/80"><Lock className="size-4" aria-hidden /> {t("local")}</span>
       </div>
     </div>
