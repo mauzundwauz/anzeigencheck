@@ -1,8 +1,8 @@
 import type { ProviderStatus, SearchHit } from "./types";
 
 /**
- * Search providers. Both use SerpApi (https://serpapi.com): Google Lens for
- * the reverse image search and Google web search for the exact text match.
+ * Search providers. Both use SerpApi (https://serpapi.com): Google Lens
+ * (exact matches) for the reverse image search and Google web search for the exact text match.
  * Without `SERPAPI_API_KEY` both return "skipped", so the check still runs
  * on heuristics alone (local development, free tier exhausted).
  */
@@ -15,7 +15,7 @@ const MAX_HITS = 10;
 
 type Fetch = typeof fetch;
 
-type SerpItem = { title?: unknown; link?: unknown; source?: unknown; displayed_link?: unknown };
+type SerpItem = { title?: unknown; link?: unknown; source?: unknown; displayed_link?: unknown; snippet?: unknown };
 
 function toHits(items: unknown): SearchHit[] {
   if (!Array.isArray(items)) return [];
@@ -31,6 +31,7 @@ function toHits(items: unknown): SearchHit[] {
           : typeof i.displayed_link === "string"
             ? i.displayed_link
             : "",
+      ...(typeof i.snippet === "string" ? { snippet: i.snippet } : {}),
     }));
 }
 
@@ -50,8 +51,14 @@ export async function reverseImageSearch(
 ): Promise<ProviderResult> {
   if (!apiKey || !imageUrl) return { status: "skipped", hits: [] };
   try {
-    const data = await serp({ engine: "google_lens", url: imageUrl, hl: "de", country: "de" }, apiKey, fetchImpl);
-    return { status: "ok", hits: toHits(data.visual_matches) };
+    // exact_matches = the same photo elsewhere. visual_matches would only be
+    // similar-looking items (any other iPhone), which says nothing about a copy.
+    const data = await serp(
+      { engine: "google_lens", type: "exact_matches", url: imageUrl, hl: "de", country: "de" },
+      apiKey,
+      fetchImpl,
+    );
+    return { status: "ok", hits: toHits(data.exact_matches) };
   } catch {
     return { status: "error", hits: [] };
   }

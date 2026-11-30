@@ -56,6 +56,8 @@ export type SearchHit = {
   title: string;
   url: string;
   source: string;
+  /** Text excerpt from the search engine; only used server-side to verify a text match. */
+  snippet?: string;
 };
 
 export type ProviderStatus = "ok" | "skipped" | "error";
