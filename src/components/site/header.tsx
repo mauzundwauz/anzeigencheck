@@ -4,6 +4,7 @@ import { Link } from "@/i18n/navigation";
 import { getCurrentUser } from "@/lib/auth/session";
 import { Logo } from "./logo";
 import { NavLinks, type NavItem } from "./nav-links";
+import { ThemeToggle } from "./theme-toggle";
 
 export async function SiteHeader({ minimal = false }: { minimal?: boolean }) {
   const t = await getTranslations("nav");
@@ -21,7 +22,7 @@ export async function SiteHeader({ minimal = false }: { minimal?: boolean }) {
     </Link>
   );
   return (
-    <header className="sticky top-0 z-30 bg-white/95 shadow-[0_1px_0_rgba(0,0,0,.04)] backdrop-blur">
+    <header className="sticky top-0 z-30 bg-bg/95 shadow-[0_1px_0_rgba(0,0,0,.04)] backdrop-blur">
       <div className="mx-auto flex h-[3.4rem] max-w-[1024px] items-center justify-between gap-3 px-4 sm:px-9">
         <Link href="/" aria-label="Anzeigenlupe" className="shrink-0">
           <Logo />
@@ -32,6 +33,7 @@ export async function SiteHeader({ minimal = false }: { minimal?: boolean }) {
           </nav>
         )}
         <div className="flex items-center gap-2">
+          <ThemeToggle label={t("themeToggle")} />
           <span className="hidden sm:inline-flex">{account}</span>
           {!minimal && (
             <Link href="/check" className="btn btn-primary hidden whitespace-nowrap rounded-lg px-4 py-2 text-[13px] sm:inline-flex">

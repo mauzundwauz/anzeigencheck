@@ -22,6 +22,41 @@
   --hero-2: #0d5a48;
   --hero-ink: #eef8f2;
   --shadow: 0 6px 24px -8px rgba(1, 45, 43, .16), 0 1px 3px rgba(1, 45, 43, .06);
+  /* Light green badges and bands, warning and danger boxes. */
+  --tint: #d9f3e2;
+  --tint-ink: #0a6b30;
+  --band-a: #e6f7ec;
+  --band-b: #f1fbf5;
+  --danger-bg: #fde8e8;
+  --danger-ink: #d61f1f;
+  --danger-text: #4a2020;
+  --warn-bg: #fff3d6;
+  --warn-ink: #9a6a00;
+  color-scheme: light;
+}
+
+/* Dark mode: follows the system unless the visitor picked a theme in the header
+   (data-theme on <html>, set before paint by the script in the layout). The deep
+   teal-green of the hero becomes the page colour; the brand green stays. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #071a1b; --surface: #0e2627; --soft: #103026; --ink: #e6f2ec; --muted: #a8bcb3;
+    --line: #20403d; --brand: #2fbf62; --brand-hover: #45d277; --go: #2fbf62;
+    --shadow: 0 6px 24px -8px rgba(0, 0, 0, .55), 0 1px 3px rgba(0, 0, 0, .35);
+    --tint: #14452b; --tint-ink: #8be6ab; --band-a: #0f3127; --band-b: #0c2624;
+    --danger-bg: #3b1618; --danger-ink: #ff8a8a; --danger-text: #f2c9c9;
+    --warn-bg: #3a2c0c; --warn-ink: #f2c14e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #071a1b; --surface: #0e2627; --soft: #103026; --ink: #e6f2ec; --muted: #a8bcb3;
+  --line: #20403d; --brand: #2fbf62; --brand-hover: #45d277; --go: #2fbf62;
+  --shadow: 0 6px 24px -8px rgba(0, 0, 0, .55), 0 1px 3px rgba(0, 0, 0, .35);
+  --tint: #14452b; --tint-ink: #8be6ab; --band-a: #0f3127; --band-b: #0c2624;
+  --danger-bg: #3b1618; --danger-ink: #ff8a8a; --danger-text: #f2c9c9;
+  --warn-bg: #3a2c0c; --warn-ink: #f2c14e;
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -42,6 +77,15 @@
   --color-hero-2: var(--hero-2);
   --color-hero-ink: var(--hero-ink);
   --shadow-card: var(--shadow);
+  --color-tint: var(--tint);
+  --color-tint-ink: var(--tint-ink);
+  --color-band-a: var(--band-a);
+  --color-band-b: var(--band-b);
+  --color-danger-bg: var(--danger-bg);
+  --color-danger-ink: var(--danger-ink);
+  --color-danger-text: var(--danger-text);
+  --color-warn-bg: var(--warn-bg);
+  --color-warn-ink: var(--warn-ink);
   --font-sans: "Nunito Sans Variable", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Montserrat Variable", ui-sans-serif, system-ui, sans-serif;
 }
@@ -51,6 +95,14 @@ html, body { overflow-x: clip; }
 body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); }
 h1, h2, h3 { font-family: var(--font-display); }
 ::selection { background: color-mix(in srgb, var(--brand) 25%, transparent); }
+
+/* Illustrations cropped from the designs have light backgrounds; in dark mode
+   they get soft corners and a little less glare. */
+:root[data-theme="dark"] .theme-icon-light, :root:not([data-theme="dark"]) .theme-icon-dark { display: none; }
+:root[data-theme="dark"] .art { border-radius: 1rem; filter: brightness(.9); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .art { border-radius: 1rem; filter: brightness(.9); }
+}
 
 @layer components {
 .btn {

@@ -23,10 +23,10 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   return (
     <>
       <SiteHeader />
-      <main className="bg-[radial-gradient(60%_45%_at_85%_10%,#dff5e7_0%,transparent_70%)]">
+      <main className="bg-[radial-gradient(60%_45%_at_85%_10%,var(--band-a)_0%,transparent_70%)]">
         <section className="mx-auto grid max-w-[1024px] items-center gap-8 px-4 pt-10 sm:px-6 md:grid-cols-[1.2fr_1fr]">
           <div className="pb-6">
-            <span className="rounded-lg bg-[#d9f3e2] px-3 py-1 font-display text-[12.5px] font-bold text-[#0a6b30]">{t("badge")}</span>
+            <span className="rounded-lg bg-tint px-3 py-1 font-display text-[12.5px] font-bold text-tint-ink">{t("badge")}</span>
             <h1 className="mt-5 font-display text-[34px] font-extrabold leading-[1.12] tracking-[-0.02em] sm:text-[42px]">
               {t("titleLead")}
               <br />
@@ -41,7 +41,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             <p className="mt-6 max-w-[34rem] text-[16.5px] leading-snug text-ink/85">{t("lead")}</p>
             <p className="mt-4 max-w-[34rem] text-[14.5px] leading-snug text-ink/75">{t("body")}</p>
           </div>
-          <Image src="/design/check-phone.webp" alt="" width={720} height={500} priority className="w-full [mask-image:radial-gradient(ellipse_70%_75%_at_55%_45%,#000_70%,transparent_100%)]" />
+          <Image src="/design/check-phone.webp" alt="" width={720} height={500} priority className="art w-full [mask-image:radial-gradient(ellipse_70%_75%_at_55%_45%,#000_70%,transparent_100%)]" />
         </section>
 
         <section className="mx-auto grid max-w-[1024px] gap-5 px-4 py-10 sm:px-6 md:grid-cols-3">
@@ -55,8 +55,8 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         </section>
 
         <section className="mx-auto max-w-[1024px] px-4 pb-16 sm:px-6">
-          <div className="relative flex items-center gap-6 overflow-hidden rounded-2xl bg-[linear-gradient(90deg,#e6f7ec_0%,#d6f2e1_100%)] px-6 py-7 sm:px-8">
-            <span className="grid size-16 shrink-0 place-items-center rounded-full bg-white text-brand shadow-sm">
+          <div className="relative flex items-center gap-6 overflow-hidden rounded-2xl bg-[linear-gradient(90deg,var(--band-a)_0%,var(--band-b)_100%)] px-6 py-7 sm:px-8">
+            <span className="grid size-16 shrink-0 place-items-center rounded-full bg-surface text-brand shadow-sm">
               <Leaf className="size-8" strokeWidth={1.75} aria-hidden />
             </span>
             <div className="flex-1">

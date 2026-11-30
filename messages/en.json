@@ -17,7 +17,8 @@
     "menu": "Menu",
     "help": "Help",
     "about": "About",
-    "contact": "Contact"
+    "contact": "Contact",
+    "themeToggle": "Switch light or dark mode"
   },
   "hero": {
     "eyebrow": "Your scam protection for online trading",
@@ -583,5 +584,9 @@
     "messagePlaceholder": "Tell us what it is about …",
     "send": "Send message",
     "mailHint": "The button opens your email program with the message ready. Nothing is stored via this form."
+  },
+  "platformBar": {
+    "title": "Works on",
+    "note": "Brand names and logos belong to their owners. Anzeigenlupe is independent and not affiliated with any of these platforms."
   }
 }

@@ -36,7 +36,7 @@ export default async function CheckPage({ params }: { params: Promise<{ locale: 
   return (
     <>
       <SiteHeader />
-      <main className="bg-[radial-gradient(70%_40%_at_90%_0%,#dff5e7_0%,transparent_70%)]">
+      <main className="bg-[radial-gradient(70%_40%_at_90%_0%,var(--band-a)_0%,transparent_70%)]">
         <section className="mx-auto grid max-w-[1024px] items-end gap-6 px-4 pt-7 sm:px-6 md:grid-cols-[1.6fr_1fr]">
           <div className="pb-8">
             <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[14px] text-ink/80">
@@ -45,11 +45,11 @@ export default async function CheckPage({ params }: { params: Promise<{ locale: 
               <ChevronRight className="size-4" aria-hidden />
               <span>{nav("check")}</span>
             </nav>
-            <AccentHeading as="h1" before={t("titleBefore")} accent={t("titleAccent")} className="mt-7 text-[36px] leading-none sm:text-[49px]" accentClass="text-[#0b7a35]" />
+            <AccentHeading as="h1" before={t("titleBefore")} accent={t("titleAccent")} className="mt-7 text-[36px] leading-none sm:text-[49px]" accentClass="text-tint-ink" />
             <p className="mt-8 max-w-[36rem] text-[17px] leading-snug text-ink/85">{t("lead")}</p>
           </div>
           <div className="hidden md:block">
-            <Image src="/design/check-phone.webp" alt="" width={720} height={500} priority className="w-full [mask-image:radial-gradient(ellipse_70%_75%_at_55%_45%,#000_70%,transparent_100%)]" />
+            <Image src="/design/check-phone.webp" alt="" width={720} height={500} priority className="art w-full [mask-image:radial-gradient(ellipse_70%_75%_at_55%_45%,#000_70%,transparent_100%)]" />
           </div>
         </section>
 
@@ -60,7 +60,7 @@ export default async function CheckPage({ params }: { params: Promise<{ locale: 
         <section className="mx-auto grid max-w-[1000px] gap-6 px-4 py-10 sm:px-6 md:grid-cols-3 md:divide-x md:divide-line">
           {trust.map(({ icon: Icon, title, body }) => (
             <div key={title} className="flex gap-4 md:px-5">
-              <span className="grid size-14 shrink-0 place-items-center rounded-full bg-[#e6f7ec] text-brand">
+              <span className="grid size-14 shrink-0 place-items-center rounded-full bg-tint text-brand">
                 <Icon className="size-8" strokeWidth={1.75} aria-hidden />
               </span>
               <div>
@@ -77,7 +77,7 @@ export default async function CheckPage({ params }: { params: Promise<{ locale: 
             <ol className="mt-4 space-y-4">
               {steps.map(({ title, body }, i) => (
                 <li key={title} className="flex gap-3">
-                  <span className="grid size-8 shrink-0 place-items-center rounded-full bg-gradient-to-b from-[#13a947] to-[#038129] font-display text-[14px] font-bold text-white ring-4 ring-[#e3f6ea]">{i + 1}</span>
+                  <span className="grid size-8 shrink-0 place-items-center rounded-full bg-gradient-to-b from-[#13a947] to-[#038129] font-display text-[14px] font-bold text-white ring-4 ring-tint">{i + 1}</span>
                   <div>
                     <h3 className="font-display text-[14.5px] font-bold">{title}</h3>
                     <p className="mt-0.5 text-[12px] leading-snug text-ink/75">{body}</p>
@@ -87,10 +87,10 @@ export default async function CheckPage({ params }: { params: Promise<{ locale: 
             </ol>
           </div>
           <div className="card rounded-2xl p-3.5">
-            <span className="ml-2 inline-block rounded-lg bg-[#d9f3e2] px-3 py-1 font-display text-[12.5px] font-bold text-[#0a6b30]">{t("exampleBadge")}</span>
+            <span className="ml-2 inline-block rounded-lg bg-tint px-3 py-1 font-display text-[12.5px] font-bold text-tint-ink">{t("exampleBadge")}</span>
             <div className="mt-2 [&>.card]:border-0 [&>.card]:shadow-none"><ExampleResult compact /></div>
           </div>
-          <div className="rounded-2xl bg-[linear-gradient(160deg,#e6f7ec_0%,#f2fbf5_100%)] p-6">
+          <div className="rounded-2xl bg-[linear-gradient(160deg,var(--band-a)_0%,var(--band-b)_100%)] p-6">
             <h2 className="flex items-center gap-2 font-display text-[18px] font-bold">
               <Lightbulb className="size-7 text-brand" aria-hidden /> {t("tipsTitle")}
             </h2>

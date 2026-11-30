@@ -3,9 +3,10 @@
  * text lines, price) with a green shield and check in the lens.
  */
 export function LogoMark({ className = "size-11", onDark = false }: { className?: string; onDark?: boolean }) {
-  const ring = onDark ? "#ffffff" : "#0d1b14";
+  // The ring follows the text colour, so it turns light in dark mode.
+  const ring = onDark ? "#ffffff" : "currentColor";
   return (
-    <svg viewBox="0 0 48 48" className={className} aria-hidden>
+    <svg viewBox="0 0 48 48" className={`${onDark ? "" : "text-ink"} ${className}`} aria-hidden>
       <path d="M14.5 33.5 5 43" stroke={ring} strokeWidth="5.5" strokeLinecap="round" />
       <circle cx="26" cy="21" r="17" fill="#fff" stroke={ring} strokeWidth="3.6" />
       <rect x="15.5" y="11" width="18" height="12" rx="1.8" fill="#5cc29a" />
