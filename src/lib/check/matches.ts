@@ -79,7 +79,11 @@ export function adIdFromUrl(url: string): string | null {
   return m ? m[1] : null;
 }
 
-export function withoutOwnListing(hits: SearchHit[], ownUrl: string, ownAdId: string | null): SearchHit[] {
+export function withoutOwnListing(
+  hits: SearchHit[],
+  ownUrl: string,
+  ownAdId: string | null,
+): SearchHit[] {
   const own = ownAdId ?? adIdFromUrl(ownUrl);
   const seen = new Set<string>();
   return hits.filter((h) => {
@@ -95,7 +99,8 @@ export function withoutOwnListing(hits: SearchHit[], ownUrl: string, ownAdId: st
 /** Kleinanzeigen pages that are not a single listing (search, category, profile). */
 export function isKleinanzeigenNonListing(url: string): boolean {
   const host = hostOf(url);
-  if (host !== "kleinanzeigen.de" && !host.endsWith(".kleinanzeigen.de")) return false;
+  if (host !== "kleinanzeigen.de" && !host.endsWith(".kleinanzeigen.de"))
+    return false;
   return !/\/s-anzeige\//.test(url);
 }
 
@@ -127,7 +132,10 @@ export function sharesPhrase(text: string, phrase: string): boolean {
  * pages, no Kleinanzeigen search pages, and the snippet must contain a run of
  * the searched phrase (search engines loosen quoted queries).
  */
-export function verifiedTextHits(hits: SearchHit[], phrase: string | null): SearchHit[] {
+export function verifiedTextHits(
+  hits: SearchHit[],
+  phrase: string | null,
+): SearchHit[] {
   if (!phrase) return [];
   return hits.filter(
     (h) =>
@@ -149,27 +157,109 @@ export function relevantImageHits(hits: SearchHit[]): SearchHit[] {
  */
 export const COMMERCIAL_ELSEWHERE_WEIGHT = 5;
 
-const shopName = (h: SearchHit) => (hostOf(h.url) === "google.com" ? h.source : hostOf(h.url));
+const shopName = (h: SearchHit) =>
+  hostOf(h.url) === "google.com" ? h.source : hostOf(h.url);
 
-export function imageFindings(hits: SearchHit[], commercial = false): Finding[] {
+/** Classifieds sites: a hit there is another person's listing, not a product page. */
+const CLASSIFIEDS_HOSTS = [
+  "kleinanzeigen.",
+  "willhaben.",
+  "markt.de",
+  "quoka.",
+  "shpock.",
+  "vinted.",
+  "locanto.",
+  "kalaydo.",
+];
+
+/**
+ * Kleinanzeigen page titles read "<title> in <Bundesland> - <Ort>"; Lens
+ * often hides the URL behind a google.com redirect, then the title is the
+ * only hint that the hit is a listing.
+ */
+const STATES = [
+  "Baden-Württemberg",
+  "Bayern",
+  "Berlin",
+  "Brandenburg",
+  "Bremen",
+  "Hamburg",
+  "Hessen",
+  "Mecklenburg-Vorpommern",
+  "Niedersachsen",
+  "Nordrhein-Westfalen",
+  "Rheinland-Pfalz",
+  "Saarland",
+  "Sachsen",
+  "Sachsen-Anhalt",
+  "Schleswig-Holstein",
+  "Thüringen",
+];
+const LISTING_TITLE = new RegExp(
+  `\\sin\\s+(?:${STATES.join("|")})\\s+-\\s+\\S`,
+);
+
+export function isOtherListing(h: SearchHit): boolean {
+  return (
+    adIdFromUrl(h.url) !== null ||
+    onSite(h, CLASSIFIEDS_HOSTS) ||
+    LISTING_TITLE.test(h.title)
+  );
+}
+
+/**
+ * Private sellers take their own photos. The same photo in another person's
+ * listing (often in another town) is the typical sign of a copied scam ad,
+ * so it weighs enough for "high" on its own.
+ */
+export const OTHER_LISTING_WEIGHT = 50;
+
+export function imageFindings(
+  hits: SearchHit[],
+  commercial = false,
+): Finding[] {
   if (hits.length === 0) return [];
   const findings: Finding[] = [];
   const shops = hits.filter((h) => onSite(h, SHOP_HOSTS));
   if (shops.length > 0) {
-    findings.push({ code: "image_found_on_shop", weight: 30, params: { count: shops.length, host: shopName(shops[0]) } });
+    findings.push({
+      code: "image_found_on_shop",
+      weight: 30,
+      params: { count: shops.length, host: shopName(shops[0]) },
+    });
   }
-  const others = hits.length - shops.length;
+  const listings = commercial
+    ? []
+    : hits.filter((h) => !onSite(h, SHOP_HOSTS) && isOtherListing(h));
+  if (listings.length > 0) {
+    findings.push({
+      code: "image_in_other_listing",
+      weight: OTHER_LISTING_WEIGHT,
+      params: { count: listings.length },
+    });
+  }
+  const others = hits.length - shops.length - listings.length;
   if (others > 0) {
-    const weight = commercial ? COMMERCIAL_ELSEWHERE_WEIGHT : Math.min(15 + others * 5, 35);
-    findings.push({ code: "image_found_elsewhere", weight, params: { count: others } });
+    const weight = commercial
+      ? COMMERCIAL_ELSEWHERE_WEIGHT
+      : Math.min(15 + others * 5, 35);
+    findings.push({
+      code: "image_found_elsewhere",
+      weight,
+      params: { count: others },
+    });
   }
   return findings;
 }
 
 export function textFindings(hits: SearchHit[], commercial = false): Finding[] {
   if (hits.length === 0) return [];
-  const weight = commercial ? COMMERCIAL_ELSEWHERE_WEIGHT : Math.min(20 + hits.length * 5, 40);
-  return [{ code: "text_found_elsewhere", weight, params: { count: hits.length } }];
+  const weight = commercial
+    ? COMMERCIAL_ELSEWHERE_WEIGHT
+    : Math.min(20 + hits.length * 5, 40);
+  return [
+    { code: "text_found_elsewhere", weight, params: { count: hits.length } },
+  ];
 }
 
 /**
@@ -181,7 +271,12 @@ export function pickSearchPhrase(description: string): string | null {
   const sentences = description
     .replace(/\s+/g, " ")
     .split(/(?<=[.!?])\s+|\s*[\n•]\s*/)
-    .map((s) => s.trim().replace(/^[-*–]\s*/, "").replace(/[.!?]+$/, ""))
+    .map((s) =>
+      s
+        .trim()
+        .replace(/^[-*–]\s*/, "")
+        .replace(/[.!?]+$/, ""),
+    )
     .filter(Boolean);
 
   const candidates = sentences
