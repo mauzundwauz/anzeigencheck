@@ -69,7 +69,7 @@
     "message": "The description appears word for word in $1 other listings or pages."
   },
   "finding_off_platform_contact": {
-    "message": "The seller wants to talk outside Kleinanzeigen (WhatsApp, email, phone)."
+    "message": "The conversation is supposed to move off Kleinanzeigen (WhatsApp, email, phone)."
   },
   "finding_off_platform_payment": {
     "message": "An unusual payment method is mentioned (gift or credit card like Steam or Paysafe, crypto, Western Union)."
@@ -84,7 +84,7 @@
     "message": "The listing creates time pressure."
   },
   "finding_phishing_link": {
-    "message": "The listing contains an external link. Do not enter payment or login data there."
+    "message": "There is an external link. Do not enter payment or login details there."
   },
   "finding_new_seller_expensive": {
     "message": "The account is only $1 days old, but the item is expensive."
@@ -93,7 +93,7 @@
     "message": "Expensive item, but shipping only, no pickup."
   },
   "finding_foreign_seller_story": {
-    "message": "Typical story: the seller is supposedly abroad and can only ship."
+    "message": "Typical story: the person is supposedly abroad and can only ship."
   },
   "plan_pro": {
     "message": "Pro: unlimited checks (fair use)"
@@ -106,5 +106,38 @@
   },
   "finding_courier_story": {
     "message": "A supposed courier or shipping company is to bring the goods or the money. This is a known trick."
+  },
+  "chat_menu": {
+    "message": "Check marked chat with {{PRODUCT_NAME}}"
+  },
+  "chat_button": {
+    "message": "Check marked chat"
+  },
+  "chat_title": {
+    "message": "Chat check"
+  },
+  "chat_select_hint": {
+    "message": "First mark the messages in the chat with your mouse, then click again."
+  },
+  "chat_no_findings": {
+    "message": "We found no typical scam tricks in the marked chat. Stay careful anyway: do not open links and never share codes or card details."
+  },
+  "chat_local": {
+    "message": "Checked right in your browser. The chat is neither sent nor stored."
+  },
+  "close": {
+    "message": "Close"
+  },
+  "finding_fake_payment_confirmation": {
+    "message": "You are asked to follow a link to “receive” or unlock money. Real payments on Kleinanzeigen never need that."
+  },
+  "finding_sensitive_data_request": {
+    "message": "Someone asks for card details, a PIN or an SMS code. Never share these."
+  },
+  "finding_identity_request": {
+    "message": "Someone asks for a photo of your ID. A purchase on Kleinanzeigen does not need that."
+  },
+  "finding_overpayment": {
+    "message": "Allegedly too much was paid and you should send back the difference. This is a known scam."
   }
 }

@@ -69,7 +69,7 @@
     "message": "Der Beschreibungstext steht wortgleich in $1 anderen Anzeigen oder Seiten."
   },
   "finding_off_platform_contact": {
-    "message": "Der Verkäufer will außerhalb von Kleinanzeigen schreiben (WhatsApp, E-Mail, Telefon)."
+    "message": "Der Kontakt soll außerhalb von Kleinanzeigen weitergehen (WhatsApp, E-Mail, Telefon)."
   },
   "finding_off_platform_payment": {
     "message": "Es wird eine unübliche Zahlart genannt (Gutschein- oder Guthabenkarte wie Steam oder Paysafe, Krypto, Western Union)."
@@ -84,7 +84,7 @@
     "message": "Es wird Zeitdruck gemacht."
   },
   "finding_phishing_link": {
-    "message": "Die Anzeige enthält einen externen Link. Gib dort keine Zahlungs- oder Login-Daten ein."
+    "message": "Es gibt einen externen Link. Gib dort keine Zahlungs- oder Login-Daten ein."
   },
   "finding_new_seller_expensive": {
     "message": "Das Konto ist erst $1 Tage alt, der Artikel aber teuer."
@@ -93,7 +93,7 @@
     "message": "Teurer Artikel, aber nur Versand, keine Abholung."
   },
   "finding_foreign_seller_story": {
-    "message": "Typische Geschichte: Verkäufer ist angeblich im Ausland und kann nur versenden."
+    "message": "Typische Geschichte: Die Person ist angeblich im Ausland und kann nur versenden."
   },
   "plan_pro": {
     "message": "Pro: unbegrenzt prüfen (fair use)"
@@ -106,5 +106,38 @@
   },
   "finding_courier_story": {
     "message": "Ein angeblicher Kurier oder eine Spedition soll Ware oder Geld bringen. Das ist eine bekannte Masche."
+  },
+  "chat_menu": {
+    "message": "Markierten Chat mit {{PRODUCT_NAME}} prüfen"
+  },
+  "chat_button": {
+    "message": "Markierten Chat prüfen"
+  },
+  "chat_title": {
+    "message": "Chat-Prüfung"
+  },
+  "chat_select_hint": {
+    "message": "Markiere zuerst die Nachrichten im Chat mit der Maus und klicke dann noch einmal."
+  },
+  "chat_no_findings": {
+    "message": "Im markierten Chat haben wir keine typischen Maschen gefunden. Bleib trotzdem vorsichtig: keine Links öffnen, keine Codes oder Kartendaten weitergeben."
+  },
+  "chat_local": {
+    "message": "Geprüft direkt in Deinem Browser. Der Chat wird nicht gesendet und nicht gespeichert."
+  },
+  "close": {
+    "message": "Schließen"
+  },
+  "finding_fake_payment_confirmation": {
+    "message": "Du sollst einem Link folgen, um Geld zu „erhalten“ oder freizuschalten. Echte Zahlungen bei Kleinanzeigen brauchen das nie."
+  },
+  "finding_sensitive_data_request": {
+    "message": "Es werden Kartendaten, ein PIN oder ein SMS-Code verlangt. Diese Daten nie weitergeben."
+  },
+  "finding_identity_request": {
+    "message": "Es wird ein Foto Deines Ausweises verlangt. Das braucht ein Kauf über Kleinanzeigen nicht."
+  },
+  "finding_overpayment": {
+    "message": "Angeblich wurde zu viel bezahlt und Du sollst die Differenz zurückschicken. Das ist eine bekannte Masche."
   }
 }
