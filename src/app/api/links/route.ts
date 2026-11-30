@@ -35,6 +35,7 @@ export async function POST(req: Request) {
   try {
     usage = await consumeCheck(`${parsed.data.deviceId}:links`, LINK_CHECKS_PER_DAY);
   } catch {
+    console.warn("links: usage counter unavailable");
     return NextResponse.json({ error: "unavailable" }, { status: 503 });
   }
   if (!usage.allowed) return NextResponse.json({ error: "limit_reached", limit: usage.limit }, { status: 429 });
