@@ -13,7 +13,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("privacy");
-  const sections = [1, 2, 3, 4, 5, 6, 7];
+  const sections = [1, 2, 3, 4, 8, 5, 6, 7];
   return (
     <>
       <SiteHeader />

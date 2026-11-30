@@ -48,7 +48,7 @@
   },
   "checks": {
     "title": "Was Anzeigenlupe prüft",
-    "lead": "Vier Prüfungen, die du sonst einzeln von Hand machen müsstest.",
+    "lead": "Alles, was du sonst einzeln von Hand prüfen müsstest.",
     "imageT": "Rückwärts-Bildersuche",
     "imageB": "Taucht genau dasselbe Foto in anderen Anzeigen, Shops oder Foren auf? Typisch für geklaute Bilder.",
     "textT": "Textabgleich",
@@ -56,7 +56,11 @@
     "patternsT": "Bekannte Maschen",
     "patternsB": "Vorkasse, PayPal „Freunde“, WhatsApp statt Chat, Zeitdruck, fremde Links: alles, was Betrüger immer wieder schreiben.",
     "sellerT": "Verkäufer und Preis",
-    "sellerB": "Neues Konto mit teurem Artikel, nur Versand oder die „Ich bin im Ausland“-Geschichte fallen auf."
+    "sellerB": "Neues Konto mit teurem Artikel, nur Versand oder die „Ich bin im Ausland“-Geschichte fallen auf.",
+    "chatT": "Chat-Nachrichten",
+    "chatB": "Nachrichten im Kleinanzeigen-Chat markieren und prüfen: falsche Zahlungsbestätigungen, Fragen nach Kartendaten oder Ausweis, „zu viel überwiesen“. Läuft komplett in deinem Browser.",
+    "aiT": "KI-Analyse (Pro)",
+    "aiB": "Auf Klick schätzt eine KI Anzeige oder Chat ein: Risiko, konkrete Warnzeichen, ob der Preis realistisch ist. Namen, IBAN, Telefon und Adressen werden vorher entfernt."
   },
   "why": {
     "title": "Gebaut für Käufer, nicht für Datensammler",
@@ -82,7 +86,7 @@
     "proPeriod": "pro Monat, monatlich kündbar",
     "proF1": "Unbegrenzte Prüfungen",
     "proF2": "Bis zu 5 Geräte",
-    "proF3": "Neue Prüfungen zuerst (z. B. KI-Textanalyse)",
+    "proF3": "KI-Analyse von Anzeige und Chat",
     "proF4": "Unterstützt die Weiterentwicklung",
     "proCta": "Pro holen",
     "note": "Preise inkl. MwSt. Bezahlung über Stripe. „Unbegrenzt“ heißt: normale Nutzung, wir schützen uns nur gegen automatisierte Massenabfragen."
@@ -169,7 +173,7 @@
     "title": "Datenschutzerklärung",
     "updated": "Stand: 30. November 2026",
     "s1t": "Kurz gesagt",
-    "s1b": "Wir speichern keine Anzeigen und keine Prüfergebnisse. Für das Tageslimit zählen wir Prüfungen pro Gerät, nur als verschlüsselter Wert und höchstens zwei Tage lang. Ein Konto brauchst du nur für Pro; dann speichern wir deine E-Mail-Adresse, den Abo-Status und welche Geräte verbunden sind.",
+    "s1b": "Wir speichern keine Anzeigen, keine Chats und keine Prüfergebnisse. Für das Tageslimit zählen wir Prüfungen pro Gerät, nur als verschlüsselter Wert und höchstens zwei Tage lang. Ein Konto brauchst du nur für Pro; dann speichern wir deine E-Mail-Adresse, den Abo-Status und welche Geräte verbunden sind.",
     "s2t": "Verantwortlicher",
     "s2b": "Verantwortlich ist der im Impressum genannte Anbieter. Datenschutzfragen beantworten wir unter der dort genannten E-Mail-Adresse.",
     "s3t": "Prüfung einer Anzeige (Erweiterung)",
@@ -181,7 +185,9 @@
     "s6t": "Webseite und Hosting",
     "s6b": "Die Webseite läuft bei Vercel Inc. (Server in Frankfurt). Beim Aufruf werden technisch nötige Daten wie IP-Adresse und Zeitpunkt kurzzeitig in Server-Protokollen verarbeitet. Wir verwenden keine Analyse- oder Werbe-Cookies. Nach der Anmeldung setzen wir nur die für den Login nötigen Cookies (§ 25 Abs. 2 TDDDG). Zum Schutz des Anmeldeformulars vor Bots kann Cloudflare Turnstile eingesetzt werden.",
     "s7t": "Deine Rechte",
-    "s7b": "Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren."
+    "s7b": "Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren.",
+    "s8t": "Chat-Prüfung und KI-Analyse",
+    "s8b": "Markierte Chat-Nachrichten prüft die Erweiterung ausschließlich lokal in deinem Browser; sie werden nicht an uns gesendet. Pro-Nutzer können zusätzlich auf Klick eine KI-Analyse starten. Dann senden wir Titel, Beschreibung und Preis der Anzeige bzw. den markierten Chattext an Anthropic PBC (Claude API, USA). Vorher werden im Browser und noch einmal auf unserem Server Namen, IBAN, E-Mail-Adressen, Telefonnummern und Anschriften entfernt; Verkäufername, Bilder und die Anzeigen-Adresse werden nie gesendet. Wir speichern weder Anfrage noch Ergebnis, nur einen Tageszähler pro Gerät wie oben. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO; Anthropic verarbeitet die Daten als Auftragsverarbeiter, die Übermittlung in die USA stützt sich auf Standardvertragsklauseln."
   },
   "imprint": {
     "title": "Impressum",
