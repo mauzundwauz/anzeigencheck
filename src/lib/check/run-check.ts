@@ -1,5 +1,6 @@
 import { evaluateHeuristics } from "./heuristics";
 import {
+  adPlace,
   imageFindings,
   pickSearchPhrase,
   relevantImageHits,
@@ -42,10 +43,11 @@ export async function runCheck(ad: AdSnapshot, deps: CheckDeps): Promise<Omit<Ch
   const imageMatches = (await samePhotoHits(ad.imageUrls[0], candidates, fetchImpl)).map(publicHit);
   const textMatches = withoutOwnListing(verifiedTextHits(text.hits, phrase), ad.url, ad.adId).map(publicHit);
 
+  const place = adPlace(ad);
   const findings = sortFindings([
     ...evaluateHeuristics(ad, deps.today),
-    ...imageFindings(imageMatches, ad.seller.isCommercial),
-    ...textFindings(textMatches, ad.seller.isCommercial),
+    ...imageFindings(imageMatches, ad.seller.isCommercial, place),
+    ...textFindings(textMatches, ad.seller.isCommercial, place),
     ...linkFindings(links),
   ]);
 

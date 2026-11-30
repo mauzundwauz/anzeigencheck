@@ -26,6 +26,8 @@ export type AdSnapshot = {
     isCommercial: boolean;
   };
   shippingOnly: boolean;
+  /** Place as the platform shows it ("50667 Köln - Innenstadt"); sent by extensions from 0.6.1. */
+  location?: string | null;
 };
 
 export type RiskLevel = "low" | "medium" | "high";
@@ -59,7 +61,11 @@ export type FindingCode =
   | "sensitive_data_request"
   | "identity_request"
   | "overpayment"
-  | "dangerous_link";
+  | "dangerous_link"
+  | "image_in_other_listing_unclear"
+  | "image_on_overview_pages"
+  | "also_listed_nearby"
+  | "pickup_cash_only";
 
 export type SearchHit = {
   title: string;

@@ -95,6 +95,19 @@ export const TEXT_RULES: Rule[] = [
   },
 ];
 
+/** Lowers the score: with pickup and cash there is no money to lose before seeing the item. */
+export const PICKUP_CASH_WEIGHT = -20;
+const PICKUP_ONLY = /\b(?:nur|ausschlie(?:ß|ss)lich)\s+(?:persönliche\s+|die\s+)?(?:selbst)?abholung|\bnur\s+(?:zur\s+)?(?:selbst)?abholen|\bkein(?:en)?\s+versand/i;
+const CASH = /\bbar(?:zahlung|geld)?\b|\bcash\b/i;
+const PAYMENT_RISKS = new Set<Finding["code"]>([
+  "advance_payment",
+  "friends_payment",
+  "off_platform_payment",
+  "off_platform_contact",
+  "courier_story",
+  "foreign_seller_story",
+]);
+
 /** Price above which missing pickup or a fresh account becomes suspicious. */
 export const EXPENSIVE_EUR = 200;
 const NEW_ACCOUNT_DAYS = 60;
@@ -119,6 +132,13 @@ export function evaluateHeuristics(ad: AdSnapshot, today: Date = new Date()): Fi
 
   if (expensive && ad.shippingOnly) {
     findings.push({ code: "shipping_only_expensive", weight: 10 });
+  }
+
+  // Pickup with cash after inspection rules out the classic prepayment scam,
+  // unless the text also pushes payment or contact elsewhere.
+  const text = `${ad.title}\n${ad.description}`;
+  if (!ad.shippingOnly && PICKUP_ONLY.test(text) && CASH.test(text) && !findings.some((f) => PAYMENT_RISKS.has(f.code))) {
+    findings.push({ code: "pickup_cash_only", weight: PICKUP_CASH_WEIGHT });
   }
 
   return findings;

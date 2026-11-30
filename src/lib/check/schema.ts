@@ -22,6 +22,7 @@ export const adSnapshotSchema = z
       isCommercial: z.boolean(),
     }),
     shippingOnly: z.boolean(),
+    location: z.string().max(120).nullable().optional(),
   })
   .superRefine((ad, ctx) => {
     if (!isPlatformListingUrl(ad.platform, ad.url)) {

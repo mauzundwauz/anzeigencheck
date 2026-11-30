@@ -66,7 +66,7 @@
     "message": "Das Foto findet sich an $1 anderen Stellen im Netz, möglicherweise kopiert."
   },
   "finding_image_in_other_listing": {
-    "message": "Dasselbe Foto steckt in $1 anderen Inserat(en), oft an einem anderen Ort. Private Verkäufer fotografieren selbst: Das ist ein starkes Zeichen für eine kopierte Anzeige."
+    "message": "Dasselbe Foto steckt in $1 anderen Inserat(en) an einem anderen Ort. Private Verkäufer fotografieren selbst: Das ist ein starkes Zeichen für eine kopierte Anzeige."
   },
   "finding_text_found_elsewhere": {
     "message": "Der Beschreibungstext steht wortgleich in $1 anderen Anzeigen oder Seiten."
@@ -226,5 +226,17 @@
   },
   "credit_hint": {
     "message": "Gilt für Geräte, die mit Deinem Konto verbunden sind."
+  },
+  "finding_image_in_other_listing_unclear": {
+    "message": "Dasselbe Foto steckt in $1 anderen Inserat(en). Ob am selben Ort (dann meist dieselbe Person auf mehreren Plattformen), ließ sich nicht erkennen."
+  },
+  "finding_also_listed_nearby": {
+    "message": "Auch in $1 anderen Inserat(en) am selben Ort. Das ist meist dieselbe Person auf mehreren Plattformen und kein Warnzeichen."
+  },
+  "finding_image_on_overview_pages": {
+    "message": "Das Foto erscheint auf $1 Übersichtsseite(n) von Anzeigenportalen, vermutlich mit dieser Anzeige selbst."
+  },
+  "finding_pickup_cash_only": {
+    "message": "Nur Abholung mit Barzahlung: Vorkasse-Betrug ist so kaum möglich. Ware vor Ort prüfen und erst dann bezahlen."
   }
 }
