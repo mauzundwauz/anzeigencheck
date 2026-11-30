@@ -28,3 +28,7 @@
 - `npm run gate` grün.
 - Screenshots hell/dunkel bei 1024 und 390 px (Start, So funktioniert’s, Prüfen, Hilfe), kein waagrechtes
   Scrollen. Umschalter geklickt: Wechsel sofort, nach Neuladen bleibt die Wahl.
+
+![Start hell und dunkel](m10-hell-dunkel.png)
+
+![Plattform-Band dunkel](m10-plattformen-dunkel.png)
