@@ -15,7 +15,11 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 
 await build({
-  entryPoints: { content: join(here, "src/content.ts"), background: join(here, "src/background.ts") },
+  entryPoints: {
+    content: join(here, "src/content.ts"),
+    background: join(here, "src/background.ts"),
+    "ebay-desc": join(here, "src/ebay-desc.ts"),
+  },
   outdir: out,
   bundle: true,
   format: "iife", // content scripts cannot be ES modules

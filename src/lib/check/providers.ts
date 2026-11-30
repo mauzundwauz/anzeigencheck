@@ -79,3 +79,24 @@ export async function exactTextSearch(
     return { status: "error", hits: [] };
   }
 }
+
+export type PriceResult = { status: ProviderStatus; prices: number[] };
+
+/**
+ * Prices of the same product in Google Shopping (new and used offers), for
+ * the "price far below market" check. Only titles go out, never photos.
+ */
+export async function marketPrices(query: string | null, apiKey: string | undefined, fetchImpl: Fetch = fetch): Promise<PriceResult> {
+  if (!apiKey || !query) return { status: "skipped", prices: [] };
+  try {
+    const data = await serp({ engine: "google_shopping", q: query, hl: "de", gl: "de" }, apiKey, fetchImpl);
+    const items = Array.isArray(data.shopping_results) ? (data.shopping_results as Array<{ extracted_price?: unknown }>) : [];
+    const prices = items
+      .map((i) => i.extracted_price)
+      .filter((p): p is number => typeof p === "number" && p > 0)
+      .slice(0, 20);
+    return { status: "ok", prices };
+  } catch {
+    return { status: "error", prices: [] };
+  }
+}

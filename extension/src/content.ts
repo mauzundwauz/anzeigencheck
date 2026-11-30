@@ -15,10 +15,11 @@ import type {
   LinksMessage,
   LinksReply,
 } from "./background";
+import { DESC_REPLY, DESC_REQUEST } from "./ebay-desc-protocol";
 import { extractAd, listingPlatform } from "./extract";
 
 /**
- * Content script on Kleinanzeigen, willhaben, markt.de and Vinted. On listing pages it adds a "Check
+ * Content script on Kleinanzeigen, willhaben, markt.de, Vinted and eBay. On listing pages it adds a "Check
  * listing" button; on message pages a floating "Check chat" button; on every
  * page the context menu can check marked text. Chats are checked right here,
  * they never leave the browser. Everything lives in a shadow root so the
@@ -58,7 +59,7 @@ button.close { background: none; border: 0; font: inherit; font-size: 18px; line
 
 function findingText(f: Finding): string {
   const p = f.params ?? {};
-  const sub = p.count ?? p.days ?? p.host;
+  const sub = p.count ?? p.days ?? p.host ?? p.median;
   return t(`finding_${f.code}`, sub === undefined ? undefined : [String(sub)]);
 }
 
@@ -238,6 +239,7 @@ function renderResult(panel: HTMLElement, r: CheckResult, ad: AdSnapshot) {
   if (r.providers.reverseImage !== "ok") notes.push(t("provider_image_missing"));
   if (r.providers.textMatch !== "ok") notes.push(t("provider_text_missing"));
   if (r.providers.linkCheck === "error") notes.push(t("provider_links_missing"));
+  if (r.providers.priceCheck === "error") notes.push(t("provider_price_missing"));
   const pro = r.usage.plan === "pro";
   if (r.usage.period === "month") notes.push(t("remaining_month", [String(r.usage.remaining), String(r.usage.limit)]));
   else if (!pro) notes.push(t("remaining", [String(r.usage.remaining), String(r.usage.limit)]));
@@ -267,6 +269,8 @@ function listingAnchor(): Element | null {
       return document.querySelector(".clsy-c-expose-details") ?? document.querySelector(".clsy-c-expose__subject");
     case "vinted":
       return document.querySelector('[data-testid="item-page-summary-plugin"]') ?? document.querySelector("h1");
+    case "ebay":
+      return document.querySelector(".x-item-title") ?? document.querySelector("h1.x-item-title__mainTitle");
     default:
       return null;
   }
@@ -295,6 +299,10 @@ function mountListing() {
 
   button.addEventListener("click", async () => {
     const ad = extractAd(document, location.href);
+    if (ad?.platform === "ebay") {
+      const desc = await ebayDescription();
+      if (desc) ad.description = desc.slice(0, 10_000);
+    }
     panel.hidden = false;
     if (!ad) {
       panel.replaceChildren(el("p", undefined, t("error_not_a_listing")));
@@ -308,6 +316,38 @@ function mountListing() {
     button.textContent = t("button_check");
     if (reply.ok) renderResult(panel, reply.result, ad);
     else renderError(panel, reply);
+  });
+}
+
+/**
+ * eBay shows the seller's description in an iframe on ebaydesc.com. Our small
+ * script there (ebay-desc.ts) answers with the visible text; without an answer
+ * within 1.5 s the check runs on title, subtitle and item specifics.
+ */
+function ebayDescription(): Promise<string | null> {
+  const frame = document.querySelector<HTMLIFrameElement>("iframe#desc_ifr");
+  let origin = "";
+  try {
+    origin = new URL(frame?.src ?? "").origin;
+  } catch {
+    return Promise.resolve(null);
+  }
+  if (!frame?.contentWindow || !/^https:\/\/(itm|vi\.vipr)\.ebaydesc\.com$/.test(origin)) return Promise.resolve(null);
+  const nonce = crypto.randomUUID();
+  return new Promise((resolve) => {
+    const done = (text: string | null) => {
+      window.removeEventListener("message", onMessage);
+      clearTimeout(timer);
+      resolve(text);
+    };
+    const onMessage = (e: MessageEvent) => {
+      const data = e.data as { type?: unknown; nonce?: unknown; text?: unknown } | null;
+      if (e.origin !== origin || data?.type !== DESC_REPLY || data.nonce !== nonce) return;
+      done(typeof data.text === "string" && data.text.trim() ? data.text : null);
+    };
+    const timer = setTimeout(() => done(null), 1500);
+    window.addEventListener("message", onMessage);
+    frame.contentWindow?.postMessage({ type: DESC_REQUEST, nonce }, origin);
   });
 }
 
@@ -373,7 +413,11 @@ chrome.runtime.onMessage.addListener((msg: ChatMessage) => {
 });
 
 /** Message pages where the floating "check chat" button appears (marked text works everywhere). */
-const CHAT_PAGES = [/^https:\/\/www\.kleinanzeigen\.de\/m-nachrichten/, /^https:\/\/www\.vinted\.(de|at)\/inbox/];
+const CHAT_PAGES = [
+  /^https:\/\/www\.kleinanzeigen\.de\/m-nachrichten/,
+  /^https:\/\/www\.vinted\.(de|at)\/inbox/,
+  /^https:\/\/www\.ebay\.(de|at)\/mye\/myebay\/v2\/inbox/,
+];
 
 function mount() {
   if (listingPlatform(location.href)) mountListing();

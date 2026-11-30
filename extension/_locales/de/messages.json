@@ -3,7 +3,7 @@
     "message": "{{PRODUCT_NAME}} – Betrugsprüfung für Inserate"
   },
   "ext_description": {
-    "message": "Prüft Inserate auf Kleinanzeigen, willhaben, markt.de und Vinted per Klick: Bildersuche, Textabgleich, Betrugsmuster."
+    "message": "Prüft Inserate auf Kleinanzeigen, willhaben, markt.de, Vinted und eBay per Klick: Bildersuche, Textabgleich, Betrugsmuster."
   },
   "button_check": {
     "message": "Anzeige auf Betrug prüfen"
@@ -238,5 +238,26 @@
   },
   "finding_pickup_cash_only": {
     "message": "Nur Abholung mit Barzahlung: Vorkasse-Betrug ist so kaum möglich. Ware vor Ort prüfen und erst dann bezahlen."
+  },
+  "finding_payment_outside_platform": {
+    "message": "Die Anzeige will Zahlung oder Kontakt außerhalb von eBay (z. B. Überweisung, PayPal direkt, E-Mail vor dem Kauf). Dann greift der eBay-Käuferschutz nicht."
+  },
+  "finding_account_takeover_signs": {
+    "message": "Das Konto hat $1 Bewertungen, die Anzeige passt aber nicht dazu (teurer Artikel im Ausland oder Zahlung außerhalb von eBay). So sehen gekaperte Konten aus. Im Profil prüfen, ob der Verkäufer sonst ganz andere Dinge verkauft."
+  },
+  "finding_item_abroad": {
+    "message": "Der Artikel steht laut eBay in: $1. Bei teuren Artikeln von Privatleuten ein Grund, genauer hinzusehen."
+  },
+  "finding_few_ratings_expensive": {
+    "message": "Der Verkäufer hat erst $1 Bewertungen, der Artikel ist aber teuer."
+  },
+  "finding_price_far_below_market": {
+    "message": "Der Preis liegt weit unter dem Marktpreis (üblich sind etwa $1 €). Lockpreise sind ein typisches Betrugsmuster."
+  },
+  "finding_buyer_protection": {
+    "message": "Kauf und Zahlung laufen über eBay: Dann gilt der eBay-Käuferschutz. Nie außerhalb von eBay bezahlen."
+  },
+  "provider_price_missing": {
+    "message": "Der Preisvergleich war gerade nicht erreichbar."
   }
 }

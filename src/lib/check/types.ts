@@ -24,6 +24,8 @@ export type AdSnapshot = {
     /** ISO date (YYYY-MM-DD) from "Aktiv seit", if shown. */
     activeSince: string | null;
     isCommercial: boolean;
+    /** Number of ratings where the platform shows one (eBay "(1.234)"); sent by extensions from 0.7.0. */
+    ratingCount?: number | null;
   };
   shippingOnly: boolean;
   /** Place as the platform shows it ("50667 Köln - Innenstadt"); sent by extensions from 0.6.1. */
@@ -65,7 +67,13 @@ export type FindingCode =
   | "image_in_other_listing_unclear"
   | "image_on_overview_pages"
   | "also_listed_nearby"
-  | "pickup_cash_only";
+  | "pickup_cash_only"
+  | "payment_outside_platform"
+  | "account_takeover_signs"
+  | "item_abroad"
+  | "few_ratings_expensive"
+  | "price_far_below_market"
+  | "buyer_protection";
 
 export type SearchHit = {
   title: string;
@@ -91,6 +99,8 @@ export type CheckResult = {
     textMatch: ProviderStatus;
     /** Google Web Risk for links in the description; absent on older API versions. */
     linkCheck?: ProviderStatus;
+    /** Market price comparison (eBay, private sellers, expensive items); absent when not run. */
+    priceCheck?: ProviderStatus;
   };
   usage: {
     remaining: number;

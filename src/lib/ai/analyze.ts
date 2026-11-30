@@ -25,7 +25,7 @@ const outputSchema = z.object({
   recommendation: z.string().describe("Two or three sentences: what the user should do next to stay safe."),
 });
 
-export const SYSTEM_PROMPT = `You help private buyers and sellers on German-language classifieds sites (Kleinanzeigen, willhaben, markt.de, Vinted) judge whether a listing or a chat shows signs of a scam.
+export const SYSTEM_PROMPT = `You help private buyers and sellers on German-language classifieds sites and marketplaces (Kleinanzeigen, willhaben, markt.de, Vinted, eBay) judge whether a listing or a chat shows signs of a scam.
 
 You get the listing data or a chat excerpt, plus the warning signs a rule-based check already found. Give a non-binding risk assessment.
 

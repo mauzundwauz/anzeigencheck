@@ -6,7 +6,7 @@
  * image search for photos from these CDNs.
  */
 
-export const PLATFORM_IDS = ["kleinanzeigen", "willhaben", "markt", "vinted"] as const;
+export const PLATFORM_IDS = ["kleinanzeigen", "willhaben", "markt", "vinted", "ebay"] as const;
 export type Platform = (typeof PLATFORM_IDS)[number];
 
 type PlatformConfig = {
@@ -37,10 +37,15 @@ export const PLATFORMS: Record<Platform, PlatformConfig> = {
     listingHosts: ["www.vinted.de", "vinted.de", "www.vinted.at", "vinted.at"],
     imageHost: /^images\d*\.vinted\.net$/,
   },
+  ebay: {
+    name: "eBay",
+    listingHosts: ["www.ebay.de", "ebay.de", "www.ebay.at", "ebay.at"],
+    imageHost: /^i\.ebayimg\.com$/,
+  },
 };
 
 /** Hosts of the platforms themselves: links there are not "external". */
-export const OWN_HOSTS = /(^|\.)(kleinanzeigen\.de|willhaben\.at|markt\.de|vinted\.(de|at))$/i;
+export const OWN_HOSTS = /(^|\.)(kleinanzeigen\.de|willhaben\.at|markt\.de|vinted\.(de|at)|ebay\.(de|at|com))$/i;
 
 export function isPlatformImage(platform: Platform, url: string): boolean {
   try {
