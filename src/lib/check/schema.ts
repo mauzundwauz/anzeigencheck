@@ -8,7 +8,7 @@ import { isPlatformImage, isPlatformListingUrl, PLATFORM_IDS } from "./platforms
  */
 export const adSnapshotSchema = z
   .object({
-    platform: z.enum(PLATFORM_IDS),
+    platform: z.enum(PLATFORM_IDS).default("kleinanzeigen"), // extensions before 0.5.0 send no platform
     url: z.string().url().max(2048),
     // Kleinanzeigen/willhaben/Vinted use digits, markt.de short hex ids
     adId: z.string().regex(/^[0-9a-z]{6,14}$/).nullable(),

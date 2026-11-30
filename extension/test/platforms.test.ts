@@ -104,6 +104,16 @@ describe("API input stays tied to the platform", () => {
     expect(adSnapshotSchema.safeParse({ ...ad, imageUrls: ["https://evil.example/x.jpg"] }).success).toBe(false);
     expect(adSnapshotSchema.safeParse({ ...ad, url: "https://www.willhaben.at/iad/x" }).success).toBe(false);
   });
+
+  it("treats a snapshot without platform (extension < 0.5.0) as Kleinanzeigen", () => {
+    const ad = extractAd(doc(VINTED), "https://www.vinted.de/items/11035366948-d40-handbuch")!;
+    const { platform: _p, ...old } = ad;
+    void _p;
+    expect(adSnapshotSchema.safeParse(old).success).toBe(false);
+    const ka = { ...old, url: "https://www.kleinanzeigen.de/s-anzeige/x/1234567890-1-1", imageUrls: [] };
+    const parsed = adSnapshotSchema.safeParse(ka);
+    expect(parsed.success && parsed.data.platform).toBe("kleinanzeigen");
+  });
 });
 
 describe("parsers for other platforms", () => {
