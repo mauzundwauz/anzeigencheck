@@ -33,7 +33,7 @@ export async function POST(req: Request) {
 
   let usage;
   try {
-    usage = await consumeCheck(`${parsed.data.deviceId}:links`, LINK_CHECKS_PER_DAY);
+    usage = await consumeCheck(`${parsed.data.deviceId}:links`, LINK_CHECKS_PER_DAY, "links");
   } catch {
     console.warn("links: usage counter unavailable");
     return NextResponse.json({ error: "unavailable" }, { status: 503 });

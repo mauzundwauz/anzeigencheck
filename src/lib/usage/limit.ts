@@ -60,7 +60,10 @@ export function consumeInMemory(hash: string, limit: number, day = new Date().to
   return { allowed: true, used: used + 1, remaining: limit - used - 1, limit };
 }
 
-export async function consumeCheck(deviceId: string, limit = FREE_CHECKS_PER_DAY): Promise<UsageDecision> {
+/** What a counter is for; 0003 keeps daily sums per kind for the admin page. */
+export type UsageKind = "check" | "ai" | "links";
+
+export async function consumeCheck(deviceId: string, limit = FREE_CHECKS_PER_DAY, kind: UsageKind = "check"): Promise<UsageDecision> {
   const secret = usageSecret();
   const db = serviceClient();
   if (!db || !secret) {
@@ -68,10 +71,10 @@ export async function consumeCheck(deviceId: string, limit = FREE_CHECKS_PER_DAY
     return consumeInMemory(hashDeviceId(deviceId, "dev"), limit);
   }
 
-  const { data, error } = await db.rpc("anzeigencheck_consume_check", {
-    p_device_hash: hashDeviceId(deviceId, secret),
-    p_limit: limit,
-  });
+  const args = { p_device_hash: hashDeviceId(deviceId, secret), p_limit: limit };
+  let { data, error } = await db.rpc("anzeigencheck_consume_check", { ...args, p_kind: kind });
+  // database without 0003 yet: the 2-argument function from 0001 still works
+  if (error?.code === "PGRST202") ({ data, error } = await db.rpc("anzeigencheck_consume_check", args));
   if (error) throw new Error(`anzeigencheck_consume_check: ${error.message}`);
   const row = (Array.isArray(data) ? data[0] : data) as { allowed: boolean; used: number; remaining: number } | undefined;
   if (!row) throw new Error("anzeigencheck_consume_check: empty result");
