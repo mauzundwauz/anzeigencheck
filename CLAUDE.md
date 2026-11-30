@@ -45,5 +45,8 @@ Team: Thomas und Claude. Ziel: zuerst nur Chrome-Erweiterung, App später; Geld 
 
 ## Infrastruktur
 
-- Vercel (fra1) für Web + API, Supabase (Frankfurt) für das Tageslimit. Noch nicht angelegt.
+- Vercel-Projekt `anzeigencheck` (Team thomas-poschens-projects), mit dem Repo verbunden.
+- Supabase: kein eigenes Projekt, sondern im WMIT-Projekt (ref `stsmsvyatuifnaslkqes`, eu-west-1),
+  sauber getrennt: Schema `anzeigencheck`, Funktion `public.anzeigencheck_consume_check`.
+  Nie WMIT-Objekte anfassen. Eigener Secret Key `anzeigencheck` für Vercel.
 - Umgebungsvariablen: `.env.example`. Nie Geheimnisse in Code, Commits oder Chat.

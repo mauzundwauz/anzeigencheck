@@ -43,12 +43,12 @@ export async function consumeCheck(deviceId: string, limit = FREE_CHECKS_PER_DAY
     return consumeInMemory(hashDeviceId(deviceId, "dev"), limit);
   }
 
-  const { data, error } = await db.rpc("consume_check", {
+  const { data, error } = await db.rpc("anzeigencheck_consume_check", {
     p_device_hash: hashDeviceId(deviceId, secret),
     p_limit: limit,
   });
-  if (error) throw new Error(`consume_check: ${error.message}`);
+  if (error) throw new Error(`anzeigencheck_consume_check: ${error.message}`);
   const row = (Array.isArray(data) ? data[0] : data) as { allowed: boolean; used: number; remaining: number } | undefined;
-  if (!row) throw new Error("consume_check: empty result");
+  if (!row) throw new Error("anzeigencheck_consume_check: empty result");
   return { ...row, limit };
 }
