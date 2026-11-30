@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Anzeigenlupe – Betrug bei Online-Anzeigen erkennen",
-    "description": "Prüft Anzeigen auf Kleinanzeigen, willhaben, markt.de und Vinted mit einem Klick: Rückwärts-Bildersuche, Textabgleich und typische Betrugsmuster. Ohne Konto, ohne Speicherung."
+    "description": "Prüft Anzeigen auf Kleinanzeigen, willhaben, markt.de, Vinted und eBay mit einem Klick: Rückwärts-Bildersuche, Textabgleich und typische Betrugsmuster. Ohne Konto, ohne Speicherung."
   },
   "nav": {
     "start": "Start",
@@ -105,7 +105,7 @@
     "q4": "Gehört Anzeigenlupe zu einer dieser Plattformen?",
     "a4": "Nein. Anzeigenlupe ist ein unabhängiges Werkzeug und gehört zu keiner der unterstützten Plattformen.",
     "q5": "Welche Seiten werden unterstützt?",
-    "a5": "Kleinanzeigen, willhaben, markt.de und Vinted (vinted.de und vinted.at). Weitere Marktplätze folgen.",
+    "a5": "Kleinanzeigen, willhaben, markt.de, Vinted (vinted.de und vinted.at) und eBay (ebay.de und ebay.at). Weitere Marktplätze folgen.",
     "q6": "Wie kündige ich Pro?",
     "a6": "Unter „Mein Konto“ mit einem Klick auf „Abo verwalten“. Pro läuft bis zum Ende des bezahlten Monats.",
     "more": "Alle Fragen und Antworten"
@@ -129,7 +129,7 @@
     "help": "Hilfe / FAQ",
     "contact": "Kontakt",
     "extTitle": "Chrome-Erweiterung",
-    "extBody": "Prüfe Anzeigen mit einem Klick direkt auf Kleinanzeigen, willhaben, markt.de und Vinted.",
+    "extBody": "Prüfe Anzeigen mit einem Klick direkt auf Kleinanzeigen, willhaben, markt.de, Vinted und eBay.",
     "copyright": "© {year} Anzeigenlupe. Alle Rechte vorbehalten.",
     "terms": "AGB",
     "withdrawal": "Widerrufsbelehrung",
@@ -292,7 +292,7 @@
     "s2t": "Verantwortlicher",
     "s2b": "Verantwortlich ist der im Impressum genannte Anbieter. Datenschutzfragen beantworten wir unter der dort genannten E-Mail-Adresse.",
     "s3t": "Prüfung einer Anzeige (Erweiterung)",
-    "s3b": "Die Erweiterung läuft nur auf Anzeigenseiten von Kleinanzeigen, willhaben, markt.de und Vinted und liest nur, was du dort ohnehin im Browser siehst. Wenn du auf „Anzeige prüfen“ klickst, sendet sie Titel, Beschreibung, Preis, Foto-Adressen und öffentliche Verkäuferangaben der Anzeige an unseren Server. Für die Bilder- und Textsuche geben wir Foto-Adressen (nur von den Bildservern der jeweiligen Plattform: img.kleinanzeigen.de, cache.willhaben.at, imagecache.markt.de, images*.vinted.net) und kurze Textausschnitte an den Suchdienst SerpApi (SerpApi, LLC, USA) weiter. Die Daten werden nur zur Beantwortung der Anfrage verarbeitet und nicht gespeichert. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Nutzung des Dienstes). Für die Übermittlung in die USA stützen wir uns auf Standardvertragsklauseln bzw. den EU-US Data Privacy Framework, soweit der Anbieter zertifiziert ist.",
+    "s3b": "Die Erweiterung läuft nur auf Anzeigenseiten von Kleinanzeigen, willhaben, markt.de, Vinted und eBay und liest nur, was du dort ohnehin im Browser siehst. Auf eBay liest sie zusätzlich den sichtbaren Text der Artikelbeschreibung, die eBay in einem eigenen Rahmen von itm.ebaydesc.com anzeigt, ebenfalls nur nach deinem Klick. Wenn du auf „Anzeige prüfen“ klickst, sendet sie Titel, Beschreibung, Preis, Foto-Adressen und öffentliche Verkäuferangaben der Anzeige (z. B. Name, Mitglied seit, Zahl der Bewertungen, Standort) an unseren Server. Für die Bilder- und Textsuche geben wir Foto-Adressen (nur von den Bildservern der jeweiligen Plattform: img.kleinanzeigen.de, cache.willhaben.at, imagecache.markt.de, images*.vinted.net, i.ebayimg.com) und kurze Textausschnitte an den Suchdienst SerpApi (SerpApi, LLC, USA) weiter. Bei privaten eBay-Angeboten ab 200 € geben wir außerdem die Wörter des Titels (keine Fotos) an SerpApi (Google Shopping) weiter, um den Preis mit dem Marktpreis zu vergleichen. Die Daten werden nur zur Beantwortung der Anfrage verarbeitet und nicht gespeichert. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Nutzung des Dienstes). Für die Übermittlung in die USA stützen wir uns auf Standardvertragsklauseln bzw. den EU-US Data Privacy Framework, soweit der Anbieter zertifiziert ist.",
     "s4t": "Tageslimit und Geräte-ID",
     "s4b": "Die Erweiterung erzeugt beim ersten Start eine zufällige Geräte-ID. Wir speichern davon nur einen verschlüsselten Prüfwert (HMAC) zusammen mit dem Datum und der Zahl der Prüfungen. Diese Zähler löschen wir nach spätestens zwei Tagen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse ist, kostenpflichtige Suchen vor Missbrauch zu schützen.",
     "s5t": "Konto, Pro-Abo und Einzelanalysen",
@@ -391,7 +391,7 @@
     "none": "Im Text haben wir keine typischen Maschen gefunden. Bleib trotzdem vorsichtig: lieber abholen, keine Links öffnen, keine Codes oder Kartendaten weitergeben.",
     "limits": "Die Textprüfung erkennt typische Formulierungen. Ob Foto oder Text schon in anderen Anzeigen stehen und wie alt das Verkäuferkonto ist, prüft die Erweiterung direkt in der Anzeige.",
     "extTitle": "Die ganze Anzeige mit einem Klick prüfen",
-    "extBody": "Die Chrome-Erweiterung liest die Anzeige direkt auf Kleinanzeigen, willhaben, markt.de und Vinted und prüft zusätzlich Fotos (Rückwärts-Bildersuche), kopierte Texte, Verkäuferkonto und Preis. Einen Link fügst du nirgends ein: Wir rufen keine Anzeigen von unserem Server ab.",
+    "extBody": "Die Chrome-Erweiterung liest die Anzeige direkt auf Kleinanzeigen, willhaben, markt.de, Vinted und eBay und prüft zusätzlich Fotos (Rückwärts-Bildersuche), kopierte Texte, Verkäuferkonto und Preis. Einen Link fügst du nirgends ein: Wir rufen keine Anzeigen von unserem Server ab.",
     "platforms": "Plattformen:",
     "meter": "Risikoindikator"
   },
@@ -464,7 +464,7 @@
     "twoT": "Sekundenschnell",
     "twoB": "Analyse in wenigen Augenblicken",
     "threeT": "Plattformen",
-    "threeB": "Kleinanzeigen, willhaben, markt.de und Vinted",
+    "threeB": "Kleinanzeigen, willhaben, markt.de, Vinted und eBay",
     "fourT": "Verständliche Ergebnisse",
     "fourB": "Klare Einschätzung mit Begründung",
     "fiveT": "Sicher & anonym",
@@ -502,7 +502,7 @@
     "titleAccent": "Sicherheit",
     "titleAfter": "im Online-Handel.",
     "lead": "Anzeigenlupe hilft dir, betrügerische Anzeigen frühzeitig zu erkennen – einfach, schnell und nachvollziehbar.",
-    "body": "Hinter Anzeigenlupe steht ein kleines, unabhängiges Projekt aus Deutschland. Wir haben mit Kleinanzeigen begonnen, prüfen inzwischen auch willhaben, markt.de und Vinted und bauen die Prüfung Schritt für Schritt aus.",
+    "body": "Hinter Anzeigenlupe steht ein kleines, unabhängiges Projekt aus Deutschland. Wir haben mit Kleinanzeigen begonnen, prüfen inzwischen auch willhaben, markt.de, Vinted und eBay und bauen die Prüfung Schritt für Schritt aus.",
     "goalT": "Unser Ziel",
     "goalB": "Betrug im Online-Handel reduzieren.",
     "approachT": "Unser Ansatz",
@@ -529,11 +529,11 @@
     "general": [
       {
         "q": "Was ist Anzeigenlupe?",
-        "a": "Anzeigenlupe ist eine Chrome-Erweiterung, die Anzeigen auf Kleinanzeigen, willhaben, markt.de und Vinted per Klick auf typische Betrugsmerkmale prüft und dir eine verständliche Risiko-Einschätzung gibt."
+        "a": "Anzeigenlupe ist eine Chrome-Erweiterung, die Anzeigen auf Kleinanzeigen, willhaben, markt.de, Vinted und eBay per Klick auf typische Betrugsmerkmale prüft und dir eine verständliche Risiko-Einschätzung gibt."
       },
       {
         "q": "Welche Seiten werden unterstützt?",
-        "a": "Kleinanzeigen, willhaben, markt.de und Vinted (vinted.de und vinted.at). Weitere Marktplätze folgen."
+        "a": "Kleinanzeigen, willhaben, markt.de, Vinted (vinted.de und vinted.at) und eBay (ebay.de und ebay.at). Weitere Marktplätze folgen."
       },
       {
         "q": "Gehört Anzeigenlupe zu einer dieser Plattformen?",
