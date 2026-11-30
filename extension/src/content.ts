@@ -10,6 +10,7 @@ import type {
   ChatMessage,
   CheckMessage,
   CheckReply,
+  AiUsage,
   ConnectMessage,
   LinksMessage,
   LinksReply,
@@ -80,11 +81,22 @@ function hitList(title: string, hits: SearchHit[]): HTMLElement | null {
   return box;
 }
 
-function connectLink(key: string): HTMLElement {
+function connectLink(key: string, target: ConnectMessage["type"] = "connect"): HTMLElement {
   const b = el("button", "link", t(key));
   b.type = "button";
-  b.addEventListener("click", () => void chrome.runtime.sendMessage({ type: "connect" } satisfies ConnectMessage));
+  b.addEventListener("click", () => void chrome.runtime.sendMessage({ type: target } satisfies ConnectMessage));
   return b;
+}
+
+/** Link to buy a single AI analysis; it counts for devices linked to the account. */
+function creditLink(box: HTMLElement) {
+  box.append(connectLink("credit_buy", "credit"), el("div", "muted", t("credit_hint")));
+}
+
+function aiUsageNote(u: AiUsage | undefined): HTMLElement | null {
+  if (!u) return null;
+  if (u.period === "month") return el("div", "muted", t("ai_remaining_month", [String(u.remaining), String(u.limit)]));
+  return el("div", "muted", t("ai_remaining_credits", [String(u.credits)]));
 }
 
 function renderLevel(panel: HTMLElement, r: Pick<CheckResult, "level" | "findings">, noFindingsKey: string) {
@@ -167,10 +179,15 @@ function aiButton(request: () => AnalyzeMessage["request"]): HTMLElement {
     if (reply.ok) {
       button.hidden = true;
       renderAnalysis(box, reply.result);
+      const note = aiUsageNote(reply.result.usage);
+      if (note) box.append(note);
       return;
     }
-    box.replaceChildren(el("p", undefined, t(`ai_error_${reply.error}`, reply.limit ? [String(reply.limit)] : undefined)));
+    const month = reply.error === "limit_reached" && reply.period === "month";
+    const key = month ? "ai_error_limit_reached_month" : `ai_error_${reply.error}`;
+    box.replaceChildren(el("p", undefined, t(key, reply.limit ? [String(reply.limit)] : undefined)));
     if (reply.error === "pro_required") box.append(connectLink("connect_pro"));
+    if (reply.error === "pro_required" || month) creditLink(box);
   });
   return wrap;
 }
@@ -222,7 +239,8 @@ function renderResult(panel: HTMLElement, r: CheckResult, ad: AdSnapshot) {
   if (r.providers.textMatch !== "ok") notes.push(t("provider_text_missing"));
   if (r.providers.linkCheck === "error") notes.push(t("provider_links_missing"));
   const pro = r.usage.plan === "pro";
-  if (!pro) notes.push(t("remaining", [String(r.usage.remaining), String(r.usage.limit)]));
+  if (r.usage.period === "month") notes.push(t("remaining_month", [String(r.usage.remaining), String(r.usage.limit)]));
+  else if (!pro) notes.push(t("remaining", [String(r.usage.remaining), String(r.usage.limit)]));
   notes.push(t("disclaimer"));
   if (pro) panel.append(el("div", "muted pro", t("plan_pro")));
   notes.forEach((n) => panel.append(el("div", "muted", n)));
@@ -231,8 +249,11 @@ function renderResult(panel: HTMLElement, r: CheckResult, ad: AdSnapshot) {
 }
 
 function renderError(panel: HTMLElement, reply: Extract<CheckReply, { ok: false }>) {
-  panel.replaceChildren(el("p", undefined, t(`error_${reply.error}`, reply.limit ? [String(reply.limit)] : undefined)));
-  if (reply.error === "limit_reached") panel.append(connectLink("connect_pro"));
+  const month = reply.error === "limit_reached" && reply.period === "month";
+  const key = month ? "error_limit_reached_month" : `error_${reply.error}`;
+  panel.replaceChildren(el("p", undefined, t(key, reply.limit ? [String(reply.limit)] : undefined)));
+  if (month) creditLink(panel);
+  else if (reply.error === "limit_reached") panel.append(connectLink("connect_pro"));
 }
 
 /** Where the button goes on each platform's listing page (after this element). */
