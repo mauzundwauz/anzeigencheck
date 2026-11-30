@@ -130,7 +130,11 @@
     "contact": "Kontakt",
     "extTitle": "Chrome-Erweiterung",
     "extBody": "Prüfe Anzeigen mit einem Klick direkt auf Kleinanzeigen, willhaben, markt.de und Vinted.",
-    "copyright": "© {year} Anzeigenlupe. Alle Rechte vorbehalten."
+    "copyright": "© {year} Anzeigenlupe. Alle Rechte vorbehalten.",
+    "terms": "AGB",
+    "withdrawal": "Widerrufsbelehrung",
+    "withdraw": "Vertrag widerrufen",
+    "cancel": "Verträge hier kündigen"
   },
   "auth": {
     "title": "Anmelden",
@@ -183,7 +187,10 @@
     "creditTitle": "KI-Einzelanalyse ohne Abo",
     "creditLead": "Eine KI-Analyse von Anzeige oder Chat für 1,99 € einmalig. Sie wird verwendet, wenn kein Pro-Kontingent übrig ist. Die Erweiterung muss mit diesem Konto verbunden sein.",
     "creditBuy": "Einzelanalyse für 1,99 € kaufen",
-    "billingCredit": "Danke! Deine Einzelanalyse steht bereit, sobald Stripe die Zahlung bestätigt (meist nach wenigen Sekunden)."
+    "billingCredit": "Danke! Deine Einzelanalyse steht bereit, sobald Stripe die Zahlung bestätigt (meist nach wenigen Sekunden).",
+    "billingConsent": "Bitte bestätige zuerst das Häkchen zum sofortigen Beginn.",
+    "cancelLink": "Verträge hier kündigen",
+    "withdrawLink": "Vertrag widerrufen"
   },
   "admin": {
     "title": "Admin",
@@ -289,7 +296,7 @@
     "s4t": "Tageslimit und Geräte-ID",
     "s4b": "Die Erweiterung erzeugt beim ersten Start eine zufällige Geräte-ID. Wir speichern davon nur einen verschlüsselten Prüfwert (HMAC) zusammen mit dem Datum und der Zahl der Prüfungen. Diese Zähler löschen wir nach spätestens zwei Tagen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse ist, kostenpflichtige Suchen vor Missbrauch zu schützen.",
     "s5t": "Konto, Pro-Abo und Einzelanalysen",
-    "s5b": "Für ein Konto speichern wir deine E-Mail-Adresse (Anmeldung per Link, ohne Passwort), die verschlüsselten Prüfwerte deiner verbundenen Geräte, den Abo-Status, je Kalendermonat die Zahl der verbrauchten Prüfungen und KI-Analysen (für das Pro-Kontingent) sowie gekaufte Einzelanalysen mit der Kennung des Stripe-Bezahlvorgangs (damit ein Kauf nicht doppelt gutgeschrieben wird). Die Bezahlung wickelt Stripe Payments Europe, Ltd. (Irland) ab; Zahlungsdaten sehen wir nicht. Konto und Datenbank liegen bei Supabase in einem Rechenzentrum in der EU. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Wenn du dein Konto löschen möchtest, schreib uns; wir löschen es mit allen verbundenen Geräten. Rechnungsdaten bewahren wir nur so lange auf, wie das Steuerrecht es verlangt.",
+    "s5b": "Für ein Konto speichern wir deine E-Mail-Adresse (Anmeldung per Link, ohne Passwort), die verschlüsselten Prüfwerte deiner verbundenen Geräte, den Abo-Status, je Kalendermonat die Zahl der verbrauchten Prüfungen und KI-Analysen (für das Pro-Kontingent) sowie gekaufte Einzelanalysen mit der Kennung des Stripe-Bezahlvorgangs (damit ein Kauf nicht doppelt gutgeschrieben wird). Die Bezahlung wickelt Stripe Payments Europe, Ltd. (Irland) ab; Zahlungsdaten sehen wir nicht. Konto und Datenbank liegen bei Supabase in einem Rechenzentrum in der EU. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Wenn du dein Konto löschen möchtest, schreib uns; wir löschen es mit allen verbundenen Geräten. Rechnungsdaten bewahren wir nur so lange auf, wie das Steuerrecht es verlangt. Vertragsbestätigungen sowie Eingangsbestätigungen für Kündigungen und Widerrufe versenden wir per E-Mail über Resend (Plus Five Five, Inc., USA; Standardvertragsklauseln). Kündigungen und Widerrufe über die Formulare „Verträge hier kündigen“ und „Vertrag widerrufen“ speichern wir nicht in einer Datenbank; sie gehen als E-Mail an uns und an dich und werden so lange aufbewahrt, wie es für den Nachweis und das Steuer- und Handelsrecht nötig ist (Art. 6 Abs. 1 lit. b und c DSGVO).",
     "s6t": "Webseite und Hosting",
     "s6b": "Die Webseite läuft bei Vercel Inc. (Server in Frankfurt). Beim Aufruf werden technisch nötige Daten wie IP-Adresse und Zeitpunkt kurzzeitig in Server-Protokollen verarbeitet. Wir verwenden keine Analyse- oder Werbe-Cookies. Nach der Anmeldung setzen wir nur die für den Login nötigen Cookies (§ 25 Abs. 2 TDDDG). Zum Schutz des Anmeldeformulars vor Bots kann Cloudflare Turnstile eingesetzt werden.",
     "s7t": "Deine Rechte",
@@ -599,5 +606,227 @@
   "platformBar": {
     "title": "Funktioniert auf",
     "note": "Marken und Logos gehören den jeweiligen Inhabern. Anzeigenlupe ist unabhängig und gehört zu keiner dieser Plattformen."
+  },
+  "legal": {
+    "updated": "Stand: 30. November 2026",
+    "terms": {
+      "title": "Allgemeine Geschäftsbedingungen",
+      "sections": [
+        {
+          "h": "§ 1 Geltungsbereich und Anbieter",
+          "p": [
+            "Diese Geschäftsbedingungen gelten für alle Verträge über die Nutzung von Anzeigenlupe (Webseite anzeigenlupe.de und Chrome-Erweiterung) zwischen dir und uns: P² Ventures UG (haftungsbeschränkt), Krokusstr. 33, 73663 Berglen, Amtsgericht Stuttgart HRB 764326, E-Mail hallo@anzeigenlupe.de (weitere Angaben im Impressum).",
+            "Unser Angebot richtet sich an Verbraucher. Abweichende Bedingungen gelten nur, wenn wir ihnen ausdrücklich zustimmen."
+          ]
+        },
+        {
+          "h": "§ 2 Leistungen",
+          "p": [
+            "Anzeigenlupe prüft Online-Anzeigen auf Hinweise auf Betrug, unter anderem per Rückwärts-Bildersuche, Textabgleich, typischen Betrugsmustern, Link-Prüfung und optional per KI-Analyse. Das Ergebnis ist eine Einschätzung auf Grundlage öffentlich verfügbarer Informationen, kein Urteil über Verkäufer oder Anzeigen. Eine Garantie, dass jeder Betrug erkannt wird oder eine als unauffällig bewertete Anzeige seriös ist, übernehmen wir nicht.",
+            "Kostenlos: 5 Prüfungen pro Tag und Gerät, ohne Konto.",
+            "Pro (Abo): je Konto und Kalendermonat 150 Prüfungen und 30 KI-Analysen, gemeinsam für bis zu 5 verbundene Geräte; zusätzlich gelten Tagesgrenzen pro Gerät zum Schutz vor Missbrauch. Nicht genutztes Kontingent verfällt am Monatsende.",
+            "KI-Einzelanalyse: eine KI-Analyse einer Anzeige oder eines Chats, ohne Abo. Gekaufte Einzelanalysen werden dem Konto gutgeschrieben und verbraucht, wenn kein Pro-Kontingent übrig ist. Schlägt eine Analyse aus technischen Gründen fehl, wird sie nicht verbraucht.",
+            "Wir bemühen uns um eine hohe Verfügbarkeit. Wartung, Störungen bei Drittanbietern (z. B. Suchdienste) oder Änderungen der geprüften Plattformen können einzelne Prüfungen vorübergehend einschränken."
+          ]
+        },
+        {
+          "h": "§ 3 Konto",
+          "p": [
+            "Für Pro und Einzelanalysen brauchst du ein Konto. Die Anmeldung erfolgt per Link an deine E-Mail-Adresse. Halte deinen E-Mail-Zugang geschützt; ein Konto ist nur für dich und die Geräte deines Haushalts gedacht, nicht zur Weitergabe an Dritte."
+          ]
+        },
+        {
+          "h": "§ 4 Vertragsschluss",
+          "p": [
+            "Die Darstellung der Tarife auf der Webseite ist noch kein Angebot. Du gibst ein verbindliches Angebot ab, wenn du im Bezahlvorgang unseres Zahlungsdienstleisters Stripe auf die zahlungspflichtige Schaltfläche klickst. Der Vertrag kommt zustande, sobald die Zahlung bestätigt ist und wir dein Konto freischalten. Den Vertragsinhalt, diese Bedingungen und die Widerrufsbelehrung senden wir dir per E-Mail.",
+            "Vertragssprachen sind Deutsch und Englisch. Wir speichern den Vertragstext nicht gesondert; du erhältst ihn mit der Bestätigungs-E-Mail."
+          ]
+        },
+        {
+          "h": "§ 5 Preise und Zahlung",
+          "p": [
+            "Es gelten die Preise zum Zeitpunkt der Bestellung, jeweils inklusive Umsatzsteuer: Pro 4,99 € pro Monat, KI-Einzelanalyse 1,99 € einmalig.",
+            "Die Zahlung wickelt Stripe Payments Europe, Ltd. ab. Das Pro-Abo wird monatlich im Voraus berechnet, erstmals bei Vertragsschluss."
+          ]
+        },
+        {
+          "h": "§ 6 Laufzeit und Kündigung",
+          "p": [
+            "Das Pro-Abo läuft jeweils einen Monat und verlängert sich automatisch um einen weiteren Monat, wenn du es nicht kündigst. Du kannst jederzeit zum Ende des laufenden Abrechnungsmonats kündigen, ohne Angabe von Gründen.",
+            "Kündigen kannst du über „Abo verwalten“ in deinem Konto, über die Seite „Verträge hier kündigen“ (auch ohne Anmeldung) oder per E-Mail an hallo@anzeigenlupe.de. Das Recht zur außerordentlichen Kündigung aus wichtigem Grund bleibt unberührt.",
+            "Gekaufte Einzelanalysen verfallen nicht mit dem Ende eines Abos."
+          ]
+        },
+        {
+          "h": "§ 7 Faire Nutzung",
+          "p": [
+            "Du darfst Anzeigenlupe nur für eigene Prüfungen nutzen. Nicht erlaubt sind automatisierte Massenabfragen, das Umgehen von Limits (etwa durch neue Geräte-IDs), die Weitergabe des Kontos und jede Nutzung, die unseren Dienst oder Dritte schädigt. Bei Verstößen können wir Geräte oder Konten nach vorheriger Warnung sperren und bei schweren Verstößen fristlos kündigen."
+          ]
+        },
+        {
+          "h": "§ 8 Widerrufsrecht",
+          "p": [
+            "Als Verbraucher hast du ein gesetzliches Widerrufsrecht. Einzelheiten findest du in der Widerrufsbelehrung. Den Widerruf kannst du auch über die Seite „Vertrag widerrufen“ erklären."
+          ]
+        },
+        {
+          "h": "§ 9 Haftung",
+          "p": [
+            "Wir haften unbeschränkt bei Vorsatz und grober Fahrlässigkeit, bei Verletzung von Leben, Körper oder Gesundheit, nach dem Produkthaftungsgesetz und soweit wir eine Garantie übernommen haben.",
+            "Bei leichter Fahrlässigkeit haften wir nur bei Verletzung einer wesentlichen Vertragspflicht, deren Erfüllung die ordnungsgemäße Durchführung des Vertrags überhaupt erst ermöglicht und auf deren Einhaltung du regelmäßig vertrauen darfst, und begrenzt auf den vertragstypischen, vorhersehbaren Schaden. Im Übrigen ist die Haftung für leichte Fahrlässigkeit ausgeschlossen.",
+            "Die Prüfergebnisse sind Hinweise. Die Entscheidung über einen Kauf oder Verkauf triffst du selbst."
+          ]
+        },
+        {
+          "h": "§ 10 Änderungen",
+          "p": [
+            "Wir entwickeln Anzeigenlupe weiter und dürfen Prüfungen ändern, ergänzen oder ersetzen, solange der vereinbarte Leistungsumfang im Wesentlichen erhalten bleibt. Preis- oder Kontingentänderungen für ein laufendes Abo kündigen wir mindestens sechs Wochen vorher per E-Mail an; sie gelten nur, wenn du zustimmst. Stimmst du nicht zu, können beide Seiten das Abo zum Wirksamwerden der Änderung kündigen."
+          ]
+        },
+        {
+          "h": "§ 11 Datenschutz",
+          "p": [
+            "Wie wir mit Daten umgehen, steht in der Datenschutzerklärung. Anzeigen, Chats und Prüfergebnisse speichern wir nicht."
+          ]
+        },
+        {
+          "h": "§ 12 Streitbeilegung",
+          "p": [
+            "Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen. Bei Fragen oder Beschwerden schreib uns an hallo@anzeigenlupe.de."
+          ]
+        },
+        {
+          "h": "§ 13 Schlussbestimmungen",
+          "p": [
+            "Es gilt deutsches Recht unter Ausschluss des UN-Kaufrechts. Zwingende Verbraucherschutzvorschriften des Staates, in dem du deinen gewöhnlichen Aufenthalt hast, bleiben unberührt. Sollte eine Bestimmung unwirksam sein, bleibt der Vertrag im Übrigen wirksam."
+          ]
+        }
+      ]
+    },
+    "withdrawal": {
+      "title": "Widerrufsbelehrung",
+      "lead": "Für Verbraucher gilt das folgende Widerrufsrecht für das Pro-Abo und die KI-Einzelanalyse.",
+      "sections": [
+        {
+          "h": "Widerrufsrecht",
+          "p": [
+            "Du hast das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen. Die Widerrufsfrist beträgt vierzehn Tage ab dem Tag des Vertragsabschlusses.",
+            "Um dein Widerrufsrecht auszuüben, musst du uns (Anzeigenlupe, c/o P² Ventures UG (haftungsbeschränkt), Krokusstr. 33, 73663 Berglen, E-Mail: hallo@anzeigenlupe.de) mittels einer eindeutigen Erklärung (z. B. ein mit der Post versandter Brief oder eine E-Mail) über deinen Entschluss, diesen Vertrag zu widerrufen, informieren. Du kannst dafür das unten stehende Muster-Widerrufsformular verwenden, das jedoch nicht vorgeschrieben ist.",
+            "Du kannst den Widerruf auch über die Widerrufsfunktion auf unserer Webseite erklären (Schaltfläche „Vertrag widerrufen“, erreichbar über die Fußzeile jeder Seite). Den Eingang deines Widerrufs bestätigen wir dir dann unverzüglich per E-Mail.",
+            "Zur Wahrung der Widerrufsfrist reicht es aus, dass du die Mitteilung über die Ausübung des Widerrufsrechts vor Ablauf der Widerrufsfrist absendest."
+          ]
+        },
+        {
+          "h": "Folgen des Widerrufs",
+          "p": [
+            "Wenn du diesen Vertrag widerrufst, haben wir dir alle Zahlungen, die wir von dir erhalten haben, unverzüglich und spätestens binnen vierzehn Tagen ab dem Tag zurückzuzahlen, an dem die Mitteilung über deinen Widerruf dieses Vertrags bei uns eingegangen ist. Für diese Rückzahlung verwenden wir dasselbe Zahlungsmittel, das du bei der ursprünglichen Transaktion eingesetzt hast, es sei denn, mit dir wurde ausdrücklich etwas anderes vereinbart; in keinem Fall werden dir wegen dieser Rückzahlung Entgelte berechnet.",
+            "Hast du verlangt, dass die Dienstleistungen während der Widerrufsfrist beginnen sollen, so hast du uns einen angemessenen Betrag zu zahlen, der dem Anteil der bis zu dem Zeitpunkt, zu dem du uns von der Ausübung des Widerrufsrechts hinsichtlich dieses Vertrags unterrichtest, bereits erbrachten Dienstleistungen im Vergleich zum Gesamtumfang der im Vertrag vorgesehenen Dienstleistungen entspricht."
+          ]
+        },
+        {
+          "h": "Vorzeitiges Erlöschen des Widerrufsrechts",
+          "p": [
+            "Pro-Abo: Das Widerrufsrecht erlischt, wenn wir die Dienstleistung vollständig erbracht haben und mit der Ausführung erst begonnen haben, nachdem du dazu deine ausdrückliche Zustimmung gegeben und gleichzeitig deine Kenntnis davon bestätigt hast, dass du dein Widerrufsrecht bei vollständiger Vertragserfüllung durch uns verlierst.",
+            "KI-Einzelanalyse: Das Widerrufsrecht erlischt, sobald die gekaufte Analyse vollständig durchgeführt ist, wenn du vor dem Kauf ausdrücklich zugestimmt hast, dass wir vor Ablauf der Widerrufsfrist mit der Ausführung beginnen, und bestätigt hast, dass du dein Widerrufsrecht mit vollständiger Ausführung verlierst. Solange die Einzelanalyse nicht genutzt ist, kannst du den Kauf widerrufen und erhältst den vollen Preis zurück."
+          ]
+        }
+      ],
+      "formTitle": "Muster-Widerrufsformular",
+      "formIntro": "Wenn du den Vertrag widerrufen willst, dann fülle bitte dieses Formular aus und sende es zurück. Schneller geht es über „Vertrag widerrufen“.",
+      "formLines": [
+        "An: Anzeigenlupe, c/o P² Ventures UG (haftungsbeschränkt), Krokusstr. 33, 73663 Berglen, E-Mail: hallo@anzeigenlupe.de",
+        "Hiermit widerrufe(n) ich/wir (*) den von mir/uns (*) abgeschlossenen Vertrag über die Erbringung der folgenden Dienstleistung (*): Anzeigenlupe Pro / KI-Einzelanalyse",
+        "Bestellt am (*)",
+        "Name des/der Verbraucher(s)",
+        "Anschrift des/der Verbraucher(s)",
+        "Unterschrift des/der Verbraucher(s) (nur bei Mitteilung auf Papier)",
+        "Datum",
+        "(*) Unzutreffendes streichen."
+      ]
+    },
+    "links": {
+      "terms": "AGB",
+      "withdrawal": "Widerrufsbelehrung",
+      "withdraw": "Vertrag widerrufen",
+      "cancel": "Verträge hier kündigen"
+    },
+    "cancel": {
+      "title": "Verträge hier kündigen",
+      "lead": "Hier kündigst du dein Anzeigenlupe-Pro-Abo, auch ohne Anmeldung. Nach dem Absenden bekommst du sofort eine Eingangsbestätigung per E-Mail mit Datum und Uhrzeit.",
+      "portalHint": "Angemeldet geht es auch über „Abo verwalten“ in deinem Konto.",
+      "next": "Weiter zur Bestätigung",
+      "confirmTitle": "Bitte prüfe deine Kündigung",
+      "submit": "Jetzt kündigen",
+      "doneTitle": "Deine Kündigung ist eingegangen",
+      "effectRegular": "Die Kündigung wird zum Ende des laufenden Abrechnungsmonats deines Pro-Abos wirksam. Bis dahin kannst du Pro weiter nutzen; danach wird nichts mehr abgebucht.",
+      "effectDate": "Die Kündigung wird zum {date} wirksam, frühestens aber zum Ende des laufenden Abrechnungsmonats deines Pro-Abos.",
+      "effectExtraordinary": "Die außerordentliche Kündigung wird mit Eingang wirksam, wenn ein wichtiger Grund vorliegt. Wir prüfen sie und melden uns."
+    },
+    "withdraw": {
+      "title": "Vertrag widerrufen",
+      "lead": "Hier widerrufst du einen Vertrag mit Anzeigenlupe (Pro-Abo oder KI-Einzelanalyse) innerhalb von 14 Tagen nach Vertragsschluss, auch ohne Anmeldung. Nach dem Absenden bekommst du sofort eine Eingangsbestätigung per E-Mail mit Datum und Uhrzeit.",
+      "next": "Weiter zur Bestätigung",
+      "confirmTitle": "Bitte prüfe deinen Widerruf",
+      "submit": "Widerruf bestätigen",
+      "doneTitle": "Dein Widerruf ist eingegangen",
+      "effect": "Wir erstatten dir deine Zahlung innerhalb von 14 Tagen über dasselbe Zahlungsmittel, abzüglich eines anteiligen Betrags für bereits erbrachte Leistungen, wenn du deren sofortigen Beginn verlangt hast. Ein Pro-Abo endet mit dem Widerruf."
+    },
+    "form": {
+      "name": "Vor- und Nachname",
+      "email": "E-Mail-Adresse für die Bestätigung",
+      "accountEmail": "E-Mail-Adresse des Kontos (falls anders)",
+      "contract": "Vertrag",
+      "contract_pro": "Anzeigenlupe Pro (Abo)",
+      "contract_single": "KI-Einzelanalyse",
+      "cancelType": "Art der Kündigung",
+      "cancel_regular": "Ordentliche Kündigung",
+      "cancel_extraordinary": "Außerordentliche Kündigung (aus wichtigem Grund)",
+      "cancelDate": "Kündigungszeitpunkt",
+      "cancelDateNext": "nächstmöglicher Zeitpunkt",
+      "cancelDateHint": "Leer lassen für den nächstmöglichen Zeitpunkt.",
+      "orderDate": "Bestellt am",
+      "reason": "Grund",
+      "reasonOptional": "Grund (freiwillig)",
+      "receivedAt": "Eingegangen am",
+      "back": "Zurück und ändern",
+      "sending": "Wird gesendet …",
+      "mailSent": "Die Bestätigung haben wir an {email} gesendet.",
+      "mailFailed": "Die Bestätigungs-E-Mail konnte gerade nicht versendet werden. Bitte speichere oder drucke diese Seite als Nachweis; wir haben deine Erklärung erhalten.",
+      "print": "Seite drucken",
+      "errorInvalid": "Bitte prüfe deine Angaben.",
+      "errorCaptcha": "Die Sicherheitsprüfung ist fehlgeschlagen. Bitte versuche es noch einmal.",
+      "errorSend": "Deine Erklärung konnte gerade nicht übermittelt werden. Bitte versuche es gleich noch einmal oder schreib an hallo@anzeigenlupe.de."
+    },
+    "consent": {
+      "pro": "Ich verlange ausdrücklich, dass Anzeigenlupe Pro sofort, also vor Ablauf der Widerrufsfrist, beginnt. Mir ist bekannt, dass ich bei einem Widerruf den Anteil der bis dahin erbrachten Leistung bezahle und mein Widerrufsrecht bei vollständiger Vertragserfüllung erlischt.",
+      "single": "Ich verlange ausdrücklich, dass die KI-Einzelanalyse sofort, also vor Ablauf der Widerrufsfrist, bereitgestellt wird. Mir ist bekannt, dass mein Widerrufsrecht erlischt, sobald die Analyse vollständig durchgeführt ist.",
+      "terms": "Es gelten unsere <terms>AGB</terms> und die <withdrawal>Widerrufsbelehrung</withdrawal>.",
+      "stripeNote": "Mit Klick auf die Schaltfläche bestellst du zahlungspflichtig. Es gelten die AGB von Anzeigenlupe (anzeigenlupe.de/de/terms)."
+    },
+    "mail": {
+      "hello": "Hallo,",
+      "bye": "Viele Grüße\nAnzeigenlupe",
+      "cancelSubject": "Eingangsbestätigung deiner Kündigung",
+      "cancelIntro": "wir haben deine Kündigung am {date} erhalten. Das hast du uns übermittelt:",
+      "withdrawSubject": "Eingangsbestätigung deines Widerrufs",
+      "withdrawIntro": "wir haben deinen Widerruf am {date} erhalten. Das hast du uns übermittelt:",
+      "ownerCancel": "Neue Kündigung",
+      "ownerWithdraw": "Neuer Widerruf",
+      "orderSubjectPro": "Deine Bestellung: Anzeigenlupe Pro",
+      "orderSubjectSingle": "Deine Bestellung: KI-Einzelanalyse",
+      "orderIntro": "vielen Dank für deine Bestellung. Hiermit bestätigen wir den Vertrag:",
+      "orderProduct": "Leistung",
+      "orderPrice": "Preis",
+      "orderDate": "Bestellt am",
+      "orderRef": "Bestellnummer",
+      "orderTermPro": "Laufzeit: ein Monat, verlängert sich monatlich, jederzeit zum Ende des Abrechnungsmonats kündbar.",
+      "orderTermSingle": "Die Einzelanalyse ist deinem Konto gutgeschrieben und verfällt nicht.",
+      "orderConsent": "Du hast ausdrücklich verlangt, dass wir sofort beginnen, und bestätigt: {text}",
+      "orderLinks": "Kündigen: {cancel}\nWiderrufen: {withdraw}",
+      "orderAttached": "Unten findest du unsere AGB und die Widerrufsbelehrung mit Muster-Widerrufsformular.",
+      "orderPerMonth": " pro Monat",
+      "orderPricePro": "4,99 €",
+      "orderPriceSingle": "1,99 €"
+    }
   }
 }

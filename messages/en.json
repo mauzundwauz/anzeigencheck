@@ -130,7 +130,11 @@
     "contact": "Contact",
     "extTitle": "Chrome extension",
     "extBody": "Check listings with one click right on Kleinanzeigen, willhaben, markt.de and Vinted.",
-    "copyright": "© {year} Anzeigenlupe. All rights reserved."
+    "copyright": "© {year} Anzeigenlupe. All rights reserved.",
+    "terms": "Terms",
+    "withdrawal": "Withdrawal notice",
+    "withdraw": "Withdraw from contract",
+    "cancel": "Cancel contracts here"
   },
   "auth": {
     "title": "Sign in",
@@ -183,7 +187,10 @@
     "creditTitle": "Single AI analysis, no subscription",
     "creditLead": "One AI analysis of a listing or chat for a one-off €1.99. It is used when no Pro allowance is left. The extension must be connected to this account.",
     "creditBuy": "Buy a single analysis for €1.99",
-    "billingCredit": "Thank you! Your single analysis is ready as soon as Stripe confirms the payment (usually within seconds)."
+    "billingCredit": "Thank you! Your single analysis is ready as soon as Stripe confirms the payment (usually within seconds).",
+    "billingConsent": "Please tick the box for the immediate start first.",
+    "cancelLink": "Cancel contracts here",
+    "withdrawLink": "Withdraw from contract"
   },
   "admin": {
     "title": "Admin",
@@ -289,7 +296,7 @@
     "s4t": "Daily limit and device id",
     "s4b": "On first start the extension creates a random device id. We store only an encrypted check value (HMAC) of it together with the date and the number of checks, and delete these counters after two days at the latest. Legal basis is Art. 6(1)(f) GDPR; our legitimate interest is protecting paid searches against abuse.",
     "s5t": "Account, Pro subscription and single analyses",
-    "s5b": "For an account we store your e-mail address (sign-in by link, no password), the encrypted check values of your connected devices, the subscription status, per calendar month the number of checks and AI analyses used (for the Pro allowance) and bought single analyses with the ID of the Stripe checkout (so a purchase is never credited twice). Payment is handled by Stripe Payments Europe, Ltd. (Ireland); we never see payment details. Account and database are hosted by Supabase in an EU data centre. Legal basis is Art. 6(1)(b) GDPR. To delete your account, write to us; we delete it with all connected devices. Invoice data is kept only as long as tax law requires.",
+    "s5b": "For an account we store your e-mail address (sign-in by link, no password), the encrypted check values of your connected devices, the subscription status, per calendar month the number of checks and AI analyses used (for the Pro allowance) and bought single analyses with the ID of the Stripe checkout (so a purchase is never credited twice). Payment is handled by Stripe Payments Europe, Ltd. (Ireland); we never see payment details. Account and database are hosted by Supabase in an EU data centre. Legal basis is Art. 6(1)(b) GDPR. To delete your account, write to us; we delete it with all connected devices. Invoice data is kept only as long as tax law requires. We send contract confirmations and confirmations of receipt for cancellations and withdrawals by e-mail via Resend (Plus Five Five, Inc., USA; standard contractual clauses). Cancellations and withdrawals sent via the forms “Cancel contracts here” and “Withdraw from contract” are not stored in a database; they go as e-mail to us and to you and are kept as long as needed as proof and under tax and commercial law (Art. 6(1)(b) and (c) GDPR).",
     "s6t": "Website and hosting",
     "s6b": "The website runs on Vercel Inc. (servers in Frankfurt). Technically necessary data such as IP address and time are processed briefly in server logs. We use no analytics or advertising cookies. After sign-in we only set the cookies needed for the login (§ 25(2) TDDDG). Cloudflare Turnstile may be used to protect the sign-in form against bots.",
     "s7t": "Your rights",
@@ -599,5 +606,227 @@
   "platformBar": {
     "title": "Works on",
     "note": "Brand names and logos belong to their owners. Anzeigenlupe is independent and not affiliated with any of these platforms."
+  },
+  "legal": {
+    "updated": "Last updated: 30 November 2026",
+    "terms": {
+      "title": "Terms and Conditions",
+      "sections": [
+        {
+          "h": "§ 1 Scope and provider",
+          "p": [
+            "These terms apply to all contracts for the use of Anzeigenlupe (website anzeigenlupe.de and Chrome extension) between you and us: P² Ventures UG (haftungsbeschränkt), Krokusstr. 33, 73663 Berglen, Germany, Amtsgericht Stuttgart HRB 764326, e-mail hallo@anzeigenlupe.de (see the imprint for details). The German version is binding; this translation is for convenience.",
+            "Our service is aimed at consumers. Other terms apply only if we expressly agree to them."
+          ]
+        },
+        {
+          "h": "§ 2 Services",
+          "p": [
+            "Anzeigenlupe checks online listings for signs of fraud, among others by reverse image search, text matching, typical fraud patterns, link checks and optionally an AI analysis. The result is an assessment based on publicly available information, not a verdict on sellers or listings. We do not guarantee that every fraud is detected or that a listing rated inconspicuous is genuine.",
+            "Free: 5 checks per day and device, no account.",
+            "Pro (subscription): per account and calendar month 150 checks and 30 AI analyses, shared by up to 5 linked devices; daily limits per device apply as well to prevent abuse. Unused quota expires at the end of the month.",
+            "Single AI analysis: one AI analysis of a listing or chat, without a subscription. Bought single analyses are credited to the account and used when no Pro quota is left. If an analysis fails for technical reasons, it is not used up.",
+            "We aim for high availability. Maintenance, outages at third parties (e.g. search services) or changes to the checked platforms may temporarily limit individual checks."
+          ]
+        },
+        {
+          "h": "§ 3 Account",
+          "p": [
+            "Pro and single analyses require an account. You sign in with a link sent to your e-mail address. Keep your e-mail access safe; an account is meant for you and the devices of your household, not for passing on to others."
+          ]
+        },
+        {
+          "h": "§ 4 Conclusion of the contract",
+          "p": [
+            "The plans shown on the website are not yet an offer. You make a binding offer when you click the payment button in the checkout of our payment provider Stripe. The contract is concluded once the payment is confirmed and we activate your account. We send you the contract details, these terms and the withdrawal notice by e-mail.",
+            "Contract languages are German and English. We do not store the contract text separately; you receive it with the confirmation e-mail."
+          ]
+        },
+        {
+          "h": "§ 5 Prices and payment",
+          "p": [
+            "The prices at the time of the order apply, including VAT: Pro €4.99 per month, single AI analysis €1.99 one-off.",
+            "Payment is processed by Stripe Payments Europe, Ltd. The Pro subscription is charged monthly in advance, first at conclusion of the contract."
+          ]
+        },
+        {
+          "h": "§ 6 Term and cancellation",
+          "p": [
+            "The Pro subscription runs for one month at a time and renews automatically for another month unless you cancel it. You can cancel at any time to the end of the current billing month without giving reasons.",
+            "You can cancel via “Manage subscription” in your account, via the page “Cancel contracts here” (also without signing in) or by e-mail to hallo@anzeigenlupe.de. The right to terminate for good cause remains unaffected.",
+            "Bought single analyses do not expire when a subscription ends."
+          ]
+        },
+        {
+          "h": "§ 7 Fair use",
+          "p": [
+            "You may use Anzeigenlupe only for your own checks. Not allowed are automated bulk requests, circumventing limits (e.g. with new device IDs), sharing the account and any use that harms our service or others. In case of violations we may block devices or accounts after a warning and terminate without notice in serious cases."
+          ]
+        },
+        {
+          "h": "§ 8 Right of withdrawal",
+          "p": [
+            "As a consumer you have a statutory right of withdrawal. See the withdrawal notice for details. You can also withdraw via the page “Withdraw from contract”."
+          ]
+        },
+        {
+          "h": "§ 9 Liability",
+          "p": [
+            "We are liable without limitation for intent and gross negligence, for injury to life, body or health, under the Product Liability Act and where we have given a guarantee.",
+            "For slight negligence we are liable only for breach of an essential contractual obligation, the fulfilment of which makes the proper performance of the contract possible in the first place and on which you may regularly rely, and limited to the typical, foreseeable damage. Otherwise liability for slight negligence is excluded.",
+            "Check results are indications. You make the decision about a purchase or sale yourself."
+          ]
+        },
+        {
+          "h": "§ 10 Changes",
+          "p": [
+            "We develop Anzeigenlupe further and may change, add or replace checks as long as the agreed scope of services is essentially preserved. Changes to price or quota of a running subscription are announced by e-mail at least six weeks in advance; they apply only if you agree. If you do not agree, either side may cancel the subscription as of the date the change would take effect."
+          ]
+        },
+        {
+          "h": "§ 11 Data protection",
+          "p": [
+            "How we handle data is described in the privacy policy. We do not store listings, chats or check results."
+          ]
+        },
+        {
+          "h": "§ 12 Dispute resolution",
+          "p": [
+            "We are neither willing nor obliged to take part in dispute resolution proceedings before a consumer arbitration board. For questions or complaints write to hallo@anzeigenlupe.de."
+          ]
+        },
+        {
+          "h": "§ 13 Final provisions",
+          "p": [
+            "German law applies, excluding the UN Convention on Contracts for the International Sale of Goods. Mandatory consumer protection rules of the country where you habitually reside remain unaffected. If a provision is invalid, the rest of the contract remains valid."
+          ]
+        }
+      ]
+    },
+    "withdrawal": {
+      "title": "Withdrawal notice",
+      "lead": "Consumers have the following right of withdrawal for the Pro subscription and the single AI analysis. The German version is binding.",
+      "sections": [
+        {
+          "h": "Right of withdrawal",
+          "p": [
+            "You have the right to withdraw from this contract within fourteen days without giving any reason. The withdrawal period is fourteen days from the day the contract is concluded.",
+            "To exercise your right of withdrawal, you must inform us (Anzeigenlupe, c/o P² Ventures UG (haftungsbeschränkt), Krokusstr. 33, 73663 Berglen, Germany, e-mail: hallo@anzeigenlupe.de) of your decision to withdraw from this contract by an unequivocal statement (e.g. a letter sent by post or an e-mail). You may use the model withdrawal form below, but it is not obligatory.",
+            "You can also withdraw using the withdrawal function on our website (button “Withdraw from contract”, linked in the footer of every page). We then confirm receipt of your withdrawal by e-mail without delay.",
+            "To meet the withdrawal deadline, it is sufficient for you to send your communication concerning your exercise of the right of withdrawal before the withdrawal period has expired."
+          ]
+        },
+        {
+          "h": "Effects of withdrawal",
+          "p": [
+            "If you withdraw from this contract, we shall reimburse to you all payments received from you without undue delay and in any event not later than fourteen days from the day on which we are informed about your decision to withdraw from this contract. We will carry out such reimbursement using the same means of payment as you used for the initial transaction, unless you have expressly agreed otherwise; in any event, you will not incur any fees as a result of such reimbursement.",
+            "If you requested to begin the performance of services during the withdrawal period, you shall pay us an amount which is in proportion to what has been provided until you have communicated us your withdrawal from this contract, in comparison with the full coverage of the contract."
+          ]
+        },
+        {
+          "h": "Early expiry of the right of withdrawal",
+          "p": [
+            "Pro subscription: The right of withdrawal expires when we have fully performed the service and began performance only after you gave your express consent and at the same time acknowledged that you lose your right of withdrawal once we have fully performed the contract.",
+            "Single AI analysis: The right of withdrawal expires as soon as the bought analysis has been fully performed, if before the purchase you expressly agreed that we begin performance before the end of the withdrawal period and acknowledged that you lose your right of withdrawal upon full performance. As long as the single analysis has not been used, you can withdraw from the purchase and get the full price back."
+          ]
+        }
+      ],
+      "formTitle": "Model withdrawal form",
+      "formIntro": "If you want to withdraw from the contract, please fill in this form and send it back. It is faster via “Withdraw from contract”.",
+      "formLines": [
+        "To: Anzeigenlupe, c/o P² Ventures UG (haftungsbeschränkt), Krokusstr. 33, 73663 Berglen, Germany, e-mail: hallo@anzeigenlupe.de",
+        "I/We (*) hereby give notice that I/We (*) withdraw from my/our (*) contract for the provision of the following service (*): Anzeigenlupe Pro / single AI analysis",
+        "Ordered on (*)",
+        "Name of consumer(s)",
+        "Address of consumer(s)",
+        "Signature of consumer(s) (only if this form is notified on paper)",
+        "Date",
+        "(*) Delete as appropriate."
+      ]
+    },
+    "links": {
+      "terms": "Terms",
+      "withdrawal": "Withdrawal notice",
+      "withdraw": "Withdraw from contract",
+      "cancel": "Cancel contracts here"
+    },
+    "cancel": {
+      "title": "Cancel contracts here",
+      "lead": "Cancel your Anzeigenlupe Pro subscription here, also without signing in. After sending, you immediately get a confirmation of receipt by e-mail with date and time.",
+      "portalHint": "When signed in, you can also use “Manage subscription” in your account.",
+      "next": "Continue to confirmation",
+      "confirmTitle": "Please check your cancellation",
+      "submit": "Cancel now",
+      "doneTitle": "We have received your cancellation",
+      "effectRegular": "The cancellation takes effect at the end of the current billing month of your Pro subscription. Until then you can keep using Pro; after that nothing more is charged.",
+      "effectDate": "The cancellation takes effect on {date}, but no earlier than the end of the current billing month of your Pro subscription.",
+      "effectExtraordinary": "The termination for good cause takes effect on receipt if there is good cause. We will review it and get back to you."
+    },
+    "withdraw": {
+      "title": "Withdraw from contract",
+      "lead": "Withdraw from a contract with Anzeigenlupe (Pro subscription or single AI analysis) within 14 days of conclusion, also without signing in. After sending, you immediately get a confirmation of receipt by e-mail with date and time.",
+      "next": "Continue to confirmation",
+      "confirmTitle": "Please check your withdrawal",
+      "submit": "Confirm withdrawal",
+      "doneTitle": "We have received your withdrawal",
+      "effect": "We refund your payment within 14 days using the same means of payment, minus a proportionate amount for services already provided if you requested them to start immediately. A Pro subscription ends with the withdrawal."
+    },
+    "form": {
+      "name": "First and last name",
+      "email": "E-mail address for the confirmation",
+      "accountEmail": "E-mail address of the account (if different)",
+      "contract": "Contract",
+      "contract_pro": "Anzeigenlupe Pro (subscription)",
+      "contract_single": "Single AI analysis",
+      "cancelType": "Type of cancellation",
+      "cancel_regular": "Ordinary cancellation",
+      "cancel_extraordinary": "Termination for good cause",
+      "cancelDate": "Cancellation date",
+      "cancelDateNext": "earliest possible date",
+      "cancelDateHint": "Leave empty for the earliest possible date.",
+      "orderDate": "Ordered on",
+      "reason": "Reason",
+      "reasonOptional": "Reason (optional)",
+      "receivedAt": "Received on",
+      "back": "Back and edit",
+      "sending": "Sending …",
+      "mailSent": "We have sent the confirmation to {email}.",
+      "mailFailed": "The confirmation e-mail could not be sent right now. Please save or print this page as proof; we have received your statement.",
+      "print": "Print page",
+      "errorInvalid": "Please check your details.",
+      "errorCaptcha": "The security check failed. Please try again.",
+      "errorSend": "Your statement could not be submitted right now. Please try again shortly or write to hallo@anzeigenlupe.de."
+    },
+    "consent": {
+      "pro": "I expressly request that Anzeigenlupe Pro starts immediately, i.e. before the withdrawal period ends. I acknowledge that if I withdraw I pay for the share of the service provided until then, and that my right of withdrawal expires once the contract has been fully performed.",
+      "single": "I expressly request that the single AI analysis is provided immediately, i.e. before the withdrawal period ends. I acknowledge that my right of withdrawal expires as soon as the analysis has been fully performed.",
+      "terms": "Our <terms>terms</terms> and the <withdrawal>withdrawal notice</withdrawal> apply.",
+      "stripeNote": "By clicking the button you place an order with obligation to pay. The Anzeigenlupe terms apply (anzeigenlupe.de/en/terms)."
+    },
+    "mail": {
+      "hello": "Hello,",
+      "bye": "Best regards\nAnzeigenlupe",
+      "cancelSubject": "Confirmation of receipt of your cancellation",
+      "cancelIntro": "we received your cancellation on {date}. This is what you sent us:",
+      "withdrawSubject": "Confirmation of receipt of your withdrawal",
+      "withdrawIntro": "we received your withdrawal on {date}. This is what you sent us:",
+      "ownerCancel": "New cancellation",
+      "ownerWithdraw": "New withdrawal",
+      "orderSubjectPro": "Your order: Anzeigenlupe Pro",
+      "orderSubjectSingle": "Your order: single AI analysis",
+      "orderIntro": "thank you for your order. We hereby confirm the contract:",
+      "orderProduct": "Service",
+      "orderPrice": "Price",
+      "orderDate": "Ordered on",
+      "orderRef": "Order number",
+      "orderTermPro": "Term: one month, renews monthly, can be cancelled at any time to the end of the billing month.",
+      "orderTermSingle": "The single analysis has been credited to your account and does not expire.",
+      "orderConsent": "You expressly requested that we start immediately and confirmed: {text}",
+      "orderLinks": "Cancel: {cancel}\nWithdraw: {withdraw}",
+      "orderAttached": "Below you find our terms and the withdrawal notice with the model withdrawal form.",
+      "orderPerMonth": " per month",
+      "orderPricePro": "€4.99",
+      "orderPriceSingle": "€1.99"
+    }
   }
 }

@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { BadgeCheck, Sparkles } from "lucide-react";
 import { Link, redirect } from "@/i18n/navigation";
@@ -22,6 +23,11 @@ export default async function AccountPage({
   setRequestLocale(locale);
   const { billing } = await searchParams;
   const t = await getTranslations("account");
+  const legal = await getTranslations("legal");
+  const terms = legal.rich("consent.terms", {
+    terms: (c) => <Link href="/terms" className="underline hover:text-brand">{c}</Link>,
+    withdrawal: (c) => <Link href="/withdrawal" className="underline hover:text-brand">{c}</Link>,
+  });
   const format = await getFormatter();
 
   const supabase = await createClient();
@@ -42,7 +48,7 @@ export default async function AccountPage({
   }
 
   const notice =
-    billing === "success" ? t("billingSuccess") : billing === "credit" ? t("billingCredit") : billing === "canceled" ? t("billingCanceled") : billing === "unavailable" ? t("billingUnavailable") : null;
+    billing === "success" ? t("billingSuccess") : billing === "credit" ? t("billingCredit") : billing === "canceled" ? t("billingCanceled") : billing === "unavailable" ? t("billingUnavailable") : billing === "consent" ? t("billingConsent") : null;
   const isPro = account?.plan === "pro";
 
   return (
@@ -104,36 +110,42 @@ export default async function AccountPage({
             </div>
 
             {account.stripeCustomerId ? (
-              <form action="/api/billing/portal" method="post" className="mt-4">
-                <input type="hidden" name="locale" value={locale} />
-                <button type="submit" className="btn btn-ghost text-sm">{t("manage")}</button>
-              </form>
+              <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+                <form action="/api/billing/portal" method="post">
+                  <input type="hidden" name="locale" value={locale} />
+                  <button type="submit" className="btn btn-ghost text-sm">{t("manage")}</button>
+                </form>
+                <Link href="/cancel" className="text-sm font-semibold underline hover:text-brand">{t("cancelLink")}</Link>
+                <Link href="/withdraw" className="text-sm font-semibold underline hover:text-brand">{t("withdrawLink")}</Link>
+              </div>
             ) : null}
 
             {!isPro && (
-              <div className="mt-8 flex flex-col gap-5 rounded-2xl border-2 border-brand bg-surface p-6 sm:flex-row sm:items-center sm:justify-between">
-                <div>
-                  <p className="flex items-center gap-2 text-lg font-bold"><Sparkles className="size-5 text-brand" aria-hidden /> {t("upgradeTitle")}</p>
-                  <p className="mt-1 text-muted">{t("upgradeLead")}</p>
-                </div>
-                <form action="/api/billing/checkout" method="post">
+              <form id="pro" action="/api/billing/checkout" method="post" className="mt-8 scroll-mt-24 rounded-2xl border-2 border-brand bg-surface p-6">
+                <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+                  <div>
+                    <p className="flex items-center gap-2 text-lg font-bold"><Sparkles className="size-5 text-brand" aria-hidden /> {t("upgradeTitle")}</p>
+                    <p className="mt-1 text-muted">{t("upgradeLead")}</p>
+                  </div>
                   <input type="hidden" name="locale" value={locale} />
                   <button type="submit" className="btn btn-primary whitespace-nowrap">{t("upgrade")}</button>
-                </form>
-              </div>
+                </div>
+                <Consent text={legal("consent.pro")} terms={terms} />
+              </form>
             )}
 
-            <section id="einzelanalyse" className="mt-8 flex scroll-mt-24 flex-col gap-4 rounded-2xl border border-line bg-surface p-6 sm:flex-row sm:items-center sm:justify-between">
-              <div>
-                <h2 className="text-lg font-bold">{t("creditTitle")}</h2>
-                <p className="mt-1 text-sm text-muted">{t("creditLead")}</p>
-                {usage && usage.aiCredits > 0 && <p className="mt-2 text-sm font-semibold">{t("credits", { count: usage.aiCredits })}</p>}
-              </div>
-              <form action="/api/billing/credit" method="post">
+            <form id="einzelanalyse" action="/api/billing/credit" method="post" className="mt-8 scroll-mt-24 rounded-2xl border border-line bg-surface p-6">
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <h2 className="text-lg font-bold">{t("creditTitle")}</h2>
+                  <p className="mt-1 text-sm text-muted">{t("creditLead")}</p>
+                  {usage && usage.aiCredits > 0 && <p className="mt-2 text-sm font-semibold">{t("credits", { count: usage.aiCredits })}</p>}
+                </div>
                 <input type="hidden" name="locale" value={locale} />
                 <button type="submit" className="btn btn-ghost whitespace-nowrap">{t("creditBuy")}</button>
-              </form>
-            </section>
+              </div>
+              <Consent text={legal("consent.single")} terms={terms} />
+            </form>
 
             <section className="mt-10 rounded-2xl border border-line bg-surface p-6">
               <h2 className="text-lg font-bold">{t("devicesTitle")}</h2>
@@ -147,5 +159,18 @@ export default async function AccountPage({
       </main>
       <SiteFooter />
     </>
+  );
+}
+
+/** Required consent to the immediate start before checkout (§ 356 Abs. 4/5 BGB); the API checks it again. */
+function Consent({ text, terms }: { text: string; terms: ReactNode }) {
+  return (
+    <div className="mt-4 border-t border-line pt-4 text-sm">
+      <label className="flex items-start gap-2.5">
+        <input type="checkbox" name="consent" value="1" required className="mt-1 size-4 shrink-0 accent-[var(--brand)]" />
+        <span>{text}</span>
+      </label>
+      <p className="mt-2 pl-[26px] text-muted">{terms}</p>
+    </div>
   );
 }

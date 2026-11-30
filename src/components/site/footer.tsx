@@ -35,6 +35,13 @@ export async function SiteFooter() {
               <li><Link href="/imprint" className={col}>{t("imprint")}</Link></li>
               <li><Link href="/privacy" className={col}>{t("privacy")}</Link></li>
               <li><Link href="/privacy#s8" className={col}>{t("aiNotice")}</Link></li>
+              <li><Link href="/terms" className={col}>{t("terms")}</Link></li>
+              <li><Link href="/withdrawal" className={col}>{t("withdrawal")}</Link></li>
+            </ul>
+            {/* § 312k BGB and § 356a BGB: always reachable, without login */}
+            <ul className="mt-4 space-y-2">
+              <li><Link href="/cancel" className="inline-block whitespace-nowrap rounded-full border border-white/50 px-3 py-1 text-[13px] font-bold text-white hover:border-accent hover:text-accent">{t("cancel")}</Link></li>
+              <li><Link href="/withdraw" className="inline-block whitespace-nowrap rounded-full border border-white/50 px-3 py-1 text-[13px] font-bold text-white hover:border-accent hover:text-accent">{t("withdraw")}</Link></li>
             </ul>
           </nav>
           <nav aria-label={t("service")}>
