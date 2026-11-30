@@ -1,0 +1,21 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Beispielanzeige</title>
+<style>
+body{margin:0;font:15px/1.5 system-ui,sans-serif;background:#f4f4f2;color:#222}
+.top{background:#fff;border-bottom:1px solid #e2e2e2;padding:14px 40px;font-weight:700;color:#555}
+#viewad-main{display:grid;grid-template-columns:560px 1fr;gap:32px;max-width:1200px;margin:28px auto;padding:0 40px}
+.photo{background:linear-gradient(135deg,#d9dde3,#b9c0ca);border-radius:12px;height:420px;display:flex;align-items:center;justify-content:center}
+.photo svg{width:120px;opacity:.55}
+.card{background:#fff;border-radius:12px;padding:22px 26px}
+h1{font-size:24px;margin:0 0 6px} h2{font-size:22px;color:#0f7b4a;margin:0 0 10px}
+.meta{color:#777;font-size:13px}
+#viewad-description-text{white-space:pre-line;margin:14px 0 0}
+</style></head><body>
+<div class="top">Beispielanzeige (Demo)</div>
+<div id="viewad-main">
+ <div><div class="photo" id="viewad-image-wrap"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5" fill="#fff"/></svg><img id="viewad-image" src="https://img.kleinanzeigen.de/api/v1/prod-ads/images/aa/aa11?rule=$_59.AUTO" style="display:none"></div>
+ <div class="card" style="margin-top:16px"><p id="viewad-description-text">__DESC__</p></div></div>
+ <div><div class="card"><section><h1 id="viewad-title">__TITLE__</h1><h2 id="viewad-price">__PRICE__</h2></section>
+ <div class="meta" id="viewad-contact"><div class="userprofile-vip"><a>__SELLER__</a></div><span class="userprofile-vip-details-text">Privater Nutzer · Aktiv seit __SINCE__</span></div>
+ <div class="boxedarticle--details--shipping meta">__SHIP__</div>
+ <div id="viewad-ad-id-box" class="meta"><ul style="list-style:none;padding:0;margin:6px 0 0"><li>Anzeigen-ID</li><li>2912345678</li></ul></div></div></div>
+</div></body></html>

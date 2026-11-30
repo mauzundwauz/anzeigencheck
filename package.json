@@ -13,7 +13,7 @@
     "test:sql": "bash scripts/test-sql.sh",
     "ext:build": "node extension/build.mjs",
     "gate": "npm run typecheck && npm run lint && npm run check && npm run test",
-    "ext:zip": "NODE_ENV=production API_BASE_URL=${API_BASE_URL:-https://anzeigencheck.vercel.app} node extension/build.mjs && cd extension/dist && zip -qr ../anzeigencheck-$(node -p \"require('./manifest.json').version\").zip . && echo extension/anzeigencheck-$(node -p \"require('./manifest.json').version\").zip"
+    "ext:zip": "NODE_ENV=production API_BASE_URL=${API_BASE_URL:-https://anzeigencheck.vercel.app} node extension/build.mjs && cd extension/dist && zip -qr ../extension-$(node -p \"require('./manifest.json').version\").zip . && echo extension/extension-$(node -p \"require('./manifest.json').version\").zip"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.110.8",
