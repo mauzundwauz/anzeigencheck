@@ -1,6 +1,6 @@
 {
   "ext_name": {
-    "message": "Anzeigencheck – scam check for Kleinanzeigen"
+    "message": "{{PRODUCT_NAME}} – scam check for classified ads"
   },
   "ext_description": {
     "message": "Checks a classified listing in one click: image search, text match and typical scam patterns."
@@ -42,7 +42,7 @@
     "message": "$1 of $2 free checks left today."
   },
   "disclaimer": {
-    "message": "A hint, not a verdict. Anzeigencheck is not affiliated with Kleinanzeigen."
+    "message": "A hint, not a verdict. {{PRODUCT_NAME}} is not affiliated with Kleinanzeigen."
   },
   "error_limit_reached": {
     "message": "You have used all $1 free checks for today. See you tomorrow."
