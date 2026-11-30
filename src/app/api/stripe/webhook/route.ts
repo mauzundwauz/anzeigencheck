@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import type Stripe from "stripe";
-import { customerIdOf, getStripe, periodEnd, stripeConfig, userIdOf } from "@/lib/billing/stripe";
+import { creditsOf, customerIdOf, getStripe, periodEnd, stripeConfig, userIdOf } from "@/lib/billing/stripe";
 import { serviceClient } from "@/lib/supabase/service";
 
 export const runtime = "nodejs";
@@ -16,8 +16,10 @@ const SUBSCRIPTION_EVENTS = new Set([
 /**
  * POST /api/stripe/webhook — Stripe reports subscription changes; we keep
  * only the status per account (0002 sync_subscription). Signature checked
- * against the raw body. Events to subscribe: checkout.session.completed and
- * customer.subscription.*.
+ * against the raw body. Events to subscribe: checkout.session.completed,
+ * checkout.session.async_payment_succeeded and customer.subscription.*.
+ * One-off purchases of single AI analyses add credits (0004 grant_credits,
+ * once per Checkout session).
  */
 export async function POST(req: Request) {
   const stripe = getStripe();
@@ -33,6 +35,20 @@ export async function POST(req: Request) {
     event = stripe.webhooks.constructEvent(await req.text(), signature, secret);
   } catch {
     return NextResponse.json({ error: "invalid_signature" }, { status: 400 });
+  }
+
+  if (
+    (event.type === "checkout.session.completed" || event.type === "checkout.session.async_payment_succeeded") &&
+    event.data.object.mode === "payment"
+  ) {
+    const session = event.data.object;
+    const credits = creditsOf(session.metadata);
+    const buyer = userIdOf(session.metadata) ?? userIdOf({ user_id: session.client_reference_id ?? "" });
+    // unpaid (e.g. bank transfer still running): async_payment_succeeded follows
+    if (!credits || !buyer || session.payment_status !== "paid") return NextResponse.json({ received: true });
+    const { error } = await db.rpc("anzeigencheck_grant_credits", { p_user_id: buyer, p_session_id: session.id, p_credits: credits });
+    if (error) return NextResponse.json({ error: "unavailable" }, { status: 500 });
+    return NextResponse.json({ received: true });
   }
 
   let subId: string;

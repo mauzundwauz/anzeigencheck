@@ -56,8 +56,9 @@ Was geprüft wird
   bekannte Phishing- und Schadseiten werden gemeldet.
 
 Kostenlos und Pro
-• Kostenlos: 3 Prüfungen pro Tag.
-• Pro: unbegrenzt prüfen (fair use) und KI-Analyse von Anzeige oder Chat mit Preis-Einschätzung.
+• Kostenlos: 5 Prüfungen pro Tag.
+• Pro (4,99 €/Monat): 150 Prüfungen und 30 KI-Analysen von Anzeige oder Chat mit Preis-Einschätzung im Monat.
+• KI-Einzelanalyse ohne Abo: 1,99 €.
   Verbindung mit deinem Konto direkt aus der Erweiterung.
 
 Datenschutz
@@ -100,8 +101,9 @@ What is checked
   known phishing and malware sites are flagged.
 
 Free and Pro
-• Free: 3 checks per day.
-• Pro: unlimited checks (fair use) and AI analysis of a listing or chat, including a price estimate.
+• Free: 5 checks per day.
+• Pro (€4.99/month): 150 checks and 30 AI analyses of a listing or chat, including a price estimate, per month.
+• Single AI analysis without subscription: €1.99.
   Connect your account right from the extension.
 
 Privacy
@@ -142,4 +144,4 @@ Inserate auf Kleinanzeigen, willhaben, markt.de und Vinted auf Betrugsmerkmale p
 ## Testanleitung für die Prüfer (optional)
 
 Eine beliebige Anzeige auf https://www.kleinanzeigen.de (oder willhaben.at, markt.de, vinted.de) öffnen und unter dem Titel auf
-„Anzeige auf Betrug prüfen“ klicken. Ohne Konto sind 3 Prüfungen pro Tag frei.
+„Anzeige auf Betrug prüfen“ klicken. Ohne Konto sind 5 Prüfungen pro Tag frei.

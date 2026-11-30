@@ -12,9 +12,12 @@ import { serviceClient } from "@/lib/supabase/service";
 export type Plan = "free" | "pro";
 export type UsageDecision = { allowed: boolean; used: number; remaining: number; limit: number };
 
-export const FREE_CHECKS_PER_DAY = Number(process.env.FREE_CHECKS_PER_DAY ?? 3);
-/** Pro is "unlimited" for people; this fair-use cap only stops abuse of the paid search API. */
+export const FREE_CHECKS_PER_DAY = Number(process.env.FREE_CHECKS_PER_DAY ?? 5);
+/** Daily brake per Pro device; the real Pro limit is the monthly quota per account (0004). */
 export const PRO_CHECKS_PER_DAY = Number(process.env.PRO_CHECKS_PER_DAY ?? 100);
+/** Pro quota per account and calendar month, shared by all its devices (0004). */
+export const PRO_CHECKS_PER_MONTH = Number(process.env.PRO_CHECKS_PER_MONTH ?? 150);
+export const PRO_AI_PER_MONTH = Number(process.env.PRO_AI_PER_MONTH ?? 30);
 
 export function limitFor(plan: Plan): number {
   return plan === "pro" ? PRO_CHECKS_PER_DAY : FREE_CHECKS_PER_DAY;
@@ -79,4 +82,51 @@ export async function consumeCheck(deviceId: string, limit = FREE_CHECKS_PER_DAY
   const row = (Array.isArray(data) ? data[0] : data) as { allowed: boolean; used: number; remaining: number } | undefined;
   if (!row) throw new Error("anzeigencheck_consume_check: empty result");
   return { ...row, limit };
+}
+
+export type MonthDecision = { allowed: boolean; source: "pro" | "none"; used: number; remaining: number; limit: number };
+
+/**
+ * Monthly Pro quota of the device's account (0004 consume_month). Only called
+ * for Pro devices; source "none" means the device is not (or no longer) Pro.
+ */
+export async function consumeMonth(deviceId: string, kind: "check" | "ai", limit: number): Promise<MonthDecision> {
+  const db = serviceClient();
+  const hash = deviceHash(deviceId);
+  if (!db || !hash) {
+    if (process.env.NODE_ENV === "production") throw new Error("usage limit not configured");
+    return { allowed: false, source: "none", used: 0, remaining: 0, limit };
+  }
+  const { data, error } = await db.rpc("anzeigencheck_consume_month", { p_device_hash: hash, p_kind: kind, p_limit: limit });
+  if (error) throw new Error(`anzeigencheck_consume_month: ${error.message}`);
+  const row = (Array.isArray(data) ? data[0] : data) as { allowed: boolean; source: string; used: number; remaining: number } | undefined;
+  if (!row) throw new Error("anzeigencheck_consume_month: empty result");
+  return { allowed: row.allowed, source: row.source === "pro" ? "pro" : "none", used: row.used, remaining: row.remaining, limit };
+}
+
+export type AiSource = "pro" | "credit" | "none";
+export type AiDecision = { allowed: boolean; source: AiSource; remaining: number; credits: number };
+
+/** One AI analysis: monthly Pro quota first, then a bought single analysis (0004 consume_ai). */
+export async function consumeAi(deviceId: string, monthLimit = PRO_AI_PER_MONTH): Promise<AiDecision> {
+  const db = serviceClient();
+  const hash = deviceHash(deviceId);
+  if (!db || !hash) {
+    if (process.env.NODE_ENV === "production") throw new Error("usage limit not configured");
+    return { allowed: false, source: "none", remaining: 0, credits: 0 };
+  }
+  const { data, error } = await db.rpc("anzeigencheck_consume_ai", { p_device_hash: hash, p_month_limit: monthLimit });
+  if (error) throw new Error(`anzeigencheck_consume_ai: ${error.message}`);
+  const row = (Array.isArray(data) ? data[0] : data) as { allowed: boolean; source: string; remaining: number; credits: number } | undefined;
+  if (!row) throw new Error("anzeigencheck_consume_ai: empty result");
+  const source: AiSource = row.source === "pro" || row.source === "credit" ? row.source : "none";
+  return { allowed: row.allowed, source, remaining: row.remaining, credits: row.credits };
+}
+
+/** Gives back what a failed analysis used (0004 refund_ai). Best effort. */
+export async function refundAi(deviceId: string, source: AiSource): Promise<void> {
+  const db = serviceClient();
+  const hash = deviceHash(deviceId);
+  if (!db || !hash || source === "none") return;
+  await db.rpc("anzeigencheck_refund_ai", { p_device_hash: hash, p_source: source });
 }

@@ -5,7 +5,9 @@ import Stripe from "stripe";
  * Stripe for the Pro subscription. Expected variables:
  *   STRIPE_SECRET_KEY      sk_test_… / sk_live_… (or a restricted rk_…)
  *   STRIPE_WEBHOOK_SECRET  whsec_… of the webhook /api/stripe/webhook
- *   STRIPE_PRICE_PRO       price_… of the monthly Pro price (3,99 €)
+ *   STRIPE_PRICE_PRO       price_… of the monthly Pro price (4,99 € from 30.11.2026;
+ *                          running subscriptions keep the price they started with)
+ *   STRIPE_PRICE_AI_SINGLE price_… of the one-off single AI analysis (1,99 €), optional
  * The key prefix check comes from the KUPPLR base: anything that is not a
  * secret key counts as missing, so a publishable key pasted by mistake
  * fails loudly instead of half-working.
@@ -17,11 +19,26 @@ export function sideOfKey(key: string): "test" | "live" | null {
   return null;
 }
 
-export function stripeConfig(): { key: string; price: string; webhookSecret: string | null } | null {
+export function stripeConfig(): { key: string; price: string; creditPrice: string | null; webhookSecret: string | null } | null {
   const key = process.env.STRIPE_SECRET_KEY?.trim() ?? "";
   const price = process.env.STRIPE_PRICE_PRO?.trim() ?? "";
   if (!sideOfKey(key) || !price.startsWith("price_")) return null;
-  return { key, price, webhookSecret: process.env.STRIPE_WEBHOOK_SECRET?.trim() || null };
+  const credit = process.env.STRIPE_PRICE_AI_SINGLE?.trim() ?? "";
+  return {
+    key,
+    price,
+    creditPrice: credit.startsWith("price_") ? credit : null,
+    webhookSecret: process.env.STRIPE_WEBHOOK_SECRET?.trim() || null,
+  };
+}
+
+/** Metadata kind of a single-analysis purchase; the webhook grants credits for it (0004). */
+export const CREDIT_KIND = "ai_credit";
+/** Analyses per purchase; read back from metadata, so only 1–10 is accepted. */
+export function creditsOf(meta: Stripe.Metadata | null | undefined): number | null {
+  if (meta?.kind !== CREDIT_KIND) return null;
+  const n = Number(meta.credits);
+  return Number.isInteger(n) && n >= 1 && n <= 10 ? n : null;
 }
 
 let stripe: Stripe | null = null;

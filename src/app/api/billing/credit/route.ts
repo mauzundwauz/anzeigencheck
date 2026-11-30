@@ -1,0 +1,43 @@
+import { NextResponse } from "next/server";
+import { loadAccount } from "@/lib/account/account";
+import { CREDIT_KIND, getStripe, stripeConfig } from "@/lib/billing/stripe";
+import { requestOrigin, sameOrigin } from "@/lib/http";
+import { createClient } from "@/lib/supabase/server";
+
+export const runtime = "nodejs";
+
+/**
+ * POST /api/billing/credit (form from /account) → Stripe Checkout for one
+ * single AI analysis (one-off payment, no subscription). The webhook adds
+ * the credit to the account (0004 grant_credits).
+ */
+export async function POST(req: Request) {
+  const origin = await requestOrigin();
+  const form = await req.formData().catch(() => null);
+  const locale = form?.get("locale") === "en" ? "en" : "de";
+  if (!(await sameOrigin(req))) return NextResponse.json({ error: "forbidden" }, { status: 403 });
+
+  const supabase = await createClient();
+  const stripe = getStripe();
+  const cfg = stripeConfig();
+  if (!supabase || !stripe || !cfg?.creditPrice) return NextResponse.redirect(`${origin}/${locale}/account?billing=unavailable`, 303);
+
+  const { data } = await supabase.auth.getUser();
+  if (!data.user) return NextResponse.redirect(`${origin}/${locale}/login?next=/${locale}/account`, 303);
+
+  const account = await loadAccount(supabase);
+  const metadata = { user_id: data.user.id, kind: CREDIT_KIND, credits: "1" };
+  const session = await stripe.checkout.sessions.create({
+    mode: "payment",
+    line_items: [{ price: cfg.creditPrice, quantity: 1 }],
+    client_reference_id: data.user.id,
+    metadata,
+    payment_intent_data: { metadata },
+    ...(account.stripeCustomerId ? { customer: account.stripeCustomerId } : { customer_email: data.user.email }),
+    locale,
+    success_url: `${origin}/${locale}/account?billing=credit`,
+    cancel_url: `${origin}/${locale}/account?billing=canceled`,
+  });
+  if (!session.url) return NextResponse.redirect(`${origin}/${locale}/account?billing=unavailable`, 303);
+  return NextResponse.redirect(session.url, 303);
+}

@@ -1,18 +1,20 @@
 import { NextResponse } from "next/server";
 import { analyze, AnalysisUnavailable } from "@/lib/ai/analyze";
 import { analyzeRequestSchema } from "@/lib/ai/schema";
-import { consumeCheck, devicePlan } from "@/lib/usage/limit";
+import { consumeAi, consumeCheck, PRO_AI_PER_MONTH, refundAi } from "@/lib/usage/limit";
 
 export const runtime = "nodejs";
 export const maxDuration = 30;
 
-/** AI analyses per Pro device and day; each costs real money. */
+/** Brake: AI analyses per device and day; each costs real money. */
 const AI_CHECKS_PER_DAY = Number(process.env.AI_CHECKS_PER_DAY ?? 20);
 
 /**
- * POST /api/analyze — AI analysis of a listing or chat, Pro only.
- * Body: AnalyzeRequest (texts redacted in the browser). Nothing is stored
- * or logged; only the daily counter for "<device>:ai" is incremented.
+ * POST /api/analyze — AI analysis of a listing or chat.
+ * Allowed with Pro (monthly quota per account) or a bought single analysis
+ * (credit), see 0004. Body: AnalyzeRequest (texts redacted in the browser).
+ * Nothing is stored or logged; only counters change. A failed analysis gives
+ * back what it used.
  */
 export async function POST(req: Request) {
   let body: unknown;
@@ -23,23 +25,36 @@ export async function POST(req: Request) {
   }
   const parsed = analyzeRequestSchema.safeParse(body);
   if (!parsed.success) return NextResponse.json({ error: "invalid_request" }, { status: 400 });
+  const deviceId = parsed.data.deviceId;
 
-  let usage;
+  let decision;
   try {
-    if ((await devicePlan(parsed.data.deviceId)) !== "pro") {
+    decision = await consumeAi(deviceId, PRO_AI_PER_MONTH);
+    if (!decision.allowed) {
+      if (decision.source === "pro") {
+        return NextResponse.json({ error: "limit_reached", limit: PRO_AI_PER_MONTH, period: "month" }, { status: 429 });
+      }
       return NextResponse.json({ error: "pro_required" }, { status: 402 });
     }
     // separate counter: the HMAC of "<deviceId>:ai" never collides with the check counter
-    usage = await consumeCheck(`${parsed.data.deviceId}:ai`, AI_CHECKS_PER_DAY, "ai");
+    const day = await consumeCheck(`${deviceId}:ai`, AI_CHECKS_PER_DAY, "ai");
+    if (!day.allowed) {
+      await refundAi(deviceId, decision.source);
+      return NextResponse.json({ error: "limit_reached", limit: day.limit, period: "day" }, { status: 429 });
+    }
   } catch {
     return NextResponse.json({ error: "unavailable" }, { status: 503 });
   }
-  if (!usage.allowed) return NextResponse.json({ error: "limit_reached", limit: usage.limit }, { status: 429 });
 
+  const usage =
+    decision.source === "pro"
+      ? { remaining: decision.remaining, limit: PRO_AI_PER_MONTH, period: "month", source: "pro", credits: decision.credits }
+      : { remaining: decision.credits, limit: decision.credits, period: "credits", source: "credit", credits: decision.credits };
   try {
     const result = await analyze(parsed.data);
-    return NextResponse.json({ ...result, usage: { remaining: usage.remaining, limit: usage.limit } }, { headers: { "Cache-Control": "no-store" } });
+    return NextResponse.json({ ...result, usage }, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
+    await refundAi(deviceId, decision.source).catch(() => undefined);
     if (error instanceof AnalysisUnavailable) return NextResponse.json({ error: "unavailable" }, { status: 503 });
     throw error;
   }

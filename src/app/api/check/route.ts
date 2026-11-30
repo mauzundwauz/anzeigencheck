@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { runCheck } from "@/lib/check/run-check";
 import { checkRequestSchema } from "@/lib/check/schema";
 import type { CheckResult } from "@/lib/check/types";
-import { consumeCheck, devicePlan, limitFor, type Plan } from "@/lib/usage/limit";
+import { consumeCheck, consumeMonth, devicePlan, limitFor, PRO_CHECKS_PER_MONTH, type Plan } from "@/lib/usage/limit";
 
 export const runtime = "nodejs";
 export const maxDuration = 30;
@@ -25,22 +25,32 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "invalid_request", issues: parsed.error.issues.map((i) => i.path.join(".")) }, { status: 400 });
   }
 
-  let usage;
+  // Free: daily limit per device. Pro: daily brake per device, then the
+  // account's monthly quota (0004), shared by all its devices.
+  let usage: CheckResult["usage"];
   let plan: Plan;
   try {
     plan = await devicePlan(parsed.data.deviceId);
-    usage = await consumeCheck(parsed.data.deviceId, limitFor(plan));
+    const day = await consumeCheck(parsed.data.deviceId, limitFor(plan));
+    if (!day.allowed) {
+      return NextResponse.json({ error: "limit_reached", limit: day.limit, plan, period: "day" }, { status: 429 });
+    }
+    usage = { remaining: day.remaining, limit: day.limit, plan, period: "day" };
+    if (plan === "pro") {
+      const month = await consumeMonth(parsed.data.deviceId, "check", PRO_CHECKS_PER_MONTH);
+      if (month.source === "pro" && !month.allowed) {
+        return NextResponse.json({ error: "limit_reached", limit: month.limit, plan, period: "month" }, { status: 429 });
+      }
+      if (month.source === "pro") usage = { remaining: month.remaining, limit: month.limit, plan, period: "month" };
+    }
   } catch {
     return NextResponse.json({ error: "unavailable" }, { status: 503 });
-  }
-  if (!usage.allowed) {
-    return NextResponse.json({ error: "limit_reached", limit: usage.limit, plan }, { status: 429 });
   }
 
   const result = await runCheck(parsed.data.ad, {
     serpApiKey: process.env.SERPAPI_API_KEY,
     webRiskApiKey: process.env.WEB_RISK_API_KEY,
   });
-  const response: CheckResult = { ...result, usage: { remaining: usage.remaining, limit: usage.limit, plan } };
+  const response: CheckResult = { ...result, usage };
   return NextResponse.json(response, { headers: { "Cache-Control": "no-store" } });
 }

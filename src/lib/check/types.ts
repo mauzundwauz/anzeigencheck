@@ -89,5 +89,7 @@ export type CheckResult = {
     limit: number;
     /** "pro" when the device is linked to an account with an active subscription (0002); absent means free. */
     plan?: "free" | "pro";
+    /** what remaining/limit count: today's free checks of this device or the Pro account's month (0004) */
+    period?: "day" | "month";
   };
 };

@@ -3,9 +3,9 @@ import { BadgeCheck, Sparkles } from "lucide-react";
 import { Link, redirect } from "@/i18n/navigation";
 import { SiteFooter } from "@/components/site/footer";
 import { SiteHeader } from "@/components/site/header";
-import { isAdmin, loadAccount, loadDevices, type Account, type Device } from "@/lib/account/account";
+import { isAdmin, loadAccount, loadDevices, loadUsage, type Account, type Device, type Usage } from "@/lib/account/account";
 import { createClient } from "@/lib/supabase/server";
-import { FREE_CHECKS_PER_DAY } from "@/lib/usage/limit";
+import { FREE_CHECKS_PER_DAY, PRO_AI_PER_MONTH, PRO_CHECKS_PER_MONTH } from "@/lib/usage/limit";
 import { signOut } from "./actions";
 import { DeviceList } from "./device-list";
 
@@ -34,14 +34,15 @@ export default async function AccountPage({
   let account: Account | null = null;
   let devices: Device[] = [];
   let admin = false;
+  let usage: Usage | null = null;
   try {
-    [account, devices, admin] = await Promise.all([loadAccount(supabase), loadDevices(supabase), isAdmin(supabase)]);
+    [account, devices, admin, usage] = await Promise.all([loadAccount(supabase), loadDevices(supabase), isAdmin(supabase), loadUsage(supabase)]);
   } catch {
     account = null;
   }
 
   const notice =
-    billing === "success" ? t("billingSuccess") : billing === "canceled" ? t("billingCanceled") : billing === "unavailable" ? t("billingUnavailable") : null;
+    billing === "success" ? t("billingSuccess") : billing === "credit" ? t("billingCredit") : billing === "canceled" ? t("billingCanceled") : billing === "unavailable" ? t("billingUnavailable") : null;
   const isPro = account?.plan === "pro";
 
   return (
@@ -85,14 +86,21 @@ export default async function AccountPage({
                 )}
                 {account.subscriptionStatus === "past_due" && <p className="mt-2 text-sm font-medium text-stop">{t("pastDue")}</p>}
               </div>
-              <div className="rounded-2xl border border-line bg-surface p-6">
-                <p className="text-sm font-semibold text-muted">{t("checksToday")}</p>
-                <p className="mt-2 text-2xl font-extrabold">
-                  {isPro
-                    ? t("checksUnlimited", { used: account.checksToday })
-                    : t("checksOf", { used: account.checksToday, limit: FREE_CHECKS_PER_DAY * Math.max(account.devices, 1) })}
-                </p>
-              </div>
+              {isPro ? (
+                <div className="rounded-2xl border border-line bg-surface p-6">
+                  <p className="text-sm font-semibold text-muted">{t("monthTitle")}</p>
+                  <p className="mt-2 text-xl font-extrabold">{t("monthChecks", { used: usage?.checksUsed ?? 0, limit: PRO_CHECKS_PER_MONTH })}</p>
+                  <p className="mt-1 text-xl font-extrabold">{t("monthAi", { used: usage?.aiUsed ?? 0, limit: PRO_AI_PER_MONTH })}</p>
+                  <p className="mt-1 text-sm text-muted">{t("monthRenews")}</p>
+                </div>
+              ) : (
+                <div className="rounded-2xl border border-line bg-surface p-6">
+                  <p className="text-sm font-semibold text-muted">{t("checksToday")}</p>
+                  <p className="mt-2 text-2xl font-extrabold">
+                    {t("checksOf", { used: account.checksToday, limit: FREE_CHECKS_PER_DAY * Math.max(account.devices, 1) })}
+                  </p>
+                </div>
+              )}
             </div>
 
             {account.stripeCustomerId ? (
@@ -114,6 +122,18 @@ export default async function AccountPage({
                 </form>
               </div>
             )}
+
+            <section id="einzelanalyse" className="mt-8 flex scroll-mt-24 flex-col gap-4 rounded-2xl border border-line bg-surface p-6 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h2 className="text-lg font-bold">{t("creditTitle")}</h2>
+                <p className="mt-1 text-sm text-muted">{t("creditLead")}</p>
+                {usage && usage.aiCredits > 0 && <p className="mt-2 text-sm font-semibold">{t("credits", { count: usage.aiCredits })}</p>}
+              </div>
+              <form action="/api/billing/credit" method="post">
+                <input type="hidden" name="locale" value={locale} />
+                <button type="submit" className="btn btn-ghost whitespace-nowrap">{t("creditBuy")}</button>
+              </form>
+            </section>
 
             <section className="mt-10 rounded-2xl border border-line bg-surface p-6">
               <h2 className="text-lg font-bold">{t("devicesTitle")}</h2>
