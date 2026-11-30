@@ -7,13 +7,16 @@ Team: Thomas und Claude. Ziel: zuerst nur Chrome-Erweiterung, App später; Geld 
 
 ## Grundsätze
 
-- **Keine Speicherung von Anzeigen oder Nutzerdaten.** Die API verarbeitet die Anzeige nur
-  im Request. Gespeichert wird allein der Tageszähler je Gerät (HMAC der Geräte-ID).
+- **Keine Speicherung von Anzeigen.** Die API verarbeitet die Anzeige nur im Request.
+  Gespeichert werden nur der Tageszähler je Gerät (HMAC der Geräte-ID) und, nur für Pro,
+  das Konto (E-Mail in Supabase Auth, Abo-Status, HMACs der verbundenen Geräte).
+- Kostenlos bleibt ohne Konto. Ein Konto braucht man nur für Pro.
 - Die API nimmt nur Bilder von `img.kleinanzeigen.de` an, damit niemand unser bezahltes
   Suchkontingent für beliebige Bilder nutzt.
 - Bezahlte Suchen (SerpApi) nur nach bestandenem Limit-Check.
 - Rechte und Limits nur mit Invariantentests (SQL-Suite unter `test/`).
-- Kein Service-Rolle-Zugriff außer über gekapselte Funktionen (`consume_check`).
+- Kein Service-Rolle-Zugriff außer über gekapselte Funktionen (`consume_check`,
+  `device_plan`, `link_device`, `sync_subscription`).
 - Anleihen aus Sirnox/KUPPLR (Struktur, Gate, Regeln) und WMIT (guest/trial/pro,
   Credits, Job-Muster), aber kein Fork: dieses Repo bleibt schlank.
 
@@ -46,7 +49,9 @@ Team: Thomas und Claude. Ziel: zuerst nur Chrome-Erweiterung, App später; Geld 
 ## Infrastruktur
 
 - Vercel-Projekt `anzeigencheck` (Team thomas-poschens-projects), mit dem Repo verbunden.
-- Supabase: kein eigenes Projekt, sondern im WMIT-Projekt (ref `stsmsvyatuifnaslkqes`, eu-west-1),
-  sauber getrennt: Schema `anzeigencheck`, Funktion `public.anzeigencheck_consume_check`.
-  Nie WMIT-Objekte anfassen. Eigener Secret Key `anzeigencheck` für Vercel.
+- Supabase: eigenes Projekt `anzeigencheck` in Frankfurt (Entscheidung 30.11.2026, wegen eigener
+  Nutzerkonten). Schema `anzeigencheck`, Funktionen `public.anzeigencheck_*`. Bis zum Umzug liegt
+  der Tageszähler noch im WMIT-Projekt (ref `stsmsvyatuifnaslkqes`); dort nie WMIT-Objekte anfassen.
+  Einrichtung: `docs/m4-webseite-konto.md`.
+- Stripe: Pro-Abo 3,99 €/Monat über Checkout + Kundenportal, Webhook `/api/stripe/webhook`.
 - Umgebungsvariablen: `.env.example`. Nie Geheimnisse in Code, Commits oder Chat.

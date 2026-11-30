@@ -77,7 +77,7 @@ export type CheckResult = {
   usage: {
     remaining: number;
     limit: number;
-    /** Set by the API once accounts exist; absent means free. */
+    /** "pro" when the device is linked to an account with an active subscription (0002); absent means free. */
     plan?: "free" | "pro";
   };
 };
