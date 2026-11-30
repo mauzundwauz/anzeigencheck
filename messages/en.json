@@ -190,7 +190,9 @@
     "billingCredit": "Thank you! Your single analysis is ready as soon as Stripe confirms the payment (usually within seconds).",
     "billingConsent": "Please tick the box for the immediate start first.",
     "cancelLink": "Cancel contracts here",
-    "withdrawLink": "Withdraw from contract"
+    "withdrawLink": "Withdraw from contract",
+    "billingActive": "Thank you! Your Pro subscription is active.",
+    "usageUnavailable": "Usage is not available right now. Please reload the page."
   },
   "admin": {
     "title": "Admin",

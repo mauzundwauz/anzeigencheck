@@ -8,6 +8,7 @@ import { isAdmin, loadAccount, loadDevices, loadUsage, type Account, type Device
 import { createClient } from "@/lib/supabase/server";
 import { FREE_CHECKS_PER_DAY, PRO_AI_PER_MONTH, PRO_CHECKS_PER_MONTH } from "@/lib/usage/limit";
 import { signOut } from "./actions";
+import { CleanBillingParam } from "./clean-url";
 import { DeviceList } from "./device-list";
 
 export const dynamic = "force-dynamic";
@@ -47,9 +48,10 @@ export default async function AccountPage({
     account = null;
   }
 
-  const notice =
-    billing === "success" ? t("billingSuccess") : billing === "credit" ? t("billingCredit") : billing === "canceled" ? t("billingCanceled") : billing === "unavailable" ? t("billingUnavailable") : billing === "consent" ? t("billingConsent") : null;
   const isPro = account?.plan === "pro";
+  // After checkout the webhook is usually faster than the redirect: then say it is active, not "soon".
+  const notice =
+    billing === "success" ? (isPro ? t("billingActive") : t("billingSuccess")) : billing === "credit" ? t("billingCredit") : billing === "canceled" ? t("billingCanceled") : billing === "unavailable" ? t("billingUnavailable") : billing === "consent" ? t("billingConsent") : null;
 
   return (
     <>
@@ -68,6 +70,7 @@ export default async function AccountPage({
           </div>
         </div>
 
+        {billing && <CleanBillingParam />}
         {notice && <p className="mt-6 rounded-xl border border-line bg-soft p-4 text-sm" role="status">{notice}</p>}
         {!account && <p className="mt-6 rounded-xl border border-stop/40 bg-stop/10 p-4 text-sm">{t("error")}</p>}
 
@@ -95,8 +98,14 @@ export default async function AccountPage({
               {isPro ? (
                 <div className="rounded-2xl border border-line bg-surface p-6">
                   <p className="text-sm font-semibold text-muted">{t("monthTitle")}</p>
-                  <p className="mt-2 text-xl font-extrabold">{t("monthChecks", { used: usage?.checksUsed ?? 0, limit: PRO_CHECKS_PER_MONTH })}</p>
-                  <p className="mt-1 text-xl font-extrabold">{t("monthAi", { used: usage?.aiUsed ?? 0, limit: PRO_AI_PER_MONTH })}</p>
+                  {usage ? (
+                    <>
+                      <p className="mt-2 text-xl font-extrabold">{t("monthChecks", { used: usage.checksUsed, limit: PRO_CHECKS_PER_MONTH })}</p>
+                      <p className="mt-1 text-xl font-extrabold">{t("monthAi", { used: usage.aiUsed, limit: PRO_AI_PER_MONTH })}</p>
+                    </>
+                  ) : (
+                    <p className="mt-2 text-sm font-medium text-stop">{t("usageUnavailable")}</p>
+                  )}
                   <p className="mt-1 text-sm text-muted">{t("monthRenews")}</p>
                 </div>
               ) : (

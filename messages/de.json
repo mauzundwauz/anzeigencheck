@@ -190,7 +190,9 @@
     "billingCredit": "Danke! Deine Einzelanalyse steht bereit, sobald Stripe die Zahlung bestätigt (meist nach wenigen Sekunden).",
     "billingConsent": "Bitte bestätige zuerst das Häkchen zum sofortigen Beginn.",
     "cancelLink": "Verträge hier kündigen",
-    "withdrawLink": "Vertrag widerrufen"
+    "withdrawLink": "Vertrag widerrufen",
+    "billingActive": "Danke! Dein Pro-Abo ist aktiv.",
+    "usageUnavailable": "Verbrauch gerade nicht abrufbar. Bitte Seite neu laden."
   },
   "admin": {
     "title": "Admin",
