@@ -37,3 +37,9 @@ Weiterleitungslinks (`google.com/goto?url=…`), deren Ziel man nicht lesen kann
 - Gewerbliche Anbieter: „Bild/Text auch woanders gefunden“ zählt nur noch 5 Punkte
   (Hinweis statt Alarm). Ein Foto aus einem großen Shop zählt weiter voll.
 - Shop- und Ankaufseiten werden zusätzlich am Feld `source` erkannt („Amazon.de“, „Rebuy“).
+
+## Nachtrag M5a: weitere Maschen (30.11.2026)
+
+- Neu `courier_story` (20 Punkte): „mein Kurier/Spedition holt ab/bringt das Geld“.
+- `off_platform_payment` erkennt jetzt auch Steam-, iTunes-, Xbox- und PlayStation-Guthaben.
+- Test: `npm run gate`, 24 Tests grün (normaler DHL-Versand löst nichts aus).

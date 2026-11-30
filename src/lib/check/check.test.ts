@@ -37,6 +37,12 @@ describe("heuristics", () => {
     expect(scoreFindings(evaluateHeuristics(ad, today)).level).toBe("high");
   });
 
+  it("detects courier stories and game or gift card payments", () => {
+    expect(codes({ ...base, description: "Mein Kurier holt die Ware ab und bringt das Geld." })).toEqual(["courier_story"]);
+    expect(codes({ ...base, description: "Zahlung gern per Steam-Guthaben." })).toEqual(["off_platform_payment"]);
+    expect(codes({ ...base, description: "Versand mit DHL, Abholung in Köln möglich." })).toEqual([]);
+  });
+
   it("flags external links but not kleinanzeigen links", () => {
     expect(codes({ ...base, description: "Siehe https://www.kleinanzeigen.de/s-bestandsliste.html" })).toEqual([]);
     expect(codes({ ...base, description: "Bezahlen hier: https://kleinanzeigen-sicher-zahlen.top/pay" })).toEqual(["phishing_link"]);
