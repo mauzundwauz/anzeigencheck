@@ -118,6 +118,7 @@ function extractKleinanzeigen(doc: Document, url: string): AdSnapshot | null {
       isCommercial: /gewerblich/i.test(sellerBox),
     },
     shippingOnly: /nur versand/i.test(details),
+    location: text(doc, "#viewad-locality") || null,
   };
 }
 
@@ -146,6 +147,7 @@ function extractWillhaben(doc: Document, url: string): AdSnapshot | null {
       isCommercial: box !== "" && !/private/.test(box),
     },
     shippingOnly: /nur versand/i.test(contact),
+    location: text(doc, '[data-testid="object-location-address"]') || null,
   };
 }
 

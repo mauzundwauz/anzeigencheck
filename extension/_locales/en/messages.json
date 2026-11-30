@@ -66,7 +66,7 @@
     "message": "The photo appears in $1 other places on the web, possibly copied."
   },
   "finding_image_in_other_listing": {
-    "message": "The same photo appears in $1 other listing(s), often in another town. Private sellers take their own photos: this is a strong sign of a copied listing."
+    "message": "The same photo appears in $1 other listing(s) in another town. Private sellers take their own photos: this is a strong sign of a copied listing."
   },
   "finding_text_found_elsewhere": {
     "message": "The description appears word for word in $1 other listings or pages."
@@ -226,5 +226,17 @@
   },
   "credit_hint": {
     "message": "Works on devices linked to your account."
+  },
+  "finding_image_in_other_listing_unclear": {
+    "message": "The same photo appears in $1 other listing(s). Whether in the same town (then usually the same person on several platforms) could not be determined."
+  },
+  "finding_also_listed_nearby": {
+    "message": "Also in $1 other listing(s) in the same town. That is usually the same person on several platforms, not a warning sign."
+  },
+  "finding_image_on_overview_pages": {
+    "message": "The photo shows up on $1 overview page(s) of classifieds sites, probably with this very listing."
+  },
+  "finding_pickup_cash_only": {
+    "message": "Pickup with cash only: a prepayment scam is hardly possible. Inspect the item before you pay."
   }
 }

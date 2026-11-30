@@ -179,9 +179,47 @@ const STATES = [
   "Thüringen",
 ];
 const LISTING_TITLE = new RegExp(`\\sin\\s+(?:${STATES.join("|")})\\s+-\\s+\\S`);
+const LISTING_PLACE = new RegExp(`\\sin\\s+(?:${STATES.join("|")})\\s+-\\s+([^|]+?)\\s*(?:\\||$)`);
 
 export function isOtherListing(h: SearchHit): boolean {
   return adIdFromUrl(h.url) !== null || onSite(h, CLASSIFIEDS_HOSTS) || LISTING_TITLE.test(h.title);
+}
+
+/**
+ * Search and category pages of classifieds sites ("In Kerpen: Hifi … gebraucht
+ * kaufen & verkaufen", "Camcorder … - Quoka") show many ads, usually including
+ * this one (radius search around the seller). They say little about a copy.
+ */
+const OVERVIEW_TITLE = /gebraucht kaufen|kaufen (?:&|und) verkaufen|günstig kaufen|^in [^:]{2,40}:/i;
+
+export function isOverviewPage(h: SearchHit): boolean {
+  return adIdFromUrl(h.url) === null && !LISTING_TITLE.test(h.title) && OVERVIEW_TITLE.test(h.title);
+}
+
+/** Place of a listing hit, from the Kleinanzeigen title "… in <Bundesland> - <Ort>". */
+export function hitPlace(h: SearchHit): string | null {
+  return LISTING_PLACE.exec(h.title)?.[1] ?? null;
+}
+
+/** Comparable town name: "50667 Köln - Innenstadt" and "Köln" both become "köln". */
+export function placeKey(place: string | null | undefined): string | null {
+  if (!place) return null;
+  const town = place
+    .replace(/\b\d{4,5}\b/g, " ")
+    .split(/\s[-–(]\s?|,|\(/)[0]
+    .trim()
+    .toLowerCase();
+  return town.length >= 2 ? town : null;
+}
+
+/** The listing's own town: from the page (extension 0.6.1+) or a "50667 Köln" / "Köln (50667)" in the text. */
+export function adPlace(ad: { location?: string | null; title: string; description: string }): string | null {
+  const fromPage = placeKey(ad.location);
+  if (fromPage) return fromPage;
+  const text = `${ad.title}\n${ad.description}`;
+  const zipFirst = /\b\d{5}\s+([A-ZÄÖÜ][a-zäöüß]+(?:-[A-ZÄÖÜ][a-zäöüß]+)?)/.exec(text)?.[1];
+  const zipAfter = /([A-ZÄÖÜ][a-zäöüß]+(?:-[A-ZÄÖÜ][a-zäöüß]+)?)(?:\s+[A-ZÄÖÜ][a-zäöüß]+)?\s*\(\d{5}\)/.exec(text)?.[1];
+  return placeKey(zipFirst ?? zipAfter);
 }
 
 /**
@@ -190,19 +228,50 @@ export function isOtherListing(h: SearchHit): boolean {
  * so it weighs enough for "high" on its own.
  */
 export const OTHER_LISTING_WEIGHT = 50;
+/** Another listing whose town (or the listing's own town) is unknown: could be cross-posting. */
+export const UNCLEAR_LISTING_WEIGHT = 25;
+/** Overview pages of classifieds sites, usually showing this very listing. */
+export const OVERVIEW_WEIGHT = 5;
 
-export function imageFindings(hits: SearchHit[], commercial = false): Finding[] {
+type ListingSplit = { other: SearchHit[]; unclear: SearchHit[]; nearby: SearchHit[]; overview: SearchHit[] };
+
+/**
+ * Sorts classifieds hits by place. The same seller often posts the same ad
+ * with the same photos and text on several platforms; that is only a hint
+ * when it happens in another town.
+ */
+export function splitListings(hits: SearchHit[], ownPlace: string | null): ListingSplit {
+  const split: ListingSplit = { other: [], unclear: [], nearby: [], overview: [] };
+  for (const h of hits) {
+    if (isOverviewPage(h)) {
+      split.overview.push(h);
+      continue;
+    }
+    const place = placeKey(hitPlace(h));
+    if (place && ownPlace) (place === ownPlace ? split.nearby : split.other).push(h);
+    else split.unclear.push(h);
+  }
+  return split;
+}
+
+export function imageFindings(hits: SearchHit[], commercial = false, ownPlace: string | null = null): Finding[] {
   if (hits.length === 0) return [];
   const findings: Finding[] = [];
   const shops = hits.filter((h) => onSite(h, SHOP_HOSTS));
   if (shops.length > 0) {
     findings.push({ code: "image_found_on_shop", weight: 30, params: { count: shops.length, host: shopName(shops[0]) } });
   }
-  const listings = commercial ? [] : hits.filter((h) => !onSite(h, SHOP_HOSTS) && isOtherListing(h));
-  if (listings.length > 0) {
-    findings.push({ code: "image_in_other_listing", weight: OTHER_LISTING_WEIGHT, params: { count: listings.length } });
+  const classifieds = commercial ? [] : hits.filter((h) => !onSite(h, SHOP_HOSTS) && (isOtherListing(h) || isOverviewPage(h)));
+  const { other, unclear, nearby, overview } = splitListings(classifieds, ownPlace);
+  if (other.length > 0) {
+    findings.push({ code: "image_in_other_listing", weight: OTHER_LISTING_WEIGHT, params: { count: other.length } });
   }
-  const others = hits.length - shops.length - listings.length;
+  if (unclear.length > 0) {
+    findings.push({ code: "image_in_other_listing_unclear", weight: UNCLEAR_LISTING_WEIGHT, params: { count: unclear.length } });
+  }
+  if (nearby.length > 0) findings.push({ code: "also_listed_nearby", weight: 0, params: { count: nearby.length } });
+  if (overview.length > 0) findings.push({ code: "image_on_overview_pages", weight: OVERVIEW_WEIGHT, params: { count: overview.length } });
+  const others = hits.length - shops.length - classifieds.length;
   if (others > 0) {
     const weight = commercial ? COMMERCIAL_ELSEWHERE_WEIGHT : Math.min(15 + others * 5, 35);
     findings.push({ code: "image_found_elsewhere", weight, params: { count: others } });
@@ -210,10 +279,13 @@ export function imageFindings(hits: SearchHit[], commercial = false): Finding[] 
   return findings;
 }
 
-export function textFindings(hits: SearchHit[], commercial = false): Finding[] {
-  if (hits.length === 0) return [];
-  const weight = commercial ? COMMERCIAL_ELSEWHERE_WEIGHT : Math.min(20 + hits.length * 5, 40);
-  return [{ code: "text_found_elsewhere", weight, params: { count: hits.length } }];
+export function textFindings(hits: SearchHit[], commercial = false, ownPlace: string | null = null): Finding[] {
+  // own text on overview pages or in the seller's other ads in the same town is cross-posting, not a copy
+  const { nearby, overview } = splitListings(hits.filter((h) => isOtherListing(h) || isOverviewPage(h)), ownPlace);
+  const copies = hits.filter((h) => !nearby.includes(h) && !overview.includes(h));
+  if (copies.length === 0) return [];
+  const weight = commercial ? COMMERCIAL_ELSEWHERE_WEIGHT : Math.min(20 + copies.length * 5, 40);
+  return [{ code: "text_found_elsewhere", weight, params: { count: copies.length } }];
 }
 
 /**

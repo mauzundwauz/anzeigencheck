@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { evaluateHeuristics } from "./heuristics";
-import { imageFindings, isOtherListing, pickSearchPhrase, relevantImageHits, sharesPhrase, textFindings, verifiedTextHits, withoutOwnListing } from "./matches";
+import { adPlace, imageFindings, isOtherListing, pickSearchPhrase, relevantImageHits, sharesPhrase, textFindings, verifiedTextHits, withoutOwnListing } from "./matches";
 import { runCheck } from "./run-check";
 import { scoreFindings } from "./scoring";
 import type { AdSnapshot } from "./types";
@@ -120,12 +120,65 @@ describe("match verification", () => {
       { title: "DJI Osmo Pocket 3 + DJI MIC + Akkugrif", url: "https://www.example.org/b", source: "example.org" },
       { title: "DJI Osmo Pocket 3 + DJI MIC + Akkugrif", url: "https://www.example.org/c", source: "example.org" },
     ];
-    const f = imageFindings(hits);
+    // the listing itself is in Köln, the copy in Hammelburg
+    const f = imageFindings(hits, false, "köln");
     expect(f).toEqual([
       { code: "image_in_other_listing", weight: 50, params: { count: 1 } },
       { code: "image_found_elsewhere", weight: 30, params: { count: 3 } },
     ]);
     expect(scoreFindings(f).level).toBe("high");
+    // own town unknown: weighed with care, still high together with the other hits
+    expect(imageFindings(hits)[0]).toEqual({ code: "image_in_other_listing_unclear", weight: 25, params: { count: 1 } });
+  });
+
+  it("the same seller in the same town on several platforms is cross-posting, not a warning", () => {
+    const hits = [{ title: "DJI Osmo Pocket 3 in Nordrhein-Westfalen - Köln", url: "https://www.google.com/goto?url=1", source: "" }];
+    expect(imageFindings(hits, false, "köln")).toEqual([{ code: "also_listed_nearby", weight: 0, params: { count: 1 } }]);
+    expect(textFindings(hits, false, "köln")).toEqual([]);
+  });
+
+  it("overview pages of classifieds sites count little (Osmo Pocket in Köln, pickup and cash only)", () => {
+    const overview = [
+      { title: "In Kerpen: Hifi, Audio, TV, Video, Foto gebraucht kaufen & verkaufen", url: "https://www.google.com/goto?url=1", source: "" },
+      { title: "Hifi, Audio, TV, Video, Foto gebraucht kaufen & verkaufen - Quoka", url: "https://www.quoka.de/a", source: "Quoka" },
+      { title: "In Aidlingen: Camcoder & digitale HD-Videokamera gebraucht kaufen", url: "https://www.google.com/goto?url=2", source: "" },
+      { title: "Camcoder & digitale HD-Videokamera gebraucht kaufen - Quoka", url: "https://www.quoka.de/b", source: "Quoka" },
+      { title: "Elektronik in Innenstadt - gebraucht kaufen & verkaufen - Quoka", url: "https://www.quoka.de/c", source: "Quoka" },
+    ];
+    const text = [
+      { title: "Elektronik in Sieg) - gebraucht kaufen & verkaufen", url: "https://www.google.com/goto?url=3", source: "" },
+      { title: "In Holst): Camcoder & digitale HD-Videokamera gebraucht kaufen", url: "https://www.google.com/goto?url=4", source: "" },
+    ];
+    const ad = {
+      ...base,
+      title: "DJI Osmo Pocket 3 Creator Combo mit DJI Mic 2 | Köln Abholung",
+      price: 289,
+      description:
+        "Ich verkaufe meine gebrauchte DJI Osmo Pocket 3. Alles kann bei der Abholung ausprobiert werden. Preis: 289 € VB. " +
+        "Nur persönliche Abholung im Bereich Köln Innenstadt (50667). Barzahlung bei Übergabe nach Besichtigung und Funktionsprüfung.",
+      seller: { name: "x", activeSince: "2026-11-19", isCommercial: false },
+      shippingOnly: false,
+    };
+    const place = adPlace(ad);
+    expect(place).toBe("köln");
+    const f = [
+      ...evaluateHeuristics(ad, new Date("2026-11-30T12:00:00Z")),
+      ...imageFindings(overview, false, place),
+      ...textFindings(text, false, place),
+    ];
+    expect(f.map((x) => x.code).sort()).toEqual(["image_on_overview_pages", "new_seller_expensive", "pickup_cash_only"]);
+    expect(scoreFindings(f)).toEqual({ score: 5, level: "low" });
+  });
+
+  it("pickup and cash do not soften a listing that pushes payment elsewhere", () => {
+    const ad = { ...base, description: "Nur Abholung, Barzahlung. Oder vorab per PayPal Freunde und Familie überweisen." };
+    expect(evaluateHeuristics(ad).map((x) => x.code)).not.toContain("pickup_cash_only");
+  });
+
+  it("finds the listing's own town", () => {
+    expect(adPlace({ location: "50667 Köln - Innenstadt", title: "", description: "" })).toBe("köln");
+    expect(adPlace({ title: "", description: "Abholung in 72401 Haigerloch möglich" })).toBe("haigerloch");
+    expect(adPlace({ title: "", description: "Nur Versand" })).toBeNull();
   });
 
   it("recognises listings by ad URL, classifieds host or title, not by any 'in … -'", () => {
