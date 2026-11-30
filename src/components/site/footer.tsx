@@ -1,61 +1,66 @@
 import { getTranslations } from "next-intl/server";
 import { Globe } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import { contactEmail } from "@/lib/store";
+import { InstallButton } from "./install-button";
 import { Logo } from "./logo";
 
 export async function SiteFooter() {
   const t = await getTranslations("footer");
   const nav = await getTranslations("nav");
-  const mail = contactEmail();
-  const col = "text-sm text-hero-ink/75 hover:text-white";
+  const col = "whitespace-nowrap text-[14px] text-white/85 hover:text-accent";
+  const head = "font-display text-[14px] font-bold text-white";
   return (
-    <footer className="mt-auto bg-hero text-hero-ink">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
-        <div className="max-w-sm">
+    <footer className="mt-auto bg-[linear-gradient(180deg,#013a36_0%,#012826_100%)] text-white">
+      <div className="mx-auto grid max-w-[1024px] gap-10 px-4 pb-8 pt-12 sm:px-6 lg:grid-cols-[1.2fr_2.2fr_1.1fr] lg:gap-0">
+        <div className="lg:border-r lg:border-white/15 lg:pr-8">
           <Logo onDark />
-          <p className="mt-4 text-sm leading-relaxed text-hero-ink/80">{t("tagline")}</p>
-          <p className="mt-3 text-xs leading-relaxed text-hero-ink/60">{t("disclaimer")}</p>
+          <p className="mt-4 text-[14px] leading-relaxed text-white/85">{t("tagline")}</p>
+          <p className="mt-3 text-xs leading-relaxed text-white/55">{t("disclaimer")}</p>
         </div>
-        <nav aria-label={t("navigation")}>
-          <p className="font-bold text-white">{t("navigation")}</p>
-          <ul className="mt-3 space-y-2">
-            <li><Link href="/" className={col}>{nav("start")}</Link></li>
-            <li><Link href="/check" className={col}>{nav("check")}</Link></li>
-            <li><Link href="/how-it-works" className={col}>{nav("how")}</Link></li>
-            <li><Link href="/#preise" className={col}>{nav("pricing")}</Link></li>
-            <li><Link href="/#fragen" className={col}>{nav("faq")}</Link></li>
-          </ul>
-        </nav>
-        <nav aria-label={t("legal")}>
-          <p className="font-bold text-white">{t("legal")}</p>
-          <ul className="mt-3 space-y-2">
-            <li><Link href="/imprint" className={col}>{t("imprint")}</Link></li>
-            <li><Link href="/privacy" className={col}>{t("privacy")}</Link></li>
-            <li><Link href="/privacy#s8" className={col}>{t("aiNotice")}</Link></li>
-          </ul>
-        </nav>
-        <div>
-          <p className="font-bold text-white">{t("contact")}</p>
-          <ul className="mt-3 space-y-2">
-            <li>
-              {mail ? (
-                <a href={`mailto:${mail}`} className={col}>{mail}</a>
-              ) : (
-                <Link href="/imprint" className={col}>{t("contactImprint")}</Link>
-              )}
-            </li>
-            <li><Link href="/login" className={col}>{nav("login")}</Link></li>
-          </ul>
+        <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:px-8">
+          <nav aria-label={t("navigation")}>
+            <p className={head}>{t("navigation")}</p>
+            <ul className="mt-3 space-y-1.5">
+              <li><Link href="/" className={col}>{nav("start")}</Link></li>
+              <li><Link href="/check" className={col}>{nav("check")}</Link></li>
+              <li><Link href="/how-it-works" className={col}>{nav("how")}</Link></li>
+                            <li><Link href="/#preise" className={col}>{nav("pricing")}</Link></li>
+              <li><Link href="/about" className={col}>{nav("about")}</Link></li>
+              <li><Link href="/contact" className={col}>{nav("contact")}</Link></li>
+            </ul>
+          </nav>
+          <nav aria-label={t("legal")}>
+            <p className={head}>{t("legal")}</p>
+            <ul className="mt-3 space-y-1.5">
+              <li><Link href="/imprint" className={col}>{t("imprint")}</Link></li>
+              <li><Link href="/privacy" className={col}>{t("privacy")}</Link></li>
+              <li><Link href="/privacy#s8" className={col}>{t("aiNotice")}</Link></li>
+            </ul>
+          </nav>
+          <nav aria-label={t("service")}>
+            <p className={head}>{t("service")}</p>
+            <ul className="mt-3 space-y-1.5">
+              <li><Link href="/help" className={col}>{t("help")}</Link></li>
+              <li>
+                <Link href="/contact" className={col}>{t("contact")}</Link>
+              </li>
+              <li><Link href="/account" className={col}>{nav("account")}</Link></li>
+            </ul>
+          </nav>
+        </div>
+        <div className="lg:border-l lg:border-white/15 lg:pl-8">
+          <p className={head}>{t("extTitle")}</p>
+          <p className="mt-3 text-[14px] leading-relaxed text-white/85">{t("extBody")}</p>
+          <div className="mt-4"><InstallButton /></div>
         </div>
       </div>
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 border-t border-white/10 px-4 py-5 text-xs text-hero-ink/70 sm:px-6">
+      <div className="mx-auto flex max-w-[1024px] flex-wrap items-center justify-between gap-4 border-t border-white/15 px-4 py-4 text-sm text-white/80 sm:px-6">
         <p>{t("copyright", { year: new Date().getFullYear() })}</p>
-        <div className="flex items-center gap-1 rounded-full border border-white/20 px-3 py-1">
-          <Globe className="size-3.5" aria-hidden />
-          <Link href="/" locale="de" className="px-1 font-semibold hover:text-white">DE</Link>
+        <div className="flex items-center gap-1.5 rounded-full border border-white/40 px-3 py-1">
+          <Globe className="size-4" aria-hidden />
+          <Link href="/" locale="de" className="px-0.5 font-bold hover:text-accent">DE</Link>
           <span aria-hidden>·</span>
-          <Link href="/" locale="en" className="px-1 font-semibold hover:text-white">EN</Link>
+          <Link href="/" locale="en" className="px-0.5 font-bold hover:text-accent">EN</Link>
         </div>
       </div>
     </footer>

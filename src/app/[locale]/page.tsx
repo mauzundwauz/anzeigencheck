@@ -1,19 +1,19 @@
+import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { BadgeCheck, Check, ChevronRight, Layers, Lightbulb, Lock, MessageCircleMore, Puzzle, Scale, Search, ShieldCheck, ShieldHalf, Zap, EyeOff } from "lucide-react";
+import { BadgeCheck, Check, ChevronDown, ChevronRight, Layers, Lightbulb, Lock, Mail, Puzzle, Scale, Search, ShieldCheck, ShieldHalf, EyeOff, Zap } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import { ExampleResult, LaptopMock } from "@/components/site/example-result";
+import { ExampleResult } from "@/components/site/example-result";
 import { SiteFooter } from "@/components/site/footer";
 import { SiteHeader } from "@/components/site/header";
+import { HeroTextForm } from "@/components/site/hero-text-form";
 import { InstallButton } from "@/components/site/install-button";
-import { CheckTiles, CtaBanner, Section } from "@/components/site/sections";
+import { CheckDot, Section } from "@/components/site/sections";
 import { Swoosh } from "@/components/site/illustrations";
-import { contactEmail } from "@/lib/store";
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations();
-  const mail = contactEmail();
 
   const helps = [
     { icon: ShieldCheck, title: t("helps.oneT"), body: t("helps.oneB") },
@@ -27,7 +27,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     { icon: Search, title: t("how.s2t"), body: t("how.s2b") },
     { icon: ShieldCheck, title: t("how.s3t"), body: t("how.s3b") },
   ];
-  const why = [
+  const promises = [
     { icon: ShieldHalf, title: t("why.oneT"), body: t("why.oneB") },
     { icon: EyeOff, title: t("why.twoT"), body: t("why.twoB") },
     { icon: Scale, title: t("why.threeT"), body: t("why.threeB") },
@@ -39,74 +39,76 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <SiteHeader />
       <main>
         {/* Hero */}
-        <section className="bg-hero-glow">
-          <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 pb-16 pt-10 sm:px-6 md:pt-14 lg:grid-cols-[1.1fr_1fr]">
-            <div>
-              <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-sm font-semibold text-white ring-1 ring-white/15">
-                <BadgeCheck className="size-4 text-accent" aria-hidden /> {t("hero.eyebrow")}
+        <section className="bg-hero-glow overflow-hidden">
+          <div className="mx-auto grid max-w-[1024px] items-center gap-6 px-4 pb-10 pt-8 sm:px-6 lg:grid-cols-[0.95fr_1.05fr] lg:pb-2">
+            <div className="lg:pb-6">
+              <p className="inline-flex items-center gap-2 rounded-lg bg-[#0e6b4a]/70 px-3 py-1.5 font-display text-[14px] font-semibold text-white">
+                <BadgeCheck className="size-[18px] text-accent" aria-hidden /> {t("hero.eyebrow")}
               </p>
-              <h1 className="mt-5 text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl">
+              <h1 className="mt-4 font-display text-[29.5px] font-extrabold leading-[1.08] tracking-[-0.02em] text-white sm:text-[37.5px]">
                 {t("hero.title")}{" "}
                 <span className="relative inline-block whitespace-nowrap text-accent">
                   {t("hero.titleAccent")}
-                  <Swoosh className="absolute -bottom-2 left-0 h-3 w-full" />
+                  <Swoosh className="absolute -bottom-[0.2em] left-[4%] h-[0.22em] w-[92%]" />
                 </span>
               </h1>
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-hero-ink/90">{t("hero.lead")}</p>
-              <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-white">
+              <p className="mt-5 max-w-[34rem] text-[16px] leading-snug text-white/90">{t("hero.lead")}</p>
+              <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[13px] font-semibold text-white">
                 {[t("hero.point1"), t("hero.point2"), t("hero.point3")].map((x) => (
-                  <li key={x} className="flex items-center gap-1.5">
-                    <span className="grid size-5 place-items-center rounded-full bg-brand"><Check className="size-3.5" aria-hidden /></span> {x}
-                  </li>
+                  <li key={x} className="flex items-center gap-1.5"><CheckDot /> {x}</li>
                 ))}
               </ul>
-              <div className="mt-8 flex flex-wrap gap-3 rounded-2xl bg-white/95 p-2 shadow-xl sm:inline-flex">
-                <InstallButton size="lg" />
-                <Link href="/check" className="btn px-5 py-3.5 text-base text-hero hover:bg-soft">
-                  <Search className="size-4" aria-hidden /> {t("hero.textCheck")}
-                </Link>
-              </div>
-              <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-hero-ink/80">
-                <Lock className="size-4" aria-hidden /> {t("hero.trust1")} <span aria-hidden>|</span> {t("hero.trust2")} <span aria-hidden>|</span> {t("hero.trust3")}
+              <div className="mt-6"><HeroTextForm /></div>
+              <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12.5px] text-white/85">
+                <Lock className="size-4" aria-hidden /> {t("hero.trust1")} <span aria-hidden className="text-white/40">|</span> {t("hero.trust2")}
               </p>
             </div>
-            <LaptopMock />
+            <div className="relative -mx-4 sm:mx-0">
+              <Image
+                src="/design/hero-laptop.webp"
+                alt={t("hero.visualAlt")}
+                width={1008}
+                height={760}
+                priority
+                className="w-full lg:ml-[-4%] lg:w-[112%] lg:max-w-none [mask-image:radial-gradient(ellipse_72%_70%_at_52%_50%,#000_72%,transparent_100%)]"
+              />
+            </div>
           </div>
         </section>
 
         {/* So hilft dir Anzeigenlupe */}
-        <Section className="text-center">
-          <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
+        <Section className="pt-6 text-center">
+          <h2 className="font-display text-[24.5px] font-extrabold tracking-[-0.02em] sm:text-[31px]">
             {t("helps.titleBefore")} Anzeigen<span className="text-brand">lupe</span>{t("helps.titleAfter")}
           </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-muted">{t("helps.lead")}</p>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <p className="mx-auto mt-2 max-w-2xl text-[15.5px] leading-snug text-ink/75">{t("helps.lead")}</p>
+          <div className="mt-5 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
             {helps.map(({ icon: Icon, title, body }) => (
-              <div key={title} className="card px-4 py-6">
-                <span className="mx-auto grid size-14 place-items-center rounded-full bg-soft text-brand">
-                  <Icon className="size-7" strokeWidth={1.75} aria-hidden />
+              <div key={title} className="card rounded-xl px-2 pb-4 pt-3">
+                <span className="mx-auto grid size-16 place-items-center rounded-full bg-[radial-gradient(circle,#e3f8ea_0%,#f4fcf7_60%,transparent_72%)] text-brand">
+                  <Icon className="size-10" strokeWidth={1.6} aria-hidden />
                 </span>
-                <h3 className="mt-4 text-lg font-bold">{title}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-muted">{body}</p>
+                <h3 className="mt-1 font-display text-[16.5px] font-bold leading-tight">{title}</h3>
+                <p className="mt-1.5 text-[15px] leading-snug text-ink/80">{body}</p>
               </div>
             ))}
           </div>
         </Section>
 
         {/* 3 Schritte */}
-        <section id="so-gehts" className="mx-auto max-w-6xl scroll-mt-24 px-4 sm:px-6">
-          <div className="grid items-center gap-8 rounded-3xl bg-soft px-6 py-8 lg:grid-cols-[0.9fr_2.6fr]">
-            <h2 className="text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">{t("how.title")}</h2>
+        <section id="so-gehts" className="mx-auto max-w-[1040px] scroll-mt-24 px-4 sm:px-2">
+          <div className="grid items-center gap-4 rounded-2xl bg-[linear-gradient(90deg,#e3f6ea_0%,#eef9f2_100%)] px-5 py-4 lg:grid-cols-[1.15fr_2.6fr]">
+            <h2 className="font-display text-[19.5px] font-extrabold leading-[1.15] tracking-[-0.02em] sm:text-[21px]">{t("how.title")}</h2>
             <ol className="grid gap-6 md:grid-cols-3">
               {steps.map(({ icon: Icon, title, body }, i) => (
-                <li key={title} className="relative flex gap-3">
-                  <span className="grid size-8 shrink-0 place-items-center rounded-full bg-brand text-sm font-extrabold text-brand-ink">{i + 1}</span>
+                <li key={title} className="relative flex items-start gap-3">
+                  <span className="mt-1 grid size-7 shrink-0 place-items-center rounded-full bg-gradient-to-b from-[#13a947] to-[#038129] font-display text-[12.5px] font-bold text-white">{i + 1}</span>
                   <div>
-                    <Icon className="size-7 text-brand" strokeWidth={1.75} aria-hidden />
-                    <h3 className="mt-2 font-bold">{title}</h3>
-                    <p className="mt-1 text-sm leading-relaxed text-muted">{body}</p>
+                    <Icon className="size-9 text-brand" strokeWidth={1.75} aria-hidden />
+                    <h3 className="mt-1.5 font-display text-[15px] font-bold">{title}</h3>
+                    <p className="mt-0.5 text-[13px] leading-snug text-ink/80">{body}</p>
                   </div>
-                  {i < 2 && <ChevronRight className="absolute -right-4 top-8 hidden size-5 text-muted md:block" aria-hidden />}
+                  {i < 2 && <ChevronRight className="absolute -right-3 top-12 hidden size-6 text-ink md:block" aria-hidden />}
                 </li>
               ))}
             </ol>
@@ -114,32 +116,29 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </section>
 
         {/* Beispielergebnis */}
-        <Section className="grid items-center gap-10 lg:grid-cols-[0.8fr_2fr]">
+        <Section className="grid items-center gap-6 lg:grid-cols-[0.72fr_1.9fr]">
           <div>
-            <span className="rounded-full bg-soft px-3 py-1 text-sm font-bold text-brand">{t("example.badge")}</span>
-            <h2 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">{t("example.title")}</h2>
-            <p className="mt-4 leading-relaxed text-muted">{t("example.lead")}</p>
+            <span className="rounded-lg bg-[#d9f3e2] px-3 py-1 font-display text-[12.5px] font-bold text-[#0a6b30]">{t("example.badge")}</span>
+            <h2 className="mt-3 font-display text-[23px] font-extrabold leading-[1.12] tracking-[-0.02em]">{t("example.title")}</h2>
+            <p className="mt-4 text-[14.5px] leading-snug text-ink/75">{t("example.lead")}</p>
           </div>
           <ExampleResult />
         </Section>
 
-        {/* Funktionen */}
-        <Section id="funktionen">
-          <CheckTiles />
-        </Section>
-
-        {/* Warum (instead of testimonials: no invented reviews) */}
-        <Section className="grid items-start gap-8 lg:grid-cols-[0.8fr_2fr]">
+        {/* Statt Nutzerstimmen: was wir versprechen (keine erfundenen Bewertungen) */}
+        <Section className="grid items-center gap-6 pt-0 lg:grid-cols-[0.72fr_1.9fr]">
           <div>
-            <h2 className="text-3xl font-extrabold tracking-tight">{t("why.title")}</h2>
-            <p className="mt-3 leading-relaxed text-muted">{t("why.lead")}</p>
+            <h2 className="font-display text-[21.5px] font-extrabold leading-tight tracking-[-0.02em] sm:text-[23px]">{t("why.title")}</h2>
+            <p className="mt-2 text-[14.5px] leading-snug text-ink/75">{t("why.lead")}</p>
           </div>
           <div className="grid gap-4 md:grid-cols-3">
-            {why.map(({ icon: Icon, title, body }) => (
-              <div key={title} className="card p-6">
+            {promises.map(({ icon: Icon, title, body }) => (
+              <div key={title} className="card flex flex-col p-5">
                 <Icon className="size-7 text-brand" strokeWidth={1.75} aria-hidden />
-                <h3 className="mt-3 text-lg font-bold">{title}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-muted">{body}</p>
+                <p className="mt-2 flex-1 text-[14px] leading-snug">{body}</p>
+                <p className="mt-4 flex items-center gap-2 font-display text-[14.5px] font-bold">
+                  {title} <CheckDot />
+                </p>
               </div>
             ))}
           </div>
@@ -148,64 +147,63 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         {/* Preise */}
         <Section id="preise">
           <div className="text-center">
-            <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{t("pricing.title")}</h2>
-            <p className="mt-3 text-muted">{t("pricing.lead")}</p>
+            <h2 className="font-display text-[24.5px] font-extrabold tracking-[-0.02em] sm:text-[31px]">{t("pricing.title")}</h2>
+            <p className="mt-2 text-[15.5px] text-ink/75">{t("pricing.lead")}</p>
           </div>
-          <div className="mx-auto mt-10 grid max-w-4xl gap-6 md:grid-cols-2">
-            <div className="card flex flex-col p-7">
-              <h3 className="text-lg font-bold">{t("pricing.freeName")}</h3>
-              <p className="mt-3"><span className="text-4xl font-extrabold">{t("pricing.freePrice")}</span> <span className="text-muted">{t("pricing.freePeriod")}</span></p>
-              <ul className="mt-6 flex-1 space-y-2.5">
+          <div className="mx-auto mt-5 grid max-w-3xl gap-5 md:grid-cols-2">
+            <div className="card flex flex-col p-5">
+              <h3 className="font-display text-lg font-bold">{t("pricing.freeName")}</h3>
+              <p className="mt-3"><span className="font-display text-3xl font-extrabold">{t("pricing.freePrice")}</span> <span className="text-ink/75">{t("pricing.freePeriod")}</span></p>
+              <ul className="mt-4 flex-1 space-y-1.5 text-[15.5px]">
                 {[t("pricing.freeF1"), t("pricing.freeF2"), t("pricing.freeF3")].map((f) => (
                   <li key={f} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-go" aria-hidden /> {f}</li>
                 ))}
               </ul>
-              <div className="mt-7"><InstallButton /></div>
+              <div className="mt-5"><InstallButton /></div>
             </div>
-            <div className="card relative flex flex-col border-2 border-brand p-7">
+            <div className="card relative flex flex-col border-2 border-brand p-5">
               <span className="absolute -top-3 left-7 rounded-full bg-brand px-3 py-0.5 text-xs font-bold text-brand-ink">{t("pricing.proBadge")}</span>
-              <h3 className="text-lg font-bold">{t("pricing.proName")}</h3>
-              <p className="mt-3"><span className="text-4xl font-extrabold">{t("pricing.proPrice")}</span> <span className="text-muted">{t("pricing.proPeriod")}</span></p>
-              <ul className="mt-6 flex-1 space-y-2.5">
+              <h3 className="font-display text-lg font-bold">{t("pricing.proName")}</h3>
+              <p className="mt-3"><span className="font-display text-3xl font-extrabold">{t("pricing.proPrice")}</span> <span className="text-ink/75">{t("pricing.proPeriod")}</span></p>
+              <ul className="mt-4 flex-1 space-y-1.5 text-[15.5px]">
                 {[t("pricing.proF1"), t("pricing.proF2"), t("pricing.proF3"), t("pricing.proF4")].map((f) => (
                   <li key={f} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-go" aria-hidden /> {f}</li>
                 ))}
               </ul>
-              <Link href="/account" className="btn btn-primary mt-7 self-start">{t("pricing.proCta")}</Link>
+              <Link href="/account" className="btn btn-primary mt-5 self-start">{t("pricing.proCta")}</Link>
             </div>
           </div>
-          <p className="mx-auto mt-6 max-w-3xl text-center text-sm text-muted">{t("pricing.note")}</p>
+          <p className="mx-auto mt-6 max-w-3xl text-center text-sm text-ink/75">{t("pricing.note")}</p>
         </Section>
 
         {/* FAQ + Kontakt */}
-        <Section id="fragen" className="grid items-start gap-8 lg:grid-cols-[1.1fr_1fr]">
+        <Section id="fragen" className="grid items-start gap-6 pb-14 lg:grid-cols-[1fr_0.95fr]">
           <div>
-            <h2 className="text-3xl font-extrabold tracking-tight">{t("faq.title")}</h2>
-            <div className="mt-6 space-y-2">
+            <h2 className="font-display text-[21.5px] font-extrabold tracking-[-0.02em]">{t("faq.title")}</h2>
+            <div className="mt-3 space-y-1.5">
               {faq.map(({ q, a }) => (
-                <details key={q} className="group rounded-xl border border-line bg-surface px-4 py-3">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">
+                <details key={q} className="group rounded-lg border border-line bg-white px-4 py-2 shadow-[0_1px_2px_rgba(0,0,0,.04)]">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[14px] font-bold">
                     {q}
-                    <ChevronRight className="size-4 shrink-0 text-muted transition group-open:rotate-90" aria-hidden />
+                    <ChevronDown className="size-4 shrink-0 transition group-open:rotate-180" aria-hidden />
                   </summary>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{a}</p>
+                  <p className="mt-1.5 pb-1 text-[13px] leading-snug text-ink/75">{a}</p>
                 </details>
               ))}
             </div>
+            <Link href="/help" className="mt-3 inline-flex items-center gap-1 text-[14px] font-bold text-brand hover:underline">
+              {t("faq.more")} <ChevronRight className="size-4" aria-hidden />
+            </Link>
           </div>
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-soft to-[#cdeedb] p-8 dark:to-[#163a27]">
-            <MessageCircleMore className="absolute -right-3 -top-3 size-28 rotate-12 text-brand/25" aria-hidden />
-            <h2 className="relative text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">{t("contact.title")}</h2>
-            <p className="relative mt-3 text-muted">{t("contact.lead")}</p>
-            {mail ? (
-              <a href={`mailto:${mail}`} className="btn btn-primary relative mt-6">{t("contact.button")}</a>
-            ) : (
-              <Link href="/imprint" className="btn btn-primary relative mt-6">{t("contact.button")}</Link>
-            )}
+          <div className="relative overflow-hidden rounded-2xl bg-[linear-gradient(120deg,#e6f7ec_0%,#d2f0de_100%)] p-7 lg:mt-10">
+            <Image src="/design/contact-chat.webp" alt="" width={214} height={190} className="absolute right-5 top-6 w-24 sm:w-28" />
+            <h2 className="max-w-[70%] font-display text-[21.5px] font-extrabold leading-[1.15] tracking-[-0.02em] sm:text-[23px]">{t("contact.title")}</h2>
+            <p className="mt-3 max-w-[80%] text-[14px] leading-snug text-ink/85">{t("contact.lead")}</p>
+            <Link href="/contact" className="btn btn-primary mt-5 rounded-xl px-6 font-display">
+              <Mail className="size-5" aria-hidden /> {t("contact.button")}
+            </Link>
           </div>
         </Section>
-
-        <CtaBanner />
       </main>
       <SiteFooter />
     </>
