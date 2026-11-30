@@ -25,4 +25,6 @@ await build({
 const manifest = readFileSync(join(here, "manifest.json"), "utf8").replace("__API_ORIGIN__", new URL(api).origin);
 writeFileSync(join(out, "manifest.json"), manifest);
 cpSync(join(here, "_locales"), join(out, "_locales"), { recursive: true });
+mkdirSync(join(out, "icons"));
+for (const size of [16, 32, 48, 128]) cpSync(join(here, `icons/icon-${size}.png`), join(out, `icons/icon-${size}.png`));
 console.log(`extension built for ${api} -> ${out}`);

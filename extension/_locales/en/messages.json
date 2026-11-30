@@ -94,5 +94,14 @@
   },
   "finding_foreign_seller_story": {
     "message": "Typical story: the seller is supposedly abroad and can only ship."
+  },
+  "plan_pro": {
+    "message": "Pro: unlimited checks (fair use)"
+  },
+  "connect_account": {
+    "message": "Connect your account or get Pro"
+  },
+  "connect_pro": {
+    "message": "Get Pro or connect your account"
   }
 }
