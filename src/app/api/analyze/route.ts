@@ -42,7 +42,8 @@ export async function POST(req: Request) {
       await refundAi(deviceId, decision.source);
       return NextResponse.json({ error: "limit_reached", limit: day.limit, period: "day" }, { status: 429 });
     }
-  } catch {
+  } catch (error) {
+    console.error("analyze: usage unavailable", error instanceof Error ? error.message : error);
     return NextResponse.json({ error: "unavailable" }, { status: 503 });
   }
 
