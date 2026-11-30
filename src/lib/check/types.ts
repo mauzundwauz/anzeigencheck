@@ -76,5 +76,7 @@ export type CheckResult = {
   usage: {
     remaining: number;
     limit: number;
+    /** Set by the API once accounts exist; absent means free. */
+    plan?: "free" | "pro";
   };
 };

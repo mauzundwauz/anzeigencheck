@@ -1,5 +1,5 @@
 import type { CheckResult, Finding, SearchHit } from "../../src/lib/check/types";
-import type { CheckMessage, CheckReply } from "./background";
+import type { CheckMessage, CheckReply, ConnectMessage } from "./background";
 import { extractAd } from "./extract";
 
 /**
@@ -31,6 +31,8 @@ li { margin: 3px 0; }
 h4 { margin: 12px 0 4px; font-size: 13px; }
 a { color: #0b5cad; word-break: break-all; }
 .muted { color: #666; font-size: 12px; margin-top: 10px; }
+button.link { background: none; border: 0; padding: 0; color: #0b5cad; font: inherit; font-size: 12px; text-decoration: underline; cursor: pointer; margin-top: 8px; }
+.pro { color: #0f7b4a; font-weight: 600; }
 `;
 
 function findingText(f: Finding): string {
@@ -58,6 +60,13 @@ function hitList(title: string, hits: SearchHit[]): HTMLElement | null {
   return box;
 }
 
+function connectLink(key: string): HTMLElement {
+  const b = el("button", "link", t(key));
+  b.type = "button";
+  b.addEventListener("click", () => void chrome.runtime.sendMessage({ type: "connect" } satisfies ConnectMessage));
+  return b;
+}
+
 function renderResult(panel: HTMLElement, r: CheckResult) {
   panel.replaceChildren();
   const level = el("div", `level ${r.level}`);
@@ -80,13 +89,17 @@ function renderResult(panel: HTMLElement, r: CheckResult) {
   const notes: string[] = [];
   if (r.providers.reverseImage !== "ok") notes.push(t("provider_image_missing"));
   if (r.providers.textMatch !== "ok") notes.push(t("provider_text_missing"));
-  notes.push(t("remaining", [String(r.usage.remaining), String(r.usage.limit)]));
+  const pro = r.usage.plan === "pro";
+  if (!pro) notes.push(t("remaining", [String(r.usage.remaining), String(r.usage.limit)]));
   notes.push(t("disclaimer"));
+  if (pro) panel.append(el("div", "muted pro", t("plan_pro")));
   notes.forEach((n) => panel.append(el("div", "muted", n)));
+  if (!pro) panel.append(connectLink("connect_account"));
 }
 
 function renderError(panel: HTMLElement, reply: Extract<CheckReply, { ok: false }>) {
   panel.replaceChildren(el("p", undefined, t(`error_${reply.error}`, reply.limit ? [String(reply.limit)] : undefined)));
+  if (reply.error === "limit_reached") panel.append(connectLink("connect_pro"));
 }
 
 function mount() {

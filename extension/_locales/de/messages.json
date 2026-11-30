@@ -94,5 +94,14 @@
   },
   "finding_foreign_seller_story": {
     "message": "Typische Geschichte: Verkäufer ist angeblich im Ausland und kann nur versenden."
+  },
+  "plan_pro": {
+    "message": "Pro: unbegrenzt prüfen (fair use)"
+  },
+  "connect_account": {
+    "message": "Mit Konto verbinden oder Pro holen"
+  },
+  "connect_pro": {
+    "message": "Pro holen oder mit Konto verbinden"
   }
 }
