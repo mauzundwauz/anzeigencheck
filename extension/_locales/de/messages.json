@@ -123,7 +123,7 @@
     "message": "Im markierten Chat haben wir keine typischen Maschen gefunden. Bleib trotzdem vorsichtig: keine Links öffnen, keine Codes oder Kartendaten weitergeben."
   },
   "chat_local": {
-    "message": "Geprüft direkt in Deinem Browser. Der Chat wird nicht gesendet und nicht gespeichert."
+    "message": "Geprüft direkt in Deinem Browser. Der Chat wird nur gesendet, wenn Du die KI-Analyse startest, und dann ohne Namen, Nummern und Adressen."
   },
   "close": {
     "message": "Schließen"
@@ -139,5 +139,38 @@
   },
   "finding_overpayment": {
     "message": "Angeblich wurde zu viel bezahlt und Du sollst die Differenz zurückschicken. Das ist eine bekannte Masche."
+  },
+  "ai_button": {
+    "message": "KI-Analyse starten (Pro)"
+  },
+  "ai_running": {
+    "message": "Die KI liest mit. Das dauert ein paar Sekunden …"
+  },
+  "ai_title": {
+    "message": "KI-Analyse"
+  },
+  "ai_score": {
+    "message": "Risiko-Einschätzung: $1 von 100"
+  },
+  "ai_price": {
+    "message": "Preis:"
+  },
+  "ai_disclaimer": {
+    "message": "Unverbindliche Einschätzung einer KI, kein Urteil über eine Person. Namen, Nummern, IBAN und Adressen wurden vorher in Deinem Browser entfernt."
+  },
+  "ai_error_pro_required": {
+    "message": "Die KI-Analyse gibt es mit Pro."
+  },
+  "ai_error_limit_reached": {
+    "message": "Du hast heute alle $1 KI-Analysen genutzt. Morgen geht es weiter."
+  },
+  "ai_error_invalid_request": {
+    "message": "Für die KI-Analyse fehlt Text."
+  },
+  "ai_error_network": {
+    "message": "Keine Verbindung zum Prüfdienst."
+  },
+  "ai_error_unavailable": {
+    "message": "Die KI-Analyse ist gerade nicht verfügbar. Bitte später noch einmal versuchen."
   }
 }

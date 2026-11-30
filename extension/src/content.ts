@@ -1,6 +1,9 @@
 import type { CheckResult, Finding, SearchHit } from "../../src/lib/check/types";
+import type { AnalyzeResult } from "../../src/lib/ai/schema";
 import { evaluateChat } from "../../src/lib/check/chat";
-import type { ChatMessage, CheckMessage, CheckReply, ConnectMessage } from "./background";
+import { redactPII } from "../../src/lib/check/redact";
+import type { AdSnapshot } from "../../src/lib/check/types";
+import type { AnalyzeMessage, AnalyzeReply, ChatMessage, CheckMessage, CheckReply, ConnectMessage } from "./background";
 import { extractAd } from "./extract";
 
 /**
@@ -88,7 +91,81 @@ function renderLevel(panel: HTMLElement, r: Pick<CheckResult, "level" | "finding
   }
 }
 
-function renderResult(panel: HTMLElement, r: CheckResult) {
+function accountAgeDays(activeSince: string | null): number | null {
+  if (!activeSince) return null;
+  const days = Math.floor((Date.now() - Date.parse(`${activeSince}T00:00:00Z`)) / 86_400_000);
+  return Number.isFinite(days) && days >= 0 ? days : null;
+}
+
+/** Request for the AI analysis of a listing: no seller name, no images, texts redacted. */
+function listingRequest(ad: AdSnapshot, findings: Finding[]): AnalyzeMessage["request"] {
+  const names = [ad.seller.name];
+  return {
+    lang: chrome.i18n.getUILanguage().toLowerCase().startsWith("de") ? "de" : "en",
+    kind: "listing",
+    listing: {
+      title: redactPII(ad.title, names),
+      price: ad.price,
+      description: redactPII(ad.description, names),
+      isCommercial: ad.seller.isCommercial,
+      shippingOnly: ad.shippingOnly,
+      accountAgeDays: accountAgeDays(ad.seller.activeSince),
+    },
+    findings: findings.map((f) => f.code),
+  };
+}
+
+function chatRequest(text: string, findings: Finding[]): AnalyzeMessage["request"] {
+  return {
+    lang: chrome.i18n.getUILanguage().toLowerCase().startsWith("de") ? "de" : "en",
+    kind: "chat",
+    chat: redactPII(text).slice(0, 8_000),
+    findings: findings.map((f) => f.code),
+  };
+}
+
+function renderAnalysis(box: HTMLElement, a: AnalyzeResult) {
+  box.replaceChildren(el("h4", undefined, t("ai_title")));
+  const level = el("div", `level ${a.level}`);
+  level.append(el("span", "dot"), el("span", undefined, t("ai_score", [String(a.riskScore)])));
+  box.append(level);
+  if (a.redFlags.length) {
+    const ul = el("ul");
+    for (const f of a.redFlags) {
+      const li = el("li");
+      li.append(el("strong", undefined, f.title), document.createTextNode(`: ${f.explanation}`));
+      ul.append(li);
+    }
+    box.append(ul);
+  }
+  if (a.priceAssessment) box.append(el("p", undefined, `${t("ai_price")} ${a.priceAssessment}`));
+  box.append(el("p", undefined, a.recommendation), el("div", "muted", t("ai_disclaimer")));
+}
+
+/** "AI analysis (Pro)" button; the box below it shows the result or why not. */
+function aiButton(request: () => AnalyzeMessage["request"]): HTMLElement {
+  const wrap = el("div");
+  const button = el("button", "link", t("ai_button"));
+  button.type = "button";
+  const box = el("div");
+  wrap.append(button, box);
+  button.addEventListener("click", async () => {
+    button.disabled = true;
+    box.replaceChildren(el("p", "muted", t("ai_running")));
+    const reply = (await chrome.runtime.sendMessage({ type: "analyze", request: request() } satisfies AnalyzeMessage)) as AnalyzeReply;
+    button.disabled = false;
+    if (reply.ok) {
+      button.hidden = true;
+      renderAnalysis(box, reply.result);
+      return;
+    }
+    box.replaceChildren(el("p", undefined, t(`ai_error_${reply.error}`, reply.limit ? [String(reply.limit)] : undefined)));
+    if (reply.error === "pro_required") box.append(connectLink("connect_pro"));
+  });
+  return wrap;
+}
+
+function renderResult(panel: HTMLElement, r: CheckResult, ad: AdSnapshot) {
   panel.replaceChildren();
   renderLevel(panel, r, "no_findings");
 
@@ -105,6 +182,7 @@ function renderResult(panel: HTMLElement, r: CheckResult) {
   notes.push(t("disclaimer"));
   if (pro) panel.append(el("div", "muted pro", t("plan_pro")));
   notes.forEach((n) => panel.append(el("div", "muted", n)));
+  panel.append(aiButton(() => listingRequest(ad, r.findings)));
   if (!pro) panel.append(connectLink("connect_account"));
 }
 
@@ -143,7 +221,7 @@ function mountListing() {
     const reply = (await chrome.runtime.sendMessage({ type: "check", ad } satisfies CheckMessage)) as CheckReply;
     button.disabled = false;
     button.textContent = t("button_check");
-    if (reply.ok) renderResult(panel, reply.result);
+    if (reply.ok) renderResult(panel, reply.result, ad);
     else renderError(panel, reply);
   });
 }
@@ -182,8 +260,10 @@ function showChatResult(text: string) {
     panel.append(el("p", undefined, t("chat_select_hint")));
     return;
   }
-  renderLevel(panel, evaluateChat(text), "chat_no_findings");
+  const result = evaluateChat(text);
+  renderLevel(panel, result, "chat_no_findings");
   panel.append(el("div", "muted", t("chat_local")), el("div", "muted", t("disclaimer")));
+  panel.append(aiButton(() => chatRequest(text, result.findings)));
 }
 
 function mountChatButton() {

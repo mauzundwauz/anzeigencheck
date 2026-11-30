@@ -49,16 +49,22 @@ Was geprüft wird
 • Textabgleich: Wurde der Anzeigentext von woanders kopiert?
 • Typische Maschen: PayPal „Freunde und Familie“, Vorkasse, WhatsApp statt Chat, Links,
   „bin gerade im Ausland“, ganz neues Konto bei teurer Ware und mehr.
+• Chat-Prüfung: Nachrichten markieren, Rechtsklick, prüfen. Erkennt falsche „Geld erhalten“-Links,
+  Fragen nach Kartendaten oder SMS-Codes, Ausweisfotos, Kurier- und Überzahlungs-Maschen.
+  Läuft direkt in deinem Browser.
 
 Kostenlos und Pro
 • Kostenlos: 3 Prüfungen pro Tag.
-• Pro: unbegrenzt prüfen (fair use). Verbindung mit deinem Konto direkt aus der Erweiterung.
+• Pro: unbegrenzt prüfen (fair use) und KI-Analyse von Anzeige oder Chat mit Preis-Einschätzung.
+  Verbindung mit deinem Konto direkt aus der Erweiterung.
 
 Datenschutz
 • Wir speichern keine Anzeigen und keine persönlichen Daten. Die Anzeige wird nur für die
   Prüfung verarbeitet und danach verworfen.
 • Für das Tageslimit zählen wir pro Gerät mit einer zufälligen ID, gespeichert wird nur ein
   nicht umkehrbarer Hash.
+• KI-Analyse (Pro) nur auf deinen Klick: Namen, Telefonnummern, IBAN und Adressen werden vorher in
+  deinem Browser entfernt, dann geht der Text an unseren KI-Anbieter und wird bei uns nicht gespeichert.
 
 Hinweis: Das Ergebnis ist eine Einschätzung, kein Urteil. Anzeigenlupe ist ein unabhängiges
 Angebot und gehört nicht zu Kleinanzeigen.
@@ -84,14 +90,19 @@ What is checked
 • Text match: was the listing text copied from elsewhere?
 • Typical tricks: PayPal "Friends and Family", prepayment, WhatsApp instead of the chat, links,
   "I'm abroad right now", brand-new account selling expensive items and more.
+• Chat check: mark messages, right-click, check. Spots fake "receive your money" links, requests for
+  card details or SMS codes, ID photos, courier and overpayment tricks. Runs right in your browser.
 
 Free and Pro
 • Free: 3 checks per day.
-• Pro: unlimited checks (fair use). Connect your account right from the extension.
+• Pro: unlimited checks (fair use) and AI analysis of a listing or chat, including a price estimate.
+  Connect your account right from the extension.
 
 Privacy
 • We store no listings and no personal data. A listing is only processed for the check and then discarded.
 • For the daily limit we count per device with a random ID; only an irreversible hash is stored.
+• Pro AI analysis only on your click: names, phone numbers, IBANs and addresses are removed in your
+  browser first, then the text goes to our AI provider and is not stored by us.
 
 Note: the result is an assessment, not a verdict. Anzeigenlupe is independent and not affiliated with Kleinanzeigen.
 
@@ -107,14 +118,16 @@ Kleinanzeigen-Inserate auf Betrugsmerkmale prüfen und das Ergebnis auf der Anze
 | `storage` | Speichert lokal eine zufällige Geräte-ID für das kostenlose Tageslimit und die Verbindung zum Pro-Konto. |
 | Host `https://anzeigenlupe.de/*` | Die Erweiterung schickt die geöffnete Anzeige zur Prüfung an unsere API und erhält das Ergebnis. |
 | `contextMenus` | Eintrag „Markierten Chat prüfen“ im Rechtsklick-Menü, nur auf kleinanzeigen.de und nur bei markiertem Text. |
-| Content Script auf `https://www.kleinanzeigen.de/*` | Auf Anzeigenseiten: liest Titel, Preis, Beschreibung, Foto-URL und Verkäuferangaben und zeigt Knopf und Ergebnis an. Auf Nachrichtenseiten: prüft vom Nutzer markierten Chat-Text direkt im Browser; der Text wird nicht gesendet. |
+| Content Script auf `https://www.kleinanzeigen.de/*` | Auf Anzeigenseiten: liest Titel, Preis, Beschreibung, Foto-URL und Verkäuferangaben und zeigt Knopf und Ergebnis an. Auf Nachrichtenseiten: prüft vom Nutzer markierten Chat-Text direkt im Browser; gesendet wird er nur, wenn ein Pro-Nutzer die KI-Analyse startet, und dann ohne Namen, Nummern und Adressen. |
 
 **Remote Code:** Nein. Der gesamte Code ist im Paket enthalten.
 
 **Datennutzung (Häkchen):**
 - Websiteinhalte: **ja** (Inhalt der geöffneten Anzeige, nur zur Prüfung, nicht gespeichert).
+- Kommunikation: **ja** (nur Pro, nur auf Klick: markierter Chat-Text für die KI-Analyse, vorher
+  im Browser geschwärzt, nicht gespeichert).
 - Alles andere (personenbezogene Daten, Gesundheit, Finanzen, Standort, Verlauf, Nutzeraktivität,
-  Authentifizierung, Kommunikation): **nein**.
+  Authentifizierung): **nein**.
 - Bestätigen: kein Verkauf an Dritte, keine Nutzung außerhalb des Zwecks, keine Bonitätsprüfung.
 
 ## Testanleitung für die Prüfer (optional)
