@@ -206,16 +206,70 @@
   },
   "imprint": {
     "title": "Impressum",
-    "providerLabel": "Anbieter (Angaben gemäß § 5 DDG)",
-    "provider": "[Name bzw. Firma]",
-    "street": "[Straße und Hausnummer]",
-    "city": "[PLZ Ort]",
-    "contactLabel": "Kontakt",
-    "email": "E-Mail: [kontakt@…]",
-    "responsibleLabel": "Verantwortlich für den Inhalt (§ 18 Abs. 2 MStV)",
-    "responsible": "[Name, Anschrift wie oben]",
-    "disputeLabel": "Verbraucherstreitbeilegung",
-    "dispute": "Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen."
+    "sections": [
+      {
+        "label": "Angaben gemäß § 5 DDG",
+        "lines": [
+          "Anzeigenlupe",
+          "c/o P² Ventures UG (haftungsbeschränkt)",
+          "Krokusstr. 33",
+          "73663 Berglen, Deutschland",
+          "Vertreten durch die Geschäftsführer Thomas Poschen und Betina Poschen"
+        ]
+      },
+      {
+        "label": "Kontakt",
+        "lines": [
+          "Telefon: +49 7195 5858141",
+          "E-Mail: hallo@anzeigenlupe.de"
+        ]
+      },
+      {
+        "label": "Registereintrag",
+        "lines": [
+          "Registergericht: Amtsgericht Stuttgart",
+          "Registernummer: HRB 764326"
+        ]
+      },
+      {
+        "label": "Umsatzsteuer-ID",
+        "lines": [
+          "Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: DE327993252"
+        ]
+      },
+      {
+        "label": "Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV",
+        "lines": [
+          "Thomas Poschen",
+          "Krokusstr. 33",
+          "73663 Berglen, Deutschland"
+        ]
+      },
+      {
+        "label": "Haftung für Inhalte",
+        "lines": [
+          "Die Inhalte dieser Seiten haben wir mit größter Sorgfalt erstellt. Für Richtigkeit, Vollständigkeit und Aktualität können wir jedoch keine Gewähr übernehmen. Die Bewertung einer Anzeige durch Anzeigenlupe ist ein Hinweis und kein Urteil über Verkäufer oder Inserate."
+        ]
+      },
+      {
+        "label": "Haftung für Links",
+        "lines": [
+          "Unser Angebot enthält Links zu externen Webseiten Dritter, auf deren Inhalte wir keinen Einfluss haben. Für diese Inhalte ist stets der jeweilige Anbieter verantwortlich. Werden uns Rechtsverletzungen bekannt, entfernen wir solche Links umgehend."
+        ]
+      },
+      {
+        "label": "Urheberrecht",
+        "lines": [
+          "Die durch uns erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Vervielfältigung, Bearbeitung und Verbreitung außerhalb der Grenzen des Urheberrechts bedürfen unserer schriftlichen Zustimmung."
+        ]
+      },
+      {
+        "label": "Verbraucherstreitbeilegung",
+        "lines": [
+          "Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen."
+        ]
+      }
+    ]
   },
   "contact": {
     "title": "Noch Fragen? Wir sind für dich da!",
@@ -432,7 +486,6 @@
     "title": "Wir sind für dich da.",
     "lead": "Du hast Fragen, Feedback oder ein Anliegen? Schreib uns – wir melden uns so schnell wie möglich bei dir.",
     "emailT": "E-Mail",
-    "emailImprint": "Adresse im Impressum",
     "helpT": "Hilfe & FAQ",
     "helpB": "Antworten auf häufige Fragen",
     "feedbackT": "Feedback",
@@ -449,7 +502,6 @@
     "message": "Deine Nachricht",
     "messagePlaceholder": "Schreib uns dein Anliegen …",
     "send": "Nachricht senden",
-    "mailHint": "Der Knopf öffnet dein E-Mail-Programm mit der fertigen Nachricht. Wir speichern über dieses Formular nichts.",
-    "noEmail": "Die Kontaktadresse wird gerade eingerichtet. Bis dahin findest du sie im Impressum."
+    "mailHint": "Der Knopf öffnet dein E-Mail-Programm mit der fertigen Nachricht. Wir speichern über dieses Formular nichts."
   }
 }

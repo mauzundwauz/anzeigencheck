@@ -206,16 +206,70 @@
   },
   "imprint": {
     "title": "Legal notice",
-    "providerLabel": "Provider (§ 5 DDG)",
-    "provider": "[Name or company]",
-    "street": "[Street and number]",
-    "city": "[Postcode city]",
-    "contactLabel": "Contact",
-    "email": "E-mail: [contact@…]",
-    "responsibleLabel": "Responsible for content (§ 18(2) MStV)",
-    "responsible": "[Name, address as above]",
-    "disputeLabel": "Consumer dispute resolution",
-    "dispute": "We are neither willing nor obliged to take part in dispute resolution proceedings before a consumer arbitration board."
+    "sections": [
+      {
+        "label": "Information pursuant to § 5 DDG",
+        "lines": [
+          "Anzeigenlupe",
+          "c/o P² Ventures UG (haftungsbeschränkt)",
+          "Krokusstr. 33",
+          "73663 Berglen, Germany",
+          "Represented by the managing directors Thomas Poschen and Betina Poschen"
+        ]
+      },
+      {
+        "label": "Contact",
+        "lines": [
+          "Phone: +49 7195 5858141",
+          "E-mail: hallo@anzeigenlupe.de"
+        ]
+      },
+      {
+        "label": "Commercial register",
+        "lines": [
+          "Register court: Amtsgericht Stuttgart",
+          "Registration number: HRB 764326"
+        ]
+      },
+      {
+        "label": "VAT ID",
+        "lines": [
+          "VAT identification number pursuant to § 27a UStG: DE327993252"
+        ]
+      },
+      {
+        "label": "Responsible for content pursuant to § 18(2) MStV",
+        "lines": [
+          "Thomas Poschen",
+          "Krokusstr. 33",
+          "73663 Berglen, Germany"
+        ]
+      },
+      {
+        "label": "Liability for content",
+        "lines": [
+          "We created the content of these pages with great care. However, we cannot guarantee that it is correct, complete or up to date. An assessment of a listing by Anzeigenlupe is a hint, not a verdict on sellers or listings."
+        ]
+      },
+      {
+        "label": "Liability for links",
+        "lines": [
+          "Our service contains links to external third-party websites whose content we cannot influence. The respective provider is always responsible for that content. If we become aware of any legal violations, we will remove such links immediately."
+        ]
+      },
+      {
+        "label": "Copyright",
+        "lines": [
+          "The content and works we created on these pages are subject to German copyright law. Copying, editing and distribution beyond the limits of copyright law require our written consent."
+        ]
+      },
+      {
+        "label": "Consumer dispute resolution",
+        "lines": [
+          "We are neither willing nor obliged to take part in dispute resolution proceedings before a consumer arbitration board."
+        ]
+      }
+    ]
   },
   "contact": {
     "title": "Questions? We are here for you!",
@@ -432,7 +486,6 @@
     "title": "We are here for you.",
     "lead": "Questions, feedback or a request? Write to us – we will get back to you as soon as we can.",
     "emailT": "Email",
-    "emailImprint": "Address in the imprint",
     "helpT": "Help & FAQ",
     "helpB": "Answers to common questions",
     "feedbackT": "Feedback",
@@ -449,7 +502,6 @@
     "message": "Your message",
     "messagePlaceholder": "Tell us what it is about …",
     "send": "Send message",
-    "mailHint": "The button opens your email program with the message ready. Nothing is stored via this form.",
-    "noEmail": "The contact address is being set up. Until then you find it in the imprint."
+    "mailHint": "The button opens your email program with the message ready. Nothing is stored via this form."
   }
 }
