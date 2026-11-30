@@ -81,7 +81,7 @@ export type CheckResult = {
   usage: {
     remaining: number;
     limit: number;
-    /** "pro" when the device is linked to an account with an active subscription (0002). */
+    /** "pro" when the device is linked to an account with an active subscription (0002); absent means free. */
     plan?: "free" | "pro";
   };
 };

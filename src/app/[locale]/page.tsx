@@ -1,5 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Check, Fingerprint, ImageIcon, MousePointerClick, ShieldCheck, TextSearch, TriangleAlert, UserRoundX, UserSearch } from "lucide-react";
+import { Check, Fingerprint, MessagesSquare, Sparkles, ImageIcon, MousePointerClick, ShieldCheck, TextSearch, TriangleAlert, UserRoundX, UserSearch } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { InstallButton } from "@/components/site/install-button";
 import { PanelMock } from "@/components/site/panel-mock";
@@ -22,6 +22,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     { icon: TextSearch, title: t("checks.textT"), body: t("checks.textB") },
     { icon: TriangleAlert, title: t("checks.patternsT"), body: t("checks.patternsB") },
     { icon: UserSearch, title: t("checks.sellerT"), body: t("checks.sellerB") },
+    { icon: MessagesSquare, title: t("checks.chatT"), body: t("checks.chatB") },
+    { icon: Sparkles, title: t("checks.aiT"), body: t("checks.aiB") },
   ];
   const why = [
     { icon: MousePointerClick, title: t("why.oneT"), body: t("why.oneB") },

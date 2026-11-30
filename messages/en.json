@@ -48,7 +48,7 @@
   },
   "checks": {
     "title": "What Anzeigenlupe checks",
-    "lead": "Four checks you would otherwise do one by one by hand.",
+    "lead": "Everything you would otherwise check one by one by hand.",
     "imageT": "Reverse image search",
     "imageB": "Does exactly the same photo show up in other listings, shops or forums? Typical for stolen pictures.",
     "textT": "Text match",
@@ -56,7 +56,11 @@
     "patternsT": "Known scams",
     "patternsB": "Prepayment, PayPal “Friends”, WhatsApp instead of the chat, time pressure, foreign links: what scammers write again and again.",
     "sellerT": "Seller and price",
-    "sellerB": "A new account with an expensive item, shipping only or the “I’m abroad” story stand out."
+    "sellerB": "A new account with an expensive item, shipping only or the “I’m abroad” story stand out.",
+    "chatT": "Chat messages",
+    "chatB": "Select messages in the Kleinanzeigen chat and check them: fake payment confirmations, requests for card data or ID, “I overpaid”. Runs entirely in your browser.",
+    "aiT": "AI analysis (Pro)",
+    "aiB": "On click, an AI rates the listing or chat: risk, concrete warning signs, whether the price is realistic. Names, IBAN, phone numbers and addresses are removed first."
   },
   "why": {
     "title": "Built for buyers, not for data collectors",
@@ -82,7 +86,7 @@
     "proPeriod": "per month, cancel monthly",
     "proF1": "Unlimited checks",
     "proF2": "Up to 5 devices",
-    "proF3": "New checks first (e.g. AI text analysis)",
+    "proF3": "AI analysis of listing and chat",
     "proF4": "Supports further development",
     "proCta": "Get Pro",
     "note": "Prices incl. VAT. Payment via Stripe. “Unlimited” means normal use; we only protect ourselves against automated mass requests."
@@ -169,7 +173,7 @@
     "title": "Privacy policy",
     "updated": "As of 30 November 2026",
     "s1t": "In short",
-    "s1b": "We store no listings and no check results. For the daily limit we count checks per device, only as an encrypted value and for at most two days. You only need an account for Pro; then we store your e-mail address, the subscription status and which devices are connected.",
+    "s1b": "We store no listings, no chats and no check results. For the daily limit we count checks per device, only as an encrypted value and for at most two days. You only need an account for Pro; then we store your e-mail address, the subscription status and which devices are connected.",
     "s2t": "Controller",
     "s2b": "The controller is the provider named in the legal notice. We answer privacy questions at the e-mail address given there.",
     "s3t": "Checking a listing (extension)",
@@ -181,7 +185,9 @@
     "s6t": "Website and hosting",
     "s6b": "The website runs on Vercel Inc. (servers in Frankfurt). Technically necessary data such as IP address and time are processed briefly in server logs. We use no analytics or advertising cookies. After sign-in we only set the cookies needed for the login (§ 25(2) TDDDG). Cloudflare Turnstile may be used to protect the sign-in form against bots.",
     "s7t": "Your rights",
-    "s7b": "You have the right to access, rectification, erasure, restriction of processing, data portability and objection. You may also lodge a complaint with a data protection supervisory authority."
+    "s7b": "You have the right to access, rectification, erasure, restriction of processing, data portability and objection. You may also lodge a complaint with a data protection supervisory authority.",
+    "s8t": "Chat check and AI analysis",
+    "s8b": "The extension checks selected chat messages only locally in your browser; they are not sent to us. Pro users can additionally start an AI analysis on click. We then send the listing’s title, description and price, or the selected chat text, to Anthropic PBC (Claude API, USA). Before that, names, IBANs, e-mail addresses, phone numbers and postal addresses are removed in the browser and again on our server; the seller name, images and listing address are never sent. We store neither request nor result, only a daily counter per device as above. Legal basis is Art. 6(1)(b) GDPR; Anthropic processes the data as a processor, transfers to the USA rely on standard contractual clauses."
   },
   "imprint": {
     "title": "Legal notice",
