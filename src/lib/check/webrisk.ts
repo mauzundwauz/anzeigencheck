@@ -45,14 +45,20 @@ export async function checkLinks(links: string[], apiKey: string | undefined, fe
         const params = new URLSearchParams({ uri: url, key: apiKey });
         for (const t of THREAT_TYPES) params.append("threatTypes", t);
         const res = await fetchImpl(`${ENDPOINT}?${params}`, { signal: AbortSignal.timeout(5_000) });
-        if (!res.ok) throw new Error(`web risk ${res.status}`);
+        if (!res.ok) {
+          // Google's error reason (e.g. PERMISSION_DENIED, API_KEY_INVALID); never contains the key
+          const err = (await res.json().catch(() => null)) as { error?: { status?: string; message?: string } } | null;
+          throw new Error(`web risk ${res.status} ${err?.error?.status ?? ""} ${err?.error?.message?.slice(0, 200) ?? ""}`.trim());
+        }
         const body = (await res.json()) as { threat?: { threatTypes?: string[] } };
         const threats = body.threat?.threatTypes ?? [];
         return threats.length ? { url, host: new URL(url).hostname, threats } : null;
       }),
     );
     return { status: "ok", dangerous: verdicts.filter((v): v is LinkVerdict => v !== null) };
-  } catch {
+  } catch (error) {
+    // only status and Google's reason are logged, never the links or the key
+    console.warn(error instanceof Error ? error.message.replaceAll(apiKey, "[key]") : "web risk failed");
     return { status: "error", dangerous: [] };
   }
 }
