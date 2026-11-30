@@ -1,36 +1,39 @@
 @import "tailwindcss";
 @import "@fontsource-variable/figtree";
 
-/* Design tokens: calm, trustworthy, traffic-light accents. */
+/* Design tokens (Thomas's designs, 30.11.2026): deep green hero and footer,
+   fresh green actions, light green bands, white cards. */
 :root {
-  --bg: #f6f7f3;
+  --bg: #ffffff;
   --surface: #ffffff;
-  --soft: #eef2ec;
-  --ink: #13201a;
-  --muted: #5a6760;
-  --line: #e1e6df;
-  --brand: #0f7b4a;
-  --brand-hover: #0c6a3f;
+  --soft: #eaf7ef;
+  --ink: #0f1f17;
+  --muted: #4f6158;
+  --line: #e2ebe5;
+  --brand: #179b4c;
+  --brand-hover: #12843f;
   --brand-ink: #ffffff;
-  --go: #2e9e5b;
-  --wait: #e0a100;
-  --stop: #d23c2c;
-  --hero: #0f2a1e;
-  --hero-ink: #eaf3ee;
+  --accent: #5fe08f;
+  --go: #22a356;
+  --wait: #f0a500;
+  --stop: #dc2f2f;
+  --hero: #06301e;
+  --hero-2: #0d5a38;
+  --hero-ink: #ecf7f0;
+  --shadow: 0 18px 40px -24px rgba(6, 48, 30, .28);
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0f1513;
-    --surface: #161e1b;
-    --soft: #1b2622;
-    --ink: #e8eeea;
-    --muted: #9aa8a0;
-    --line: #26332e;
-    --brand: #3fbf7f;
-    --brand-hover: #5ccf93;
-    --brand-ink: #08140e;
-    --hero: #0a1d15;
-    --hero-ink: #eaf3ee;
+    --bg: #0c1410;
+    --surface: #131e18;
+    --soft: #142a1e;
+    --ink: #e8f1ec;
+    --muted: #9fb2a8;
+    --line: #22342b;
+    --brand: #2fbf6a;
+    --brand-hover: #49cf80;
+    --brand-ink: #06140c;
+    --shadow: 0 18px 40px -24px rgba(0, 0, 0, .6);
   }
 }
 
@@ -44,11 +47,14 @@
   --color-brand: var(--brand);
   --color-brand-hover: var(--brand-hover);
   --color-brand-ink: var(--brand-ink);
+  --color-accent: var(--accent);
   --color-go: var(--go);
   --color-wait: var(--wait);
   --color-stop: var(--stop);
   --color-hero: var(--hero);
+  --color-hero-2: var(--hero-2);
   --color-hero-ink: var(--hero-ink);
+  --shadow-card: var(--shadow);
   --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -67,6 +73,17 @@ body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); 
 .btn-primary:hover { background: var(--brand-hover); }
 .btn-ghost { border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
 .btn-ghost:hover { border-color: var(--muted); }
+.btn-light { background: #fff; color: var(--hero); }
+.btn-light:hover { background: var(--soft); }
+
+/* Dark green hero/footer background with a soft glow on the right. */
+.bg-hero-glow {
+  background:
+    radial-gradient(60% 80% at 85% 60%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 70%),
+    linear-gradient(120deg, var(--hero) 0%, var(--hero-2) 100%);
+  color: var(--hero-ink);
+}
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 1.25rem; box-shadow: var(--shadow); }
 .btn[aria-disabled="true"] { opacity: .65; pointer-events: none; }
 
 .field {
