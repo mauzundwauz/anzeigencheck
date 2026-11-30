@@ -46,6 +46,8 @@ describe("heuristics", () => {
   it("flags external links but not kleinanzeigen links", () => {
     expect(codes({ ...base, description: "Siehe https://www.kleinanzeigen.de/s-bestandsliste.html" })).toEqual([]);
     expect(codes({ ...base, description: "Bezahlen hier: https://kleinanzeigen-sicher-zahlen.top/pay" })).toEqual(["phishing_link"]);
+    expect(codes({ ...base, description: "Siehe auch https://www.willhaben.at/iad/x und https://www.markt.de/y/a/1234567/" })).toEqual([]);
+    expect(codes({ ...base, description: "Zahlung: https://willhaben.at.sicher-pay.top/x" })).toEqual(["phishing_link"]);
   });
 
   it("new accounts are fine for cheap items and commercial sellers", () => {

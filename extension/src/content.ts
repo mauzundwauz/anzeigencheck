@@ -14,10 +14,10 @@ import type {
   LinksMessage,
   LinksReply,
 } from "./background";
-import { extractAd } from "./extract";
+import { extractAd, listingPlatform } from "./extract";
 
 /**
- * Content script on kleinanzeigen.de. On listing pages it adds a "Check
+ * Content script on Kleinanzeigen, willhaben, markt.de and Vinted. On listing pages it adds a "Check
  * listing" button; on message pages a floating "Check chat" button; on every
  * page the context menu can check marked text. Chats are checked right here,
  * they never leave the browser. Everything lives in a shadow root so the
@@ -235,13 +235,33 @@ function renderError(panel: HTMLElement, reply: Extract<CheckReply, { ok: false 
   if (reply.error === "limit_reached") panel.append(connectLink("connect_pro"));
 }
 
+/** Where the button goes on each platform's listing page (after this element). */
+function listingAnchor(): Element | null {
+  switch (listingPlatform(location.href)) {
+    case "kleinanzeigen":
+      return document.querySelector("#viewad-title")?.closest("section, div") ?? document.querySelector("#viewad-main");
+    case "willhaben":
+      return document.querySelector('[data-testid="ad-detail-header"]') ?? document.querySelector("h1")?.parentElement ?? null;
+    case "markt":
+      return document.querySelector(".clsy-c-expose-details") ?? document.querySelector(".clsy-c-expose__subject");
+    case "vinted":
+      return document.querySelector('[data-testid="item-page-summary-plugin"]') ?? document.querySelector("h1");
+    default:
+      return null;
+  }
+}
+
 function mountListing() {
-  if (document.getElementById("anzeigencheck-root")) return;
-  const anchor = document.querySelector("#viewad-title")?.closest("section, div") ?? document.querySelector("#viewad-main");
+  const existing = document.getElementById("anzeigencheck-root");
+  // single-page apps (willhaben, Vinted) swap the page without reloading: drop a stale button
+  if (existing && existing.dataset.url === location.href) return;
+  existing?.remove();
+  const anchor = listingAnchor();
   if (!anchor) return;
 
   const host = el("div");
   host.id = "anzeigencheck-root";
+  host.dataset.url = location.href;
   const root = host.attachShadow({ mode: "open" });
   const style = el("style", undefined, STYLE);
   const wrap = el("div", "wrap");
@@ -312,7 +332,11 @@ function showChatResult(text: string) {
   panel.append(aiButton(() => chatRequest(text, result.findings)));
 }
 
+let chatButtonMounted = false;
+
 function mountChatButton() {
+  if (chatButtonMounted) return;
+  chatButtonMounted = true;
   const { wrap } = chatBox();
   const button = el("button", "go", t("chat_button"));
   button.type = "button";
@@ -327,5 +351,23 @@ chrome.runtime.onMessage.addListener((msg: ChatMessage) => {
   return false;
 });
 
-if (location.pathname.startsWith("/s-anzeige/")) mountListing();
-if (location.pathname.startsWith("/m-nachrichten")) mountChatButton();
+/** Message pages where the floating "check chat" button appears (marked text works everywhere). */
+const CHAT_PAGES = [/^https:\/\/www\.kleinanzeigen\.de\/m-nachrichten/, /^https:\/\/www\.vinted\.(de|at)\/inbox/];
+
+function mount() {
+  if (listingPlatform(location.href)) mountListing();
+  else document.getElementById("anzeigencheck-root")?.remove();
+  if (CHAT_PAGES.some((p) => p.test(location.href))) mountChatButton();
+}
+
+mount();
+// willhaben and Vinted render late and navigate without page loads; markup appears after this script
+let lastUrl = "";
+let tries = 0;
+setInterval(() => {
+  if (location.href !== lastUrl) {
+    lastUrl = location.href;
+    tries = 0;
+  }
+  if (tries++ < 20) mount();
+}, 1000);

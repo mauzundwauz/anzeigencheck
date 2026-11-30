@@ -3,7 +3,7 @@
     "message": "{{PRODUCT_NAME}} – Betrugsprüfung für Inserate"
   },
   "ext_description": {
-    "message": "Prüft eine Kleinanzeige mit einem Klick: Bildersuche, Textabgleich und typische Betrugsmuster."
+    "message": "Prüft Inserate auf Kleinanzeigen, willhaben, markt.de und Vinted per Klick: Bildersuche, Textabgleich, Betrugsmuster."
   },
   "button_check": {
     "message": "Anzeige auf Betrug prüfen"
@@ -42,7 +42,7 @@
     "message": "Heute noch $1 von $2 kostenlosen Prüfungen."
   },
   "disclaimer": {
-    "message": "Hinweis, kein Urteil. {{PRODUCT_NAME}} gehört nicht zu Kleinanzeigen."
+    "message": "Hinweis, kein Urteil. {{PRODUCT_NAME}} ist unabhängig und gehört zu keiner Anzeigenplattform."
   },
   "error_limit_reached": {
     "message": "Du hast heute alle $1 kostenlosen Prüfungen genutzt. Morgen geht es weiter."
@@ -72,7 +72,7 @@
     "message": "Der Beschreibungstext steht wortgleich in $1 anderen Anzeigen oder Seiten."
   },
   "finding_off_platform_contact": {
-    "message": "Der Kontakt soll außerhalb von Kleinanzeigen weitergehen (WhatsApp, E-Mail, Telefon)."
+    "message": "Der Kontakt soll außerhalb der Plattform weitergehen (WhatsApp, E-Mail, Telefon)."
   },
   "finding_off_platform_payment": {
     "message": "Es wird eine unübliche Zahlart genannt (Gutschein- oder Guthabenkarte wie Steam oder Paysafe, Krypto, Western Union)."
@@ -132,13 +132,13 @@
     "message": "Schließen"
   },
   "finding_fake_payment_confirmation": {
-    "message": "Du sollst einem Link folgen, um Geld zu „erhalten“ oder freizuschalten. Echte Zahlungen bei Kleinanzeigen brauchen das nie."
+    "message": "Du sollst einem Link folgen, um Geld zu „erhalten“ oder freizuschalten. Echte Zahlungen über die Plattform brauchen das nie."
   },
   "finding_sensitive_data_request": {
     "message": "Es werden Kartendaten, ein PIN oder ein SMS-Code verlangt. Diese Daten nie weitergeben."
   },
   "finding_identity_request": {
-    "message": "Es wird ein Foto Deines Ausweises verlangt. Das braucht ein Kauf über Kleinanzeigen nicht."
+    "message": "Es wird ein Foto Deines Ausweises verlangt. Das braucht ein Kauf über eine Anzeigenplattform nicht."
   },
   "finding_overpayment": {
     "message": "Angeblich wurde zu viel bezahlt und Du sollst die Differenz zurückschicken. Das ist eine bekannte Masche."

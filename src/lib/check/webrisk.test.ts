@@ -9,6 +9,9 @@ describe("normalizeLink", () => {
 
   it("ignores own hosts and non-http links", () => {
     expect(normalizeLink("https://www.kleinanzeigen.de/s-anzeige/x/1")).toBeNull();
+    expect(normalizeLink("https://www.willhaben.at/iad/x")).toBeNull();
+    expect(normalizeLink("https://www.vinted.de/items/1")).toBeNull();
+    expect(normalizeLink("https://vinted.de-pay.shop/x")).toBe("https://vinted.de-pay.shop/x");
     expect(normalizeLink("javascript:alert(1)")).toBeNull();
     expect(normalizeLink("not a url")).toBeNull();
   });
