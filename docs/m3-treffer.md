@@ -26,3 +26,14 @@ Produkt auch woanders gibt. Als Treffer zählt jetzt nur noch:
 - Live-Vergleich mit echten Kleinanzeigen-Anzeigen (iPhone 15 Pro, Rennrad) vor der
   Änderung: unauffällige Anzeigen landeten wegen ähnlicher Fotos und Artikeln über
   „kein Netzteil im Lieferumfang“ auf „hoch“. Nach dem Merge wird derselbe Test wiederholt.
+
+## Nachtrag M3b: Händler und Google-Weiterleitungen
+
+Live-Test nach M3 (30.11.2026) mit echten Anzeigen: Ein Display-Händler und ein
+Fahrradhändler landeten auf „hoch“, weil ihre Fotos und Texte auf ihrer eigenen
+Webseite und Facebook-Seite stehen. Außerdem liefert Google Lens oft nur
+Weiterleitungslinks (`google.com/goto?url=…`), deren Ziel man nicht lesen kann.
+
+- Gewerbliche Anbieter: „Bild/Text auch woanders gefunden“ zählt nur noch 5 Punkte
+  (Hinweis statt Alarm). Ein Foto aus einem großen Shop zählt weiter voll.
+- Shop- und Ankaufseiten werden zusätzlich am Feld `source` erkannt („Amazon.de“, „Rebuy“).

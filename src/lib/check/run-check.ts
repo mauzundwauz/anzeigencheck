@@ -39,8 +39,8 @@ export async function runCheck(ad: AdSnapshot, deps: CheckDeps): Promise<Omit<Ch
 
   const findings = sortFindings([
     ...evaluateHeuristics(ad, deps.today),
-    ...imageFindings(imageMatches),
-    ...textFindings(textMatches),
+    ...imageFindings(imageMatches, ad.seller.isCommercial),
+    ...textFindings(textMatches, ad.seller.isCommercial),
   ]);
 
   return {
