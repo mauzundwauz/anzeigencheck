@@ -123,7 +123,7 @@
     "message": "Im markierten Chat haben wir keine typischen Maschen gefunden. Bleib trotzdem vorsichtig: keine Links öffnen, keine Codes oder Kartendaten weitergeben."
   },
   "chat_local": {
-    "message": "Geprüft direkt in Deinem Browser. Der Chat wird nur gesendet, wenn Du die KI-Analyse startest, und dann ohne Namen, Nummern und Adressen."
+    "message": "Geprüft direkt in Deinem Browser. Gesendet wird nur, was Du startest: Links ohne Parameter an die Link-Prüfung, der Chat ohne Namen, Nummern und Adressen an die KI-Analyse."
   },
   "close": {
     "message": "Schließen"
@@ -172,5 +172,35 @@
   },
   "ai_error_unavailable": {
     "message": "Die KI-Analyse ist gerade nicht verfügbar. Bitte später noch einmal versuchen."
+  },
+  "finding_dangerous_link": {
+    "message": "Google Safe Browsing führt den Link zu $1 als gefährlich (Phishing oder Schadsoftware). Nicht öffnen und dort nichts eingeben."
+  },
+  "provider_links_missing": {
+    "message": "Die Link-Prüfung war gerade nicht erreichbar."
+  },
+  "links_button": {
+    "message": "$1 Link(s) bei Google Safe Browsing prüfen"
+  },
+  "links_running": {
+    "message": "Links werden geprüft …"
+  },
+  "links_title": {
+    "message": "Link-Prüfung"
+  },
+  "links_none": {
+    "message": "Google kennt keinen der $1 Links als gefährlich. Das heißt nicht, dass sie sicher sind: neue Betrugsseiten sind oft noch nicht bekannt."
+  },
+  "links_error_limit_reached": {
+    "message": "Für heute sind alle $1 Link-Prüfungen verbraucht."
+  },
+  "links_error_invalid_request": {
+    "message": "Diese Links können wir nicht prüfen."
+  },
+  "links_error_network": {
+    "message": "Keine Verbindung. Versuch es gleich noch einmal."
+  },
+  "links_error_unavailable": {
+    "message": "Die Link-Prüfung ist gerade nicht verfügbar."
   }
 }

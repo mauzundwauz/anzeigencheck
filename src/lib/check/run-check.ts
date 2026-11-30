@@ -10,9 +10,11 @@ import {
 import { exactTextSearch, reverseImageSearch } from "./providers";
 import { scoreFindings, sortFindings } from "./scoring";
 import type { AdSnapshot, CheckResult, SearchHit } from "./types";
+import { checkLinks, extractLinks, linkFindings } from "./webrisk";
 
 export type CheckDeps = {
   serpApiKey: string | undefined;
+  webRiskApiKey?: string;
   fetchImpl?: typeof fetch;
   today?: Date;
 };
@@ -29,9 +31,10 @@ export async function runCheck(ad: AdSnapshot, deps: CheckDeps): Promise<Omit<Ch
   const fetchImpl = deps.fetchImpl ?? fetch;
   const phrase = pickSearchPhrase(ad.description);
 
-  const [image, text] = await Promise.all([
+  const [image, text, links] = await Promise.all([
     reverseImageSearch(ad.imageUrls[0], deps.serpApiKey, fetchImpl),
     exactTextSearch(phrase, deps.serpApiKey, fetchImpl),
+    checkLinks(extractLinks(`${ad.title}\n${ad.description}`), deps.webRiskApiKey, fetchImpl),
   ]);
 
   const imageMatches = withoutOwnListing(relevantImageHits(image.hits), ad.url, ad.adId).map(publicHit);
@@ -41,6 +44,7 @@ export async function runCheck(ad: AdSnapshot, deps: CheckDeps): Promise<Omit<Ch
     ...evaluateHeuristics(ad, deps.today),
     ...imageFindings(imageMatches, ad.seller.isCommercial),
     ...textFindings(textMatches, ad.seller.isCommercial),
+    ...linkFindings(links),
   ]);
 
   return {
@@ -48,6 +52,6 @@ export async function runCheck(ad: AdSnapshot, deps: CheckDeps): Promise<Omit<Ch
     findings,
     imageMatches,
     textMatches,
-    providers: { reverseImage: image.status, textMatch: text.status },
+    providers: { reverseImage: image.status, textMatch: text.status, linkCheck: links.status },
   };
 }

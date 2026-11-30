@@ -1,5 +1,6 @@
 import type { AnalyzeRequest, AnalyzeResult } from "../../src/lib/ai/schema";
 import type { AdSnapshot, CheckResult } from "../../src/lib/check/types";
+import type { LinkVerdict } from "../../src/lib/check/webrisk";
 import { connectUrl } from "./connect";
 
 /**
@@ -18,6 +19,11 @@ export type AnalyzeMessage = { type: "analyze"; request: Omit<AnalyzeRequest, "d
 export type AnalyzeReply =
   | { ok: true; result: AnalyzeResult }
   | { ok: false; error: "pro_required" | "limit_reached" | "invalid_request" | "network" | "unavailable"; limit?: number };
+/** Content script -> background: chat links (scheme, host, path only) for the Web Risk check. */
+export type LinksMessage = { type: "links"; urls: string[] };
+export type LinksReply =
+  | { ok: true; dangerous: LinkVerdict[]; checked: number }
+  | { ok: false; error: "limit_reached" | "invalid_request" | "network" | "unavailable"; limit?: number };
 export type CheckReply =
   | { ok: true; result: CheckResult }
   | { ok: false; error: "limit_reached" | "invalid_request" | "network" | "unavailable"; limit?: number };
@@ -69,11 +75,35 @@ async function analyze(request: AnalyzeMessage["request"]): Promise<AnalyzeReply
   }
 }
 
+async function checkLinks(urls: string[]): Promise<LinksReply> {
+  try {
+    const res = await fetch(`${__API_BASE_URL__}/api/links`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ deviceId: await deviceId(), urls }),
+    });
+    if (res.status === 429) {
+      const body = (await res.json()) as { limit?: number };
+      return { ok: false, error: "limit_reached", limit: body.limit };
+    }
+    if (res.status === 400) return { ok: false, error: "invalid_request" };
+    if (!res.ok) return { ok: false, error: "unavailable" };
+    const body = (await res.json()) as { dangerous: LinkVerdict[]; checked: number };
+    return { ok: true, dangerous: body.dangerous, checked: body.checked };
+  } catch {
+    return { ok: false, error: "network" };
+  }
+}
+
 async function connect(): Promise<void> {
   await chrome.tabs.create({ url: connectUrl(__API_BASE_URL__, await deviceId(), chrome.i18n.getUILanguage()) });
 }
 
-chrome.runtime.onMessage.addListener((msg: CheckMessage | ConnectMessage | AnalyzeMessage, _sender, sendResponse) => {
+chrome.runtime.onMessage.addListener((msg: CheckMessage | ConnectMessage | AnalyzeMessage | LinksMessage, _sender, sendResponse) => {
+  if (msg?.type === "links") {
+    checkLinks(msg.urls).then(sendResponse);
+    return true;
+  }
   if (msg?.type === "analyze") {
     analyze(msg.request).then(sendResponse);
     return true;

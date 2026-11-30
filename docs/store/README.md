@@ -52,6 +52,8 @@ Was geprüft wird
 • Chat-Prüfung: Nachrichten markieren, Rechtsklick, prüfen. Erkennt falsche „Geld erhalten“-Links,
   Fragen nach Kartendaten oder SMS-Codes, Ausweisfotos, Kurier- und Überzahlungs-Maschen.
   Läuft direkt in deinem Browser.
+• Link-Prüfung: Links in Anzeige oder Chat werden mit Google Safe Browsing (Web Risk) abgeglichen,
+  bekannte Phishing- und Schadseiten werden gemeldet.
 
 Kostenlos und Pro
 • Kostenlos: 3 Prüfungen pro Tag.
@@ -65,6 +67,8 @@ Datenschutz
   nicht umkehrbarer Hash.
 • KI-Analyse (Pro) nur auf deinen Klick: Namen, Telefonnummern, IBAN und Adressen werden vorher in
   deinem Browser entfernt, dann geht der Text an unseren KI-Anbieter und wird bei uns nicht gespeichert.
+• Link-Prüfung: Wir fragen Google nur nach Adresse und Pfad eines Links, ohne Parameter. Links aus
+  einem Chat nur, wenn du auf „Links prüfen“ klickst.
 
 Hinweis: Das Ergebnis ist eine Einschätzung, kein Urteil. Anzeigenlupe ist ein unabhängiges
 Angebot und gehört nicht zu Kleinanzeigen.
@@ -92,6 +96,8 @@ What is checked
   "I'm abroad right now", brand-new account selling expensive items and more.
 • Chat check: mark messages, right-click, check. Spots fake "receive your money" links, requests for
   card details or SMS codes, ID photos, courier and overpayment tricks. Runs right in your browser.
+• Link check: links in a listing or chat are matched against Google Safe Browsing (Web Risk);
+  known phishing and malware sites are flagged.
 
 Free and Pro
 • Free: 3 checks per day.
@@ -103,6 +109,8 @@ Privacy
 • For the daily limit we count per device with a random ID; only an irreversible hash is stored.
 • Pro AI analysis only on your click: names, phone numbers, IBANs and addresses are removed in your
   browser first, then the text goes to our AI provider and is not stored by us.
+• Link check: we only ask Google about a link's address and path, without parameters. Links from a
+  chat only when you click "Check links".
 
 Note: the result is an assessment, not a verdict. Anzeigenlupe is independent and not affiliated with Kleinanzeigen.
 
@@ -118,14 +126,15 @@ Kleinanzeigen-Inserate auf Betrugsmerkmale prüfen und das Ergebnis auf der Anze
 | `storage` | Speichert lokal eine zufällige Geräte-ID für das kostenlose Tageslimit und die Verbindung zum Pro-Konto. |
 | Host `https://anzeigenlupe.de/*` | Die Erweiterung schickt die geöffnete Anzeige zur Prüfung an unsere API und erhält das Ergebnis. |
 | `contextMenus` | Eintrag „Markierten Chat prüfen“ im Rechtsklick-Menü, nur auf kleinanzeigen.de und nur bei markiertem Text. |
-| Content Script auf `https://www.kleinanzeigen.de/*` | Auf Anzeigenseiten: liest Titel, Preis, Beschreibung, Foto-URL und Verkäuferangaben und zeigt Knopf und Ergebnis an. Auf Nachrichtenseiten: prüft vom Nutzer markierten Chat-Text direkt im Browser; gesendet wird er nur, wenn ein Pro-Nutzer die KI-Analyse startet, und dann ohne Namen, Nummern und Adressen. |
+| Content Script auf `https://www.kleinanzeigen.de/*` | Auf Anzeigenseiten: liest Titel, Preis, Beschreibung, Foto-URL und Verkäuferangaben und zeigt Knopf und Ergebnis an. Auf Nachrichtenseiten: prüft vom Nutzer markierten Chat-Text direkt im Browser; gesendet wird er nur, wenn ein Pro-Nutzer die KI-Analyse startet, und dann ohne Namen, Nummern und Adressen. Links daraus (ohne Parameter) nur auf Klick „Links prüfen“. |
 
 **Remote Code:** Nein. Der gesamte Code ist im Paket enthalten.
 
 **Datennutzung (Häkchen):**
 - Websiteinhalte: **ja** (Inhalt der geöffneten Anzeige, nur zur Prüfung, nicht gespeichert).
 - Kommunikation: **ja** (nur Pro, nur auf Klick: markierter Chat-Text für die KI-Analyse, vorher
-  im Browser geschwärzt, nicht gespeichert).
+  im Browser geschwärzt, nicht gespeichert; Links aus dem Chat ohne Parameter für die Link-Prüfung,
+  nur auf Klick).
 - Alles andere (personenbezogene Daten, Gesundheit, Finanzen, Standort, Verlauf, Nutzeraktivität,
   Authentifizierung): **nein**.
 - Bestätigen: kein Verkauf an Dritte, keine Nutzung außerhalb des Zwecks, keine Bonitätsprüfung.

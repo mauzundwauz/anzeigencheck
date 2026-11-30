@@ -122,7 +122,7 @@ describe("match verification", () => {
 describe("runCheck", () => {
   it("without API key it runs on heuristics only", async () => {
     const r = await runCheck(base, { serpApiKey: undefined, today });
-    expect(r.providers).toEqual({ reverseImage: "skipped", textMatch: "skipped" });
+    expect(r.providers).toEqual({ reverseImage: "skipped", textMatch: "skipped", linkCheck: "skipped" });
     expect(r.level).toBe("low");
   });
 
@@ -148,7 +148,7 @@ describe("runCheck", () => {
       return new Response(JSON.stringify(body), { status: 200 });
     }) as typeof fetch;
     const r = await runCheck(base, { serpApiKey: "k", fetchImpl: fakeFetch, today });
-    expect(r.providers).toEqual({ reverseImage: "ok", textMatch: "ok" });
+    expect(r.providers).toEqual({ reverseImage: "ok", textMatch: "ok", linkCheck: "skipped" });
     expect(r.findings.map((f) => f.code)).toEqual(["image_found_on_shop", "text_found_elsewhere"]);
     expect(r.level).toBe("high");
     expect(r.textMatches.map((m) => m.url)).toEqual(["https://www.willhaben.at/iad/123"]);
@@ -158,6 +158,17 @@ describe("runCheck", () => {
   it("a failing provider does not fail the check", async () => {
     const failing = (async () => new Response("nope", { status: 500 })) as typeof fetch;
     const r = await runCheck(base, { serpApiKey: "k", fetchImpl: failing, today });
-    expect(r.providers).toEqual({ reverseImage: "error", textMatch: "error" });
+    expect(r.providers).toEqual({ reverseImage: "error", textMatch: "error", linkCheck: "skipped" });
+  });
+  it("a link Google lists as dangerous becomes a finding", async () => {
+    const fakeFetch = (async (input: URL | RequestInfo) => {
+      const url = new URL(String(input));
+      const body = url.hostname === "webrisk.googleapis.com" ? { threat: { threatTypes: ["SOCIAL_ENGINEERING"] } } : {};
+      return new Response(JSON.stringify(body), { status: 200 });
+    }) as typeof fetch;
+    const ad = { ...base, description: `${base.description} Infos: https://rad-info.example/x?ref=1` };
+    const r = await runCheck(ad, { serpApiKey: undefined, webRiskApiKey: "w", fetchImpl: fakeFetch, today });
+    expect(r.providers.linkCheck).toBe("ok");
+    expect(r.findings.find((f) => f.code === "dangerous_link")?.params).toEqual({ host: "rad-info.example" });
   });
 });
