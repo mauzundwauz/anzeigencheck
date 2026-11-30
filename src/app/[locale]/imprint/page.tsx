@@ -4,7 +4,7 @@ import { SiteFooter } from "@/components/site/footer";
 import { SiteHeader } from "@/components/site/header";
 
 // Not indexed (from the KUPPLR base): an imprint is for visitors who need it, not for search results.
-export const metadata: Metadata = { title: "Impressum · Anzeigencheck", robots: { index: false, follow: true } };
+export const metadata: Metadata = { title: "Impressum · Anzeigenlupe", robots: { index: false, follow: true } };
 
 export default async function ImprintPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

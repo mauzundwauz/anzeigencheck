@@ -6,7 +6,7 @@ import { SiteHeader } from "@/components/site/header";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "privacy" });
-  return { title: `${t("title")} · Anzeigencheck` };
+  return { title: `${t("title")} · Anzeigenlupe` };
 }
 
 export default async function PrivacyPage({ params }: { params: Promise<{ locale: string }> }) {

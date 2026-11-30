@@ -17,7 +17,7 @@ export function Logo() {
     <span className="inline-flex items-center gap-2.5 font-bold tracking-tight">
       <TrafficLight />
       <span className="text-lg">
-        anzeigen<span className="text-brand">check</span>
+        anzeigen<span className="text-brand">lupe</span>
       </span>
     </span>
   );

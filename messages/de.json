@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Anzeigencheck – Betrug auf Kleinanzeigen erkennen",
+    "title": "Anzeigenlupe – Betrug auf Kleinanzeigen erkennen",
     "description": "Prüft eine Kleinanzeige mit einem Klick: Rückwärts-Bildersuche, Textabgleich und typische Betrugsmuster. Ohne Konto, ohne Speicherung."
   },
   "nav": {
@@ -18,7 +18,7 @@
     "eyebrow": "Chrome-Erweiterung für Kleinanzeigen",
     "title": "Erst prüfen,",
     "titleAccent": "dann kaufen.",
-    "lead": "Anzeigencheck sucht mit einem Klick das Foto im Netz, gleicht den Text ab und erkennt bekannte Betrugsmaschen. Direkt auf der Anzeige, bevor du schreibst oder bezahlst.",
+    "lead": "Anzeigenlupe sucht mit einem Klick das Foto im Netz, gleicht den Text ab und erkennt bekannte Betrugsmaschen. Direkt auf der Anzeige, bevor du schreibst oder bezahlst.",
     "secondary": "So funktioniert’s",
     "trust1": "3 Prüfungen pro Tag kostenlos",
     "trust2": "Ohne Konto nutzbar",
@@ -47,7 +47,7 @@
     "s3b": "Grün, Gelb oder Rot, mit Gründen und den Fundstellen zum Nachsehen."
   },
   "checks": {
-    "title": "Was Anzeigencheck prüft",
+    "title": "Was Anzeigenlupe prüft",
     "lead": "Vier Prüfungen, die du sonst einzeln von Hand machen müsstest.",
     "imageT": "Rückwärts-Bildersuche",
     "imageB": "Taucht genau dasselbe Foto in anderen Anzeigen, Shops oder Foren auf? Typisch für geklaute Bilder.",
@@ -95,8 +95,8 @@
     "a2": "Titel, Text, Preis und Foto-Adressen gehen nur für die Prüfung an unseren Server und an den Suchdienst. Danach ist alles weg. Wir speichern keine Anzeigen und keine Ergebnisse.",
     "q3": "Warum ist die Erweiterung kostenlos?",
     "a3": "Die Suche kostet uns pro Prüfung Geld. Drei Prüfungen am Tag schenken wir dir, Pro finanziert den Rest.",
-    "q4": "Gehört Anzeigencheck zu Kleinanzeigen?",
-    "a4": "Nein. Anzeigencheck ist ein unabhängiges Werkzeug und steht in keiner Verbindung zu Kleinanzeigen oder anderen Plattformen.",
+    "q4": "Gehört Anzeigenlupe zu Kleinanzeigen?",
+    "a4": "Nein. Anzeigenlupe ist ein unabhängiges Werkzeug und steht in keiner Verbindung zu Kleinanzeigen oder anderen Plattformen.",
     "q5": "Welche Seiten werden unterstützt?",
     "a5": "Zum Start kleinanzeigen.de. Vinted und willhaben folgen.",
     "q6": "Wie kündige ich Pro?",
@@ -109,7 +109,7 @@
   "footer": {
     "imprint": "Impressum",
     "privacy": "Datenschutz",
-    "disclaimer": "Anzeigencheck ist ein unabhängiges Angebot und gehört nicht zu Kleinanzeigen. Die Bewertung ist ein Hinweis, kein Urteil."
+    "disclaimer": "Anzeigenlupe ist ein unabhängiges Angebot und gehört nicht zu Kleinanzeigen. Die Bewertung ist ein Hinweis, kein Urteil."
   },
   "auth": {
     "title": "Anmelden",

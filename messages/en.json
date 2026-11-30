@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Anzeigencheck – spot scams on Kleinanzeigen",
+    "title": "Anzeigenlupe – spot scams on Kleinanzeigen",
     "description": "Checks a classified listing in one click: reverse image search, text match and typical scam patterns. No account, nothing stored."
   },
   "nav": {
@@ -18,7 +18,7 @@
     "eyebrow": "Chrome extension for Kleinanzeigen",
     "title": "Check first,",
     "titleAccent": "then buy.",
-    "lead": "In one click, Anzeigencheck looks for the photo elsewhere online, matches the text and spots known scam patterns. Right on the listing, before you message or pay.",
+    "lead": "In one click, Anzeigenlupe looks for the photo elsewhere online, matches the text and spots known scam patterns. Right on the listing, before you message or pay.",
     "secondary": "How it works",
     "trust1": "3 free checks a day",
     "trust2": "Works without an account",
@@ -47,7 +47,7 @@
     "s3b": "Green, amber or red, with reasons and the matches to look at."
   },
   "checks": {
-    "title": "What Anzeigencheck checks",
+    "title": "What Anzeigenlupe checks",
     "lead": "Four checks you would otherwise do one by one by hand.",
     "imageT": "Reverse image search",
     "imageB": "Does exactly the same photo show up in other listings, shops or forums? Typical for stolen pictures.",
@@ -95,8 +95,8 @@
     "a2": "Title, text, price and photo addresses go to our server and the search service only for the check. Then they are gone. We store no listings and no results.",
     "q3": "Why is the extension free?",
     "a3": "Each search costs us money. We give you three checks a day; Pro pays for the rest.",
-    "q4": "Is Anzeigencheck part of Kleinanzeigen?",
-    "a4": "No. Anzeigencheck is an independent tool, not affiliated with Kleinanzeigen or any other platform.",
+    "q4": "Is Anzeigenlupe part of Kleinanzeigen?",
+    "a4": "No. Anzeigenlupe is an independent tool, not affiliated with Kleinanzeigen or any other platform.",
     "q5": "Which sites are supported?",
     "a5": "kleinanzeigen.de for now. Vinted and willhaben will follow.",
     "q6": "How do I cancel Pro?",
@@ -109,7 +109,7 @@
   "footer": {
     "imprint": "Legal notice",
     "privacy": "Privacy",
-    "disclaimer": "Anzeigencheck is an independent service and not part of Kleinanzeigen. The rating is a hint, not a verdict."
+    "disclaimer": "Anzeigenlupe is an independent service and not part of Kleinanzeigen. The rating is a hint, not a verdict."
   },
   "auth": {
     "title": "Sign in",
