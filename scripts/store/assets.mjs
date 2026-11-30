@@ -1,7 +1,7 @@
 // Renders the Chrome Web Store assets into docs/store/:
 //   promo tiles (440x280) and screenshots (1280x800), German and English.
-// The product name is not final, so it comes from PRODUCT_NAME:
-//   PRODUCT_NAME=Anzeigenlupe npm run ext:build && PRODUCT_NAME=Anzeigenlupe node scripts/store/assets.mjs
+// Product name from PRODUCT_NAME (default Anzeigenlupe), same as extension/build.mjs:
+//   npm run ext:build && node scripts/store/assets.mjs
 // Needs Playwright with Chromium (not a project dependency; preinstalled in the agent environment).
 // The API is mocked, the listing is a neutral demo page (scripts/store/demo.html).
 import { execFileSync } from "node:child_process";
@@ -18,10 +18,10 @@ const here = path.dirname(self);
 const root = path.join(here, "../..");
 const ext = path.join(root, "extension/dist");
 const out = path.join(root, "docs/store");
-const name = process.env.PRODUCT_NAME ?? "Anzeigencheck";
+const name = process.env.PRODUCT_NAME ?? "Anzeigenlupe";
 const tpl = fs.readFileSync(path.join(here, "demo.html"), "utf8");
 const icon = fs.readFileSync(path.join(root, "extension/icons/icon.svg"), "utf8").replace("<svg ", '<svg width="120" height="120" ');
-const taglines = { de: "Kleinanzeigen mit einem Klick auf Betrug prüfen", en: "Check classified ads for scams in one click" };
+const taglines = { de: "Inserate mit einem Klick auf Betrug prüfen", en: "Check classified ads for scams in one click" };
 
 const scenes = [
  { name: '1-hohes-risiko', title: 'iPhone 15 Pro 256GB Titan – neu', price: '650 €', seller: 'Max', since: '20.11.2026', ship: 'Nur Versand',

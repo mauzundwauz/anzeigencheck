@@ -7,8 +7,8 @@ import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const out = join(here, "dist");
-// Product name is not final yet; it only lives here and in docs/store.
-const productName = process.env.PRODUCT_NAME ?? "Anzeigencheck";
+// Product name lives only here (and docs/store); PRODUCT_NAME overrides it.
+const productName = process.env.PRODUCT_NAME ?? "Anzeigenlupe";
 const api = (process.env.API_BASE_URL ?? "http://localhost:3000").replace(/\/$/, "");
 
 rmSync(out, { recursive: true, force: true });

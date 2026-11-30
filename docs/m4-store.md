@@ -28,7 +28,7 @@
 
 ## Produktname austauschbar
 
-Der Name ist noch offen („Anzeigencheck“ kollidiert mit anzeigencheck.de). Er steht in der
-Erweiterung nur als `{{PRODUCT_NAME}}` in `_locales` und wird beim Build gesetzt
-(`PRODUCT_NAME=…`, Standard „Anzeigencheck“). „Kleinanzeigen“ steht nicht mehr im Namen.
+Name seit 30.11.2026: **Anzeigenlupe** („Anzeigencheck“ kollidierte mit anzeigencheck.de). Er steht
+in der Erweiterung nur als `{{PRODUCT_NAME}}` in `_locales` und wird beim Build gesetzt
+(`PRODUCT_NAME=…`, Standard „Anzeigenlupe“). Das Store-Paket spricht `https://anzeigenlupe.de` an. „Kleinanzeigen“ steht nicht mehr im Namen.
 Store-Bilder neu erzeugen: `PRODUCT_NAME=… npm run ext:build && PRODUCT_NAME=… node scripts/store/assets.mjs`.
