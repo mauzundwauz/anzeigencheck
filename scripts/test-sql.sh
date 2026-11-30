@@ -18,7 +18,10 @@ do $$ begin
 end $$;
 -- minimal Supabase Auth stub: auth.users and auth.uid() from the JWT claim
 create schema if not exists auth;
-create table if not exists auth.users (id uuid primary key, email text);
+create table if not exists auth.users (
+  id uuid primary key, email text,
+  created_at timestamptz not null default now(), last_sign_in_at timestamptz
+);
 create or replace function auth.uid() returns uuid language sql stable
   as $f$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $f$;
 grant usage on schema auth to anon, authenticated, service_role;

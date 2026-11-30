@@ -30,7 +30,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "pro_required" }, { status: 402 });
     }
     // separate counter: the HMAC of "<deviceId>:ai" never collides with the check counter
-    usage = await consumeCheck(`${parsed.data.deviceId}:ai`, AI_CHECKS_PER_DAY);
+    usage = await consumeCheck(`${parsed.data.deviceId}:ai`, AI_CHECKS_PER_DAY, "ai");
   } catch {
     return NextResponse.json({ error: "unavailable" }, { status: 503 });
   }

@@ -1,9 +1,9 @@
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { BadgeCheck, Sparkles } from "lucide-react";
-import { redirect } from "@/i18n/navigation";
+import { Link, redirect } from "@/i18n/navigation";
 import { SiteFooter } from "@/components/site/footer";
 import { SiteHeader } from "@/components/site/header";
-import { loadAccount, loadDevices, type Account, type Device } from "@/lib/account/account";
+import { isAdmin, loadAccount, loadDevices, type Account, type Device } from "@/lib/account/account";
 import { createClient } from "@/lib/supabase/server";
 import { FREE_CHECKS_PER_DAY } from "@/lib/usage/limit";
 import { signOut } from "./actions";
@@ -33,8 +33,9 @@ export default async function AccountPage({
 
   let account: Account | null = null;
   let devices: Device[] = [];
+  let admin = false;
   try {
-    [account, devices] = await Promise.all([loadAccount(supabase), loadDevices(supabase)]);
+    [account, devices, admin] = await Promise.all([loadAccount(supabase), loadDevices(supabase), isAdmin(supabase)]);
   } catch {
     account = null;
   }
@@ -52,9 +53,12 @@ export default async function AccountPage({
             <h1 className="text-3xl font-extrabold tracking-tight">{t("title")}</h1>
             <p className="mt-1 text-sm text-muted">{t("signedInAs", { email: user.email ?? "" })}</p>
           </div>
-          <form action={signOut}>
-            <button type="submit" className="btn btn-ghost text-sm">{t("logout")}</button>
-          </form>
+          <div className="flex gap-2">
+            {admin && <Link href="/admin" className="btn btn-ghost text-sm">{t("admin")}</Link>}
+            <form action={signOut}>
+              <button type="submit" className="btn btn-ghost text-sm">{t("logout")}</button>
+            </form>
+          </div>
         </div>
 
         {notice && <p className="mt-6 rounded-xl border border-line bg-soft p-4 text-sm" role="status">{notice}</p>}
@@ -69,7 +73,14 @@ export default async function AccountPage({
                   {isPro && <BadgeCheck className="size-6 text-brand" aria-hidden />}
                   {isPro ? t("planPro") : t("planFree")}
                 </p>
-                {isPro && account.currentPeriodEnd && (
+                {isPro && account.proSource === "gift" && (
+                  <p className="mt-1 text-sm text-muted">
+                    {account.giftUntil
+                      ? t("giftedUntil", { date: format.dateTime(new Date(account.giftUntil), { dateStyle: "long", timeZone: "Europe/Berlin" }) })
+                      : t("giftedOpen")}
+                  </p>
+                )}
+                {isPro && account.proSource !== "gift" && account.currentPeriodEnd && (
                   <p className="mt-1 text-sm text-muted">{t("renews", { date: format.dateTime(new Date(account.currentPeriodEnd), { dateStyle: "long" }) })}</p>
                 )}
                 {account.subscriptionStatus === "past_due" && <p className="mt-2 text-sm font-medium text-stop">{t("pastDue")}</p>}
@@ -84,7 +95,7 @@ export default async function AccountPage({
               </div>
             </div>
 
-            {isPro || account.stripeCustomerId ? (
+            {account.stripeCustomerId ? (
               <form action="/api/billing/portal" method="post" className="mt-4">
                 <input type="hidden" name="locale" value={locale} />
                 <button type="submit" className="btn btn-ghost text-sm">{t("manage")}</button>
