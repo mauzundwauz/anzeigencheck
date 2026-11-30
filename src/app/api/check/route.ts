@@ -37,13 +37,19 @@ export async function POST(req: Request) {
     }
     usage = { remaining: day.remaining, limit: day.limit, plan, period: "day" };
     if (plan === "pro") {
-      const month = await consumeMonth(parsed.data.deviceId, "check", PRO_CHECKS_PER_MONTH);
-      if (month.source === "pro" && !month.allowed) {
+      // A failing monthly quota (e.g. 0004 not applied yet) must not lock out paying users:
+      // the daily brake above still holds, so the check goes ahead and the error is logged.
+      const month = await consumeMonth(parsed.data.deviceId, "check", PRO_CHECKS_PER_MONTH).catch((error: unknown) => {
+        console.error("check: monthly quota unavailable", error instanceof Error ? error.message : error);
+        return null;
+      });
+      if (month?.source === "pro" && !month.allowed) {
         return NextResponse.json({ error: "limit_reached", limit: month.limit, plan, period: "month" }, { status: 429 });
       }
-      if (month.source === "pro") usage = { remaining: month.remaining, limit: month.limit, plan, period: "month" };
+      if (month?.source === "pro") usage = { remaining: month.remaining, limit: month.limit, plan, period: "month" };
     }
-  } catch {
+  } catch (error) {
+    console.error("check: usage unavailable", error instanceof Error ? error.message : error);
     return NextResponse.json({ error: "unavailable" }, { status: 503 });
   }
 
