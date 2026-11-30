@@ -48,6 +48,23 @@ const GENERIC_PRODUCT_HOSTS = [
   "kaufland.",
 ];
 
+/**
+ * Google Lens often returns redirect links (google.com/goto?url=…) whose
+ * target is not readable; then the result's `source` ("Amazon.de", "Rebuy")
+ * is the only hint where the photo lives.
+ */
+function siteLabel(h: SearchHit): string {
+  return `${hostOf(h.url)} ${h.source}`.toLowerCase();
+}
+
+function onSite(h: SearchHit, sites: string[]): boolean {
+  const label = siteLabel(h);
+  return sites.some((site) => {
+    const name = site.replace(/\..*$/, "").replace(/[^a-z0-9-]/g, "");
+    return new RegExp(`(^|[^a-z0-9])${name}([^a-z0-9]|$)`).test(label);
+  });
+}
+
 export function hostOf(url: string): string {
   try {
     return new URL(url).hostname.replace(/^www\./, "");
@@ -114,7 +131,7 @@ export function verifiedTextHits(hits: SearchHit[], phrase: string | null): Sear
   if (!phrase) return [];
   return hits.filter(
     (h) =>
-      !GENERIC_PRODUCT_HOSTS.some((g) => hostOf(h.url).includes(g)) &&
+      !onSite(h, GENERIC_PRODUCT_HOSTS) &&
       !isKleinanzeigenNonListing(h.url) &&
       sharesPhrase(`${h.title} ${h.snippet ?? ""}`, phrase),
   );
@@ -125,23 +142,34 @@ export function relevantImageHits(hits: SearchHit[]): SearchHit[] {
   return hits.filter((h) => !isKleinanzeigenNonListing(h.url));
 }
 
-export function imageFindings(hits: SearchHit[]): Finding[] {
+/**
+ * Dealers publish the same photos and texts on their own website and social
+ * media, so for commercial sellers "found elsewhere" is expected and only
+ * shown with a small weight. A photo from a big shop stays suspicious.
+ */
+export const COMMERCIAL_ELSEWHERE_WEIGHT = 5;
+
+const shopName = (h: SearchHit) => (hostOf(h.url) === "google.com" ? h.source : hostOf(h.url));
+
+export function imageFindings(hits: SearchHit[], commercial = false): Finding[] {
   if (hits.length === 0) return [];
   const findings: Finding[] = [];
-  const shops = hits.filter((h) => SHOP_HOSTS.some((s) => hostOf(h.url).includes(s)));
+  const shops = hits.filter((h) => onSite(h, SHOP_HOSTS));
   if (shops.length > 0) {
-    findings.push({ code: "image_found_on_shop", weight: 30, params: { count: shops.length, host: hostOf(shops[0].url) } });
+    findings.push({ code: "image_found_on_shop", weight: 30, params: { count: shops.length, host: shopName(shops[0]) } });
   }
   const others = hits.length - shops.length;
   if (others > 0) {
-    findings.push({ code: "image_found_elsewhere", weight: Math.min(15 + others * 5, 35), params: { count: others } });
+    const weight = commercial ? COMMERCIAL_ELSEWHERE_WEIGHT : Math.min(15 + others * 5, 35);
+    findings.push({ code: "image_found_elsewhere", weight, params: { count: others } });
   }
   return findings;
 }
 
-export function textFindings(hits: SearchHit[]): Finding[] {
+export function textFindings(hits: SearchHit[], commercial = false): Finding[] {
   if (hits.length === 0) return [];
-  return [{ code: "text_found_elsewhere", weight: Math.min(20 + hits.length * 5, 40), params: { count: hits.length } }];
+  const weight = commercial ? COMMERCIAL_ELSEWHERE_WEIGHT : Math.min(20 + hits.length * 5, 40);
+  return [{ code: "text_found_elsewhere", weight, params: { count: hits.length } }];
 }
 
 /**

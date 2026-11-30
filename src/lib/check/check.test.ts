@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { evaluateHeuristics } from "./heuristics";
-import { imageFindings, pickSearchPhrase, relevantImageHits, sharesPhrase, verifiedTextHits, withoutOwnListing } from "./matches";
+import { imageFindings, pickSearchPhrase, relevantImageHits, sharesPhrase, textFindings, verifiedTextHits, withoutOwnListing } from "./matches";
 import { runCheck } from "./run-check";
 import { scoreFindings } from "./scoring";
 import type { AdSnapshot } from "./types";
@@ -88,6 +88,20 @@ describe("match verification", () => {
     ];
     expect(verifiedTextHits(hits, phrase).map((h) => h.title)).toEqual(["c"]);
     expect(verifiedTextHits(hits, null)).toEqual([]);
+  });
+
+  it("recognises shops behind Google redirect links by their source", () => {
+    const hits = [{ title: "x", url: "https://www.google.com/goto?url=CAES", source: "Amazon.de" }];
+    expect(imageFindings(hits).map((f) => f.code)).toEqual(["image_found_on_shop"]);
+    const rebuy = [{ title: "x", url: "https://www.google.com/goto?url=CAES", source: "Rebuy", snippet: phrase }];
+    expect(verifiedTextHits(rebuy, phrase)).toEqual([]);
+  });
+
+  it("commercial sellers reusing their own material weigh little", () => {
+    const hits = [{ title: "x", url: "https://www.example-shop.de/rad", source: "example-shop.de" }];
+    expect(imageFindings(hits, true)).toEqual([{ code: "image_found_elsewhere", weight: 5, params: { count: 1 } }]);
+    expect(textFindings(hits, true)[0].weight).toBe(5);
+    expect(textFindings(hits, false)[0].weight).toBe(25);
   });
 
   it("image hits skip Kleinanzeigen search pages but keep listings", () => {
