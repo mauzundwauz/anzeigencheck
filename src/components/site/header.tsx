@@ -12,18 +12,17 @@ export async function SiteHeader({ minimal = false }: { minimal?: boolean }) {
     { href: "/", label: t("start") },
     { href: "/check", label: t("check") },
     { href: "/how-it-works", label: t("how") },
-    { href: "/#funktionen", label: t("features") },
     { href: "/#preise", label: t("pricing") },
-    { href: "/#fragen", label: t("faq") },
+    { href: "/help", label: t("help") },
   ];
   const account = (
-    <Link href={user ? "/account" : "/login"} className="btn btn-ghost px-3.5 py-2 text-sm">
+    <Link href={user ? "/account" : "/login"} className="btn btn-ghost whitespace-nowrap rounded-lg px-3 py-1.5 text-[13px] shadow-sm">
       <UserRound className="size-4" aria-hidden /> {user ? t("account") : t("login")}
     </Link>
   );
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-surface/90 backdrop-blur">
-      <div className="mx-auto flex h-[4.25rem] max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+    <header className="sticky top-0 z-30 bg-white/95 shadow-[0_1px_0_rgba(0,0,0,.04)] backdrop-blur">
+      <div className="mx-auto flex h-[3.4rem] max-w-[1024px] items-center justify-between gap-3 px-4 sm:px-9">
         <Link href="/" aria-label="Anzeigenlupe" className="shrink-0">
           <Logo />
         </Link>
@@ -35,7 +34,7 @@ export async function SiteHeader({ minimal = false }: { minimal?: boolean }) {
         <div className="flex items-center gap-2">
           <span className="hidden sm:inline-flex">{account}</span>
           {!minimal && (
-            <Link href="/check" className="btn btn-primary hidden whitespace-nowrap px-4 py-2 text-sm sm:inline-flex">
+            <Link href="/check" className="btn btn-primary hidden whitespace-nowrap rounded-lg px-4 py-2 text-[13px] sm:inline-flex">
               {t("tryFree")}
             </Link>
           )}

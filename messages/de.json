@@ -7,7 +7,6 @@
     "start": "Start",
     "check": "Anzeige prüfen",
     "how": "So funktioniert’s",
-    "features": "Funktionen",
     "pricing": "Preise",
     "faq": "FAQ",
     "login": "Login",
@@ -15,56 +14,61 @@
     "tryFree": "Kostenlos testen",
     "install": "Zu Chrome hinzufügen",
     "soon": "Bald im Chrome Web Store",
-    "menu": "Menü"
+    "menu": "Menü",
+    "help": "Hilfe",
+    "about": "Über uns",
+    "contact": "Kontakt"
   },
   "hero": {
-    "eyebrow": "Dein Betrugsschutz für Kleinanzeigen",
+    "eyebrow": "Dein Betrugsschutz im Online-Handel",
     "title": "Betrügerische Anzeigen auf Kleinanzeigen",
     "titleAccent": "erkennen.",
-    "lead": "Prüfe eine Anzeige mit einem Klick, direkt auf der Seite: Anzeigenlupe sucht das Foto im Netz, gleicht den Text ab und erkennt typische Betrugsmaschen, bevor du schreibst oder bezahlst.",
-    "point1": "Bildersuche & Textabgleich",
-    "point2": "Typische Maschen erkennen",
+    "lead": "Prüfe Anzeigen in Sekunden, entdecke typische Betrugsmerkmale und kaufe oder verkaufe online sicherer – einfach, schnell und nachvollziehbar.",
+    "point1": "Schnelle Analyse",
+    "point2": "Typische Tricks erkennen",
     "point3": "Direkt in der Anzeige",
-    "textCheck": "Anzeigentext jetzt prüfen",
-    "trust1": "Ohne Konto",
-    "trust2": "3 Prüfungen pro Tag kostenlos",
-    "trust3": "Keine Anzeigen gespeichert"
+    "inputLabel": "Anzeigentext",
+    "inputPlaceholder": "Anzeigentext einfügen …",
+    "inputButton": "Jetzt kostenlos prüfen",
+    "trust1": "Anonym, nichts wird gespeichert",
+    "trust2": "Keine Registrierung nötig",
+    "visualAlt": "Laptop mit einer geprüften Anzeige: Hohes Betrugsrisiko"
   },
   "how": {
     "title": "In 3 einfachen Schritten zur sicheren Einschätzung",
     "s1t": "Erweiterung installieren",
-    "s1b": "Einmal zu Chrome hinzufügen. Ein Konto brauchst du nicht.",
-    "s2t": "Anzeige öffnen und prüfen",
-    "s2b": "Auf kleinanzeigen.de unter dem Preis auf „Anzeige auf Betrug prüfen“ klicken.",
+    "s1b": "Einmal zu Chrome hinzufügen, ganz ohne Konto.",
+    "s2t": "Analyse starten",
+    "s2b": "In der Anzeige auf „Anzeige prüfen“ klicken.",
     "s3t": "Ergebnis erhalten",
-    "s3b": "Ampel, Risikowert und konkrete Hinweise. Entscheiden tust du."
+    "s3b": "Einschätzung, Risikostufe und konkrete Hinweise."
   },
   "checks": {
-    "lead": "Anzeigenlupe prüft alles, was du sonst einzeln von Hand prüfen müsstest, und zeigt dir die Gründe.",
+    "lead": "Anzeigenlupe analysiert zahlreiche Merkmale einer Anzeige und des Verkäufers, die häufig bei Betrugsversuchen auftreten.",
     "imageT": "Rückwärts-Bildersuche",
-    "imageB": "Taucht genau dasselbe Foto in anderen Anzeigen, Shops oder Foren auf? Typisch für geklaute Bilder.",
+    "imageB": "Taucht dasselbe Foto in anderen Anzeigen oder Shops auf?",
     "textT": "Textabgleich",
-    "textB": "Wir suchen markante Sätze der Beschreibung im Netz. Kopierte Texte sind ein Warnsignal.",
+    "textB": "Kopierte, wortgleiche Beschreibungen aus anderen Anzeigen.",
     "patternsT": "Zahlungsweise & Maschen",
-    "patternsB": "Vorkasse, PayPal „Freunde“, WhatsApp statt Chat, Zeitdruck, fremde Links: alles, was Betrüger immer wieder schreiben.",
+    "patternsB": "Vorkasse, PayPal „Freunde“, Gutscheinkarten oder fremde Links.",
     "sellerT": "Verkäufer und Preis",
-    "sellerB": "Neues Konto mit teurem Artikel, nur Versand oder die „Ich bin im Ausland“-Geschichte fallen auf.",
+    "sellerB": "Neues Konto mit teurem Artikel, nur Versand, Auslandsgeschichte.",
     "chatT": "Chat-Nachrichten",
-    "chatB": "Nachrichten im Kleinanzeigen-Chat markieren und prüfen: falsche Zahlungsbestätigungen, Fragen nach Kartendaten oder Ausweis, „zu viel überwiesen“. Läuft komplett in deinem Browser.",
+    "chatB": "Falsche Zahlungslinks, Fragen nach Kartendaten oder Ausweis.",
     "aiT": "KI-Analyse (Pro)",
-    "aiB": "Auf Klick schätzt eine KI Anzeige oder Chat ein: Risiko, konkrete Warnzeichen, ob der Preis realistisch ist. Namen, IBAN, Telefon und Adressen werden vorher entfernt.",
+    "aiB": "KI schätzt Risiko und Preis ein, persönliche Daten vorher entfernt.",
     "titleBefore": "Was wird",
     "titleAccent": "geprüft?"
   },
   "why": {
-    "title": "Ehrlich gebaut",
-    "lead": "Keine erfundenen Bewertungen, keine Datensammlung. Darauf kannst du dich verlassen.",
+    "title": "Darauf kannst du dich verlassen",
+    "lead": "Statt erfundener Bewertungen: unsere drei Versprechen.",
     "oneT": "Unabhängig",
     "oneB": "Anzeigenlupe gehört zu keiner Plattform und verdient nur am Pro-Abo, nicht an deinen Daten.",
-    "twoT": "Nichts wird gespeichert",
+    "twoT": "Nichts gespeichert",
     "twoB": "Wir prüfen die Anzeige nur im Moment der Anfrage. Kein Verlauf, keine Profile, kein Weiterverkauf.",
     "threeT": "Hinweis, kein Urteil",
-    "threeB": "Wir zeigen dir, was auffällt, mit Fundstellen. Ob du kaufst, entscheidest du."
+    "threeB": "Wir zeigen dir, was auffällt, mit Fundstellen zum Nachsehen. Ob du kaufst, entscheidest du."
   },
   "pricing": {
     "title": "Preise",
@@ -87,7 +91,7 @@
     "note": "Preise inkl. MwSt. Bezahlung über Stripe. „Unbegrenzt“ heißt: normale Nutzung, wir schützen uns nur gegen automatisierte Massenabfragen."
   },
   "faq": {
-    "title": "Häufige Fragen",
+    "title": "Häufige Fragen (FAQ)",
     "q1": "Ist eine rote Ampel ein Beweis für Betrug?",
     "a1": "Nein. Die Ampel ist ein Hinweis, kein Urteil. Sie zeigt dir, was auffällt, und die Fundstellen zum Selbst-Nachsehen. Die Entscheidung triffst du.",
     "q2": "Was passiert mit den Daten der Anzeige?",
@@ -99,27 +103,30 @@
     "q5": "Welche Seiten werden unterstützt?",
     "a5": "Zum Start kleinanzeigen.de. Vinted und willhaben sind geplant.",
     "q6": "Wie kündige ich Pro?",
-    "a6": "Unter „Mein Konto“ mit einem Klick auf „Abo verwalten“. Pro läuft bis zum Ende des bezahlten Monats."
+    "a6": "Unter „Mein Konto“ mit einem Klick auf „Abo verwalten“. Pro läuft bis zum Ende des bezahlten Monats.",
+    "more": "Alle Fragen und Antworten"
   },
   "cta": {
     "titleBefore": "Jetzt Anzeige prüfen und",
     "titleAccent": "sicher handeln.",
-    "lead": "Bevor du das nächste Mal überweist: ein Klick, ein paar Sekunden, eine zweite Meinung.",
-    "textCheck": "Anzeigentext prüfen",
-    "noAccount": "Ohne Konto",
+    "button": "Jetzt kostenlos testen",
+    "noAccount": "Ohne Registrierung",
     "noStorage": "Keine Speicherung"
   },
   "footer": {
     "imprint": "Impressum",
     "privacy": "Datenschutz",
     "disclaimer": "Anzeigenlupe ist ein unabhängiges Angebot und gehört nicht zu Kleinanzeigen. Die Bewertung ist ein Hinweis, kein Urteil.",
-    "tagline": "Der Betrugsschutz für Kleinanzeigen: einfach prüfen, Risiken erkennen, sicher handeln.",
+    "tagline": "Der smarte Betrugsschutz für Online-Anzeigen. Einfach prüfen, Risiken erkennen und sicher handeln.",
     "navigation": "Navigation",
     "legal": "Rechtliches",
     "aiNotice": "Hinweise zur KI",
+    "service": "Service",
+    "help": "Hilfe / FAQ",
     "contact": "Kontakt",
-    "contactImprint": "Kontakt (Impressum)",
-    "copyright": "© {year} Anzeigenlupe"
+    "extTitle": "Chrome-Erweiterung",
+    "extBody": "Prüfe Anzeigen mit einem Klick direkt auf kleinanzeigen.de.",
+    "copyright": "© {year} Anzeigenlupe. Alle Rechte vorbehalten."
   },
   "auth": {
     "title": "Anmelden",
@@ -210,73 +217,74 @@
   },
   "contact": {
     "title": "Noch Fragen? Wir sind für dich da!",
-    "lead": "Du hast ein Anliegen, Feedback oder eine verdächtige Anzeige, die wir nicht erkennen? Schreib uns.",
+    "lead": "Du hast ein Anliegen, Feedback oder eine Frage zur Nutzung? Schreib uns einfach – wir helfen dir gern weiter.",
     "button": "Kontakt aufnehmen"
   },
   "textCheck": {
     "tabText": "Anzeigentext prüfen",
-    "tabExtension": "Ganze Anzeige prüfen",
+    "tabExtension": "Ganze Anzeige (Erweiterung)",
     "label": "Text der Anzeige oder Nachricht",
-    "placeholder": "Beschreibung der Anzeige oder eine Chat-Nachricht hier einfügen …",
-    "local": "Wird nur in deinem Browser geprüft, nichts wird gesendet.",
-    "submit": "Text prüfen",
+    "placeholder": "Hier den Text der Anzeige oder eine Chat-Nachricht einfügen …",
+    "local": "Anonym, nur im Browser",
+    "submit": "Anzeige prüfen",
     "high": "Hohes Betrugsrisiko",
     "medium": "Vorsicht: einige Warnzeichen",
     "low": "Keine typischen Maschen gefunden",
     "none": "Im Text haben wir keine typischen Maschen gefunden. Bleib trotzdem vorsichtig: lieber abholen, keine Links öffnen, keine Codes oder Kartendaten weitergeben.",
     "limits": "Die Textprüfung erkennt typische Formulierungen. Ob Foto oder Text schon in anderen Anzeigen stehen und wie alt das Verkäuferkonto ist, prüft die Erweiterung direkt in der Anzeige.",
-    "hint": "0 = unauffällig, 100 = sehr verdächtig",
     "extTitle": "Die ganze Anzeige mit einem Klick prüfen",
     "extBody": "Die Chrome-Erweiterung liest die Anzeige direkt auf kleinanzeigen.de und prüft zusätzlich Fotos (Rückwärts-Bildersuche), kopierte Texte, Verkäuferkonto und Preis. Einen Link fügst du nirgends ein: Wir rufen keine Anzeigen von unserem Server ab.",
     "platforms": "Plattformen:",
-    "planned": "{name} (geplant)"
+    "planned": "{name} (geplant)",
+    "meter": "Risikoindikator"
   },
   "checkPage": {
     "metaTitle": "Anzeige prüfen – Anzeigenlupe",
     "titleBefore": "Anzeigen",
     "titleAccent": "prüfen",
-    "lead": "Füge den Text einer Kleinanzeige oder eine Chat-Nachricht ein und sieh sofort, ob typische Betrugsmaschen drinstecken. Kostenlos, ohne Konto.",
+    "lead": "Prüfe den Text einer Anzeige von Kleinanzeigen auf typische Betrugsmerkmale – schnell, einfach und nachvollziehbar.",
     "trust1T": "In Sekunden geprüft",
-    "trust1B": "Sofort im Browser, ohne Warten und ohne Anmeldung.",
-    "trust2T": "Nachvollziehbare Einschätzung",
-    "trust2B": "Risikowert mit den konkreten Warnzeichen als Begründung.",
-    "trust3T": "Datenschutz eingebaut",
-    "trust3B": "Der Text verlässt deinen Browser nicht. Wir speichern nichts.",
+    "trust1B": "Schnelle Analyse auf typische Betrugsmuster.",
+    "trust2T": "Verlässliche Einschätzung",
+    "trust2B": "Klare Risikobewertung inkl. Begründung.",
+    "trust3T": "Datenschutz garantiert",
+    "trust3B": "Keine Registrierung, keine Datenspeicherung, anonyme Prüfung.",
     "stepsTitle": "So funktioniert die Prüfung",
-    "step1T": "Text einfügen",
-    "step1B": "Beschreibung der Anzeige oder eine Nachricht kopieren und oben einfügen.",
-    "step2T": "Prüfen",
-    "step2B": "Wir suchen nach Vorkasse, PayPal „Freunde“, WhatsApp-Wechsel, Kurier- und Auslandsgeschichten, falschen Zahlungslinks und mehr.",
-    "step3T": "Ergebnis lesen",
-    "step3B": "Ampel, Risikowert und die gefundenen Warnzeichen. Entscheiden tust du.",
-    "exampleBadge": "Beispiel aus der Erweiterung",
+    "step1T": "Anzeigentext einfügen",
+    "step1B": "Text der Anzeige oder eine Chat-Nachricht kopieren und einfügen.",
+    "step2T": "Analyse starten",
+    "step2B": "Wir prüfen den Text auf typische Betrugsmerkmale.",
+    "step3T": "Ergebnis erhalten",
+    "step3B": "Du erhältst eine klare Einschätzung mit Begründung und konkreten Hinweisen.",
+    "exampleBadge": "Beispielergebnis",
     "tipsTitle": "Tipps für dich",
-    "tip1": "Sei bei auffällig günstigen Preisen besonders vorsichtig.",
-    "tip2": "Schau dir das Verkäuferprofil an: Wie alt ist es, gibt es Bewertungen?",
-    "tip3": "Zahl mit Käuferschutz, z. B. „Sicher bezahlen“, oder bar bei Abholung. Nie „Freunde und Familie“ an Fremde.",
-    "tipsMore": "Häufige Fragen"
+    "tip1": "Sei bei unrealistisch günstigen Preisen besonders vorsichtig.",
+    "tip2": "Prüfe das Verkäuferprofil (Alter, Bewertungen, Aktivität).",
+    "tip3": "Nutze sichere Zahlungsmethoden (z. B. Käuferschutz).",
+    "tipsMore": "Weitere Sicherheitstipps"
   },
   "howPage": {
     "metaTitle": "So funktioniert’s – Anzeigenlupe",
     "eyebrow": "So funktioniert Anzeigenlupe",
     "title": "In 3 einfachen Schritten Betrugsanzeigen",
     "titleAccent": "erkennen.",
-    "lead": "Erweiterung installieren, Anzeige öffnen, klicken: In wenigen Sekunden bekommst du eine klare Risiko-Einschätzung, verständlich und mit Begründung.",
+    "lead": "Installiere die Erweiterung, öffne eine Anzeige und erhalte in Sekunden eine klare Risiko-Einschätzung – verständlich, transparent und praxisnah.",
     "p1": "Schnell",
     "p2": "Einfach",
-    "p3": "Nachvollziehbar",
+    "p3": "Zuverlässig",
     "stepsTitle": "So funktioniert’s",
-    "stepsLead": "Anzeigenlupe arbeitet direkt in der Anzeige. Du kopierst keine Links und lädst keine Screenshots hoch.",
-    "s1t": "Erweiterung installieren",
-    "s1b": "Anzeigenlupe einmal zu Chrome hinzufügen. Die kostenlose Version läuft sofort, ganz ohne Konto.",
-    "s2t": "Anzeige prüfen",
-    "s2b": "Auf kleinanzeigen.de erscheint unter dem Preis der Knopf „Anzeige auf Betrug prüfen“. Ein Klick genügt.",
+    "stepsLead": "Anzeigenlupe analysiert Online-Anzeigen direkt auf der Seite, erkennt typische Betrugsmuster und gibt dir eine klare, verständliche Einschätzung.",
+    "s1t": "Erweiterung holen",
+    "s1b": "Füge Anzeigenlupe einmal zu Chrome hinzu. Kostenlos und ganz ohne Konto.",
+    "s2t": "Analyse starten",
+    "s2b": "Auf kleinanzeigen.de unter dem Preis auf „Anzeige prüfen“ klicken – in wenigen Sekunden.",
     "s3t": "Ergebnis verstehen",
-    "s3b": "Du bekommst Ampel, Risikowert und die konkreten Gründe, mit Links zu den Fundstellen.",
+    "s3b": "Du erhältst eine klare Risiko-Einschätzung mit Begründung und konkreten Hinweisen für deine Entscheidung.",
     "platformsTitle": "Für diese Plattformen",
     "platformsLead": "Wir starten mit Kleinanzeigen und bauen weitere Marktplätze Schritt für Schritt dazu.",
     "live": "verfügbar",
-    "planned": "geplant"
+    "planned": "geplant",
+    "s1art": "Zu Chrome hinzufügen"
   },
   "findings": {
     "off_platform_contact": "Der Kontakt soll außerhalb von Kleinanzeigen weitergehen (WhatsApp, E-Mail, Telefon).",
@@ -295,40 +303,151 @@
   },
   "helps": {
     "titleBefore": "So hilft dir",
-    "lead": "Anzeigenlupe prüft Kleinanzeigen auf typische Betrugsmerkmale und gibt dir eine klare, verständliche Einschätzung mit Begründung.",
+    "lead": "Anzeigenlupe analysiert Online-Anzeigen, erkennt typische Betrugsmaschen und gibt dir eine klare, verständliche Einschätzung.",
     "oneT": "Betrug erkennen",
-    "oneB": "Geklaute Fotos, kopierte Texte und bekannte Maschen aufdecken",
+    "oneB": "Typische Muster und Risiken aufdecken",
     "twoT": "Sekundenschnell",
-    "twoB": "Ein Klick in der Anzeige, das Ergebnis nach wenigen Sekunden",
+    "twoB": "Analyse in wenigen Augenblicken",
     "threeT": "Plattformen",
-    "threeB": "Kleinanzeigen zum Start, Vinted und willhaben sind geplant",
+    "threeB": "Kleinanzeigen, Vinted und willhaben geplant",
     "fourT": "Verständliche Ergebnisse",
-    "fourB": "Ampel und Risikowert, mit Gründen und Fundstellen",
+    "fourB": "Klare Einschätzung mit Begründung",
     "fiveT": "Sicher & anonym",
-    "fiveB": "Ohne Konto nutzbar, keine Anzeigen gespeichert",
+    "fiveB": "Keine Registrierung und keine Datenspeicherung",
     "titleAfter": ""
   },
   "example": {
     "badge": "Beispielergebnis",
     "title": "Klare Einschätzung statt Bauchgefühl.",
-    "lead": "Anzeigenlupe zeigt dir, was an einer Anzeige auffällt, mit Begründung und den Fundstellen zum Selbst-Nachsehen. So sieht ein Ergebnis aus.",
+    "lead": "Anzeigenlupe liefert dir eine transparente Risikobewertung – mit verständlicher Begründung und konkreten Hinweisen, worauf du achten solltest.",
     "high": "Hohes Betrugsrisiko",
     "highShort": "Hohes Risiko",
     "highSub": "Mehrere auffällige Merkmale sprechen für einen möglichen Betrug.",
     "price": "250 €",
     "laptopPrice": "120 €",
     "phonePrice": "180 €",
-    "meter": "Risikowert",
+    "meter": "Risikoindikator",
     "rowPrice": "Preis",
-    "rowPriceT": "weit unter üblichem Preis (KI-Analyse, Pro)",
+    "rowPriceT": "deutlich unter Marktwert (KI-Analyse)",
     "rowSeller": "Verkäufer",
-    "rowSellerT": "Konto erst 9 Tage alt, Artikel aber teuer",
+    "rowSellerT": "sehr neues Profil, teurer Artikel",
     "rowPayment": "Zahlung",
     "rowPaymentT": "PayPal „Freunde und Familie“ verlangt",
-    "rowPhoto": "Foto",
-    "rowPhotoT": "dasselbe Foto in 4 anderen Anzeigen",
+    "rowPhoto": "Bilder",
+    "rowPhotoT": "Foto auch in 4 anderen Anzeigen",
     "laptopR1": "Foto in 4 anderen Anzeigen",
     "laptopR2": "Verkäuferkonto erst 9 Tage alt",
-    "laptopR3": "Zahlung ohne Käuferschutz verlangt"
+    "laptopR3": "Zahlung ohne Käuferschutz verlangt",
+    "photoAlt": "Beispiel-Anzeige: Smartphone für 250 €"
+  },
+  "about": {
+    "metaTitle": "Über uns – Anzeigenlupe",
+    "badge": "Über Anzeigenlupe",
+    "titleBefore": "Mehr",
+    "titleAccent": "Sicherheit",
+    "titleAfter": "im Online-Handel.",
+    "lead": "Anzeigenlupe hilft dir, betrügerische Anzeigen frühzeitig zu erkennen – einfach, schnell und nachvollziehbar.",
+    "body": "Hinter Anzeigenlupe steht ein kleines, unabhängiges Projekt aus Deutschland. Wir bauen die Prüfung Schritt für Schritt aus und starten mit Kleinanzeigen, weitere Marktplätze folgen.",
+    "goalT": "Unser Ziel",
+    "goalB": "Betrug im Online-Handel reduzieren.",
+    "approachT": "Unser Ansatz",
+    "approachB": "Moderne Technik, verständliche Ergebnisse und praxisnahe Tipps.",
+    "claimT": "Unser Anspruch",
+    "claimB": "Einfach nutzbar, transparent und unabhängig.",
+    "independentT": "Unabhängig & nutzerorientiert",
+    "independentB": "Anzeigenlupe ist ein eigenständiges Projekt und steht in keiner Verbindung zu Kleinanzeigen oder anderen Plattformen.",
+    "titleLead": "Unsere Mission:"
+  },
+  "help": {
+    "metaTitle": "Hilfe & FAQ – Anzeigenlupe",
+    "badge": "Hilfe & FAQ",
+    "title": "Häufige Fragen (FAQ)",
+    "lead": "Hier findest du Antworten auf die wichtigsten Fragen zu Anzeigenlupe.",
+    "search": "Frage eingeben …",
+    "searchButton": "Suchen",
+    "noResults": "Dazu haben wir nichts gefunden. Schreib uns gern über die Kontaktseite.",
+    "all": "Alle Fragen",
+    "catGeneral": "Allgemeines",
+    "catCheck": "Prüfung & Ergebnis",
+    "catPrivacy": "Datenschutz & Sicherheit",
+    "catPlans": "Nutzung & Kosten",
+    "general": [
+      {
+        "q": "Was ist Anzeigenlupe?",
+        "a": "Anzeigenlupe ist eine Chrome-Erweiterung, die Anzeigen auf Kleinanzeigen per Klick auf typische Betrugsmerkmale prüft und dir eine verständliche Risiko-Einschätzung gibt."
+      },
+      {
+        "q": "Welche Seiten werden unterstützt?",
+        "a": "Zum Start kleinanzeigen.de. Vinted und willhaben sind geplant."
+      },
+      {
+        "q": "Gehört Anzeigenlupe zu Kleinanzeigen?",
+        "a": "Nein. Anzeigenlupe ist ein unabhängiges Werkzeug und steht in keiner Verbindung zu Kleinanzeigen oder anderen Plattformen."
+      }
+    ],
+    "check": [
+      {
+        "q": "Wie funktioniert die Prüfung?",
+        "a": "Die Erweiterung liest die Anzeige auf der Seite, sucht das Foto im Netz, gleicht markante Sätze der Beschreibung ab und erkennt bekannte Maschen wie Vorkasse oder PayPal „Freunde“."
+      },
+      {
+        "q": "Ist eine rote Ampel ein Beweis für Betrug?",
+        "a": "Nein. Die Ampel ist ein Hinweis, kein Urteil. Sie zeigt dir, was auffällt, und die Fundstellen zum Selbst-Nachsehen. Die Entscheidung triffst du."
+      },
+      {
+        "q": "Was prüft die Textprüfung auf der Webseite?",
+        "a": "Sie sucht im eingefügten Text nach typischen Formulierungen von Betrügern. Bildersuche, Textabgleich und Verkäuferkonto prüft nur die Erweiterung direkt in der Anzeige."
+      }
+    ],
+    "privacy": [
+      {
+        "q": "Was passiert mit den Daten der Anzeige?",
+        "a": "Titel, Text, Preis und Foto-Adressen gehen nur für die Prüfung an unseren Server und an den Suchdienst. Danach ist alles weg. Wir speichern keine Anzeigen und keine Ergebnisse."
+      },
+      {
+        "q": "Wird mein eingefügter Text gespeichert?",
+        "a": "Nein. Die Textprüfung auf der Webseite läuft komplett in deinem Browser, der Text wird nicht an uns gesendet."
+      }
+    ],
+    "plans": [
+      {
+        "q": "Ist die Nutzung kostenlos?",
+        "a": "Ja: 3 Prüfungen pro Tag sind kostenlos, ohne Konto. Pro kostet 3,99 € im Monat und ist monatlich kündbar."
+      },
+      {
+        "q": "Muss ich mich registrieren?",
+        "a": "Nein. Ein Konto brauchst du nur für Pro."
+      },
+      {
+        "q": "Wie kündige ich Pro?",
+        "a": "Unter „Mein Konto“ mit einem Klick auf „Abo verwalten“. Pro läuft bis zum Ende des bezahlten Monats."
+      }
+    ]
+  },
+  "contactPage": {
+    "metaTitle": "Kontakt – Anzeigenlupe",
+    "badge": "Kontakt",
+    "title": "Wir sind für dich da.",
+    "lead": "Du hast Fragen, Feedback oder ein Anliegen? Schreib uns – wir melden uns so schnell wie möglich bei dir.",
+    "emailT": "E-Mail",
+    "emailImprint": "Adresse im Impressum",
+    "helpT": "Hilfe & FAQ",
+    "helpB": "Antworten auf häufige Fragen",
+    "feedbackT": "Feedback",
+    "feedbackB": "Wir freuen uns über deine Ideen und verdächtige Anzeigen, die wir noch nicht erkennen.",
+    "name": "Dein Name",
+    "namePlaceholder": "Max Mustermann",
+    "topic": "Betreff",
+    "topicPlaceholder": "Bitte wählen …",
+    "topicQuestion": "Frage zur Nutzung",
+    "topicFeedback": "Feedback oder Idee",
+    "topicScam": "Verdächtige Anzeige melden",
+    "topicPro": "Pro-Abo und Konto",
+    "topicOther": "Sonstiges",
+    "message": "Deine Nachricht",
+    "messagePlaceholder": "Schreib uns dein Anliegen …",
+    "send": "Nachricht senden",
+    "mailHint": "Der Knopf öffnet dein E-Mail-Programm mit der fertigen Nachricht. Wir speichern über dieses Formular nichts.",
+    "noEmail": "Die Kontaktadresse wird gerade eingerichtet. Bis dahin findest du sie im Impressum."
   }
 }

@@ -1,40 +1,27 @@
 @import "tailwindcss";
-@import "@fontsource-variable/figtree";
+@import "@fontsource-variable/montserrat";
+@import "@fontsource-variable/nunito-sans";
 
-/* Design tokens (Thomas's designs, 30.11.2026): deep green hero and footer,
-   fresh green actions, light green bands, white cards. */
+/* Design tokens taken from Thomas's designs (30.11.2026): deep teal-green hero
+   and footer, fresh green actions, light green bands, white cards. */
 :root {
   --bg: #ffffff;
   --surface: #ffffff;
-  --soft: #eaf7ef;
-  --ink: #0f1f17;
-  --muted: #4f6158;
-  --line: #e2ebe5;
-  --brand: #179b4c;
-  --brand-hover: #12843f;
+  --soft: #e8f8ee;
+  --ink: #0d1b14;
+  --muted: #36433c;
+  --line: #e3ebe6;
+  --brand: #0c9a3e;
+  --brand-hover: #078232;
   --brand-ink: #ffffff;
   --accent: #5fe08f;
-  --go: #22a356;
-  --wait: #f0a500;
-  --stop: #dc2f2f;
-  --hero: #06301e;
-  --hero-2: #0d5a38;
-  --hero-ink: #ecf7f0;
-  --shadow: 0 18px 40px -24px rgba(6, 48, 30, .28);
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0c1410;
-    --surface: #131e18;
-    --soft: #142a1e;
-    --ink: #e8f1ec;
-    --muted: #9fb2a8;
-    --line: #22342b;
-    --brand: #2fbf6a;
-    --brand-hover: #49cf80;
-    --brand-ink: #06140c;
-    --shadow: 0 18px 40px -24px rgba(0, 0, 0, .6);
-  }
+  --go: #1fa64f;
+  --wait: #f3a712;
+  --stop: #e02424;
+  --hero: #012d2b;
+  --hero-2: #0d5a48;
+  --hero-ink: #eef8f2;
+  --shadow: 0 6px 24px -8px rgba(1, 45, 43, .16), 0 1px 3px rgba(1, 45, 43, .06);
 }
 
 @theme inline {
@@ -55,32 +42,36 @@
   --color-hero-2: var(--hero-2);
   --color-hero-ink: var(--hero-ink);
   --shadow-card: var(--shadow);
-  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Nunito Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Montserrat Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
 html { scroll-behavior: smooth; }
 html, body { overflow-x: clip; }
 body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); }
+h1, h2, h3 { font-family: var(--font-display); }
 ::selection { background: color-mix(in srgb, var(--brand) 25%, transparent); }
 
+@layer components {
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
   border-radius: .75rem; padding: .75rem 1.15rem; font-weight: 600; line-height: 1.2;
   transition: background-color .15s, border-color .15s, transform .15s;
 }
 .btn:focus-visible { outline: 3px solid color-mix(in srgb, var(--brand) 45%, transparent); outline-offset: 2px; }
-.btn-primary { background: var(--brand); color: var(--brand-ink); }
-.btn-primary:hover { background: var(--brand-hover); }
+.btn-primary { background: linear-gradient(180deg, #13a947 0%, #038129 100%); color: #fff; box-shadow: 0 6px 16px -6px rgba(3, 129, 41, .55); }
+.btn-primary:hover { background: linear-gradient(180deg, #0f9a40 0%, #027022 100%); }
 .btn-ghost { border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
 .btn-ghost:hover { border-color: var(--muted); }
 .btn-light { background: #fff; color: var(--hero); }
 .btn-light:hover { background: var(--soft); }
 
-/* Dark green hero/footer background with a soft glow on the right. */
+/* Hero: dark teal-green with the green glow behind the visual, as in the designs. */
 .bg-hero-glow {
   background:
-    radial-gradient(60% 80% at 85% 60%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 70%),
-    linear-gradient(120deg, var(--hero) 0%, var(--hero-2) 100%);
+    radial-gradient(45% 70% at 68% 100%, rgba(40, 200, 140, .55), transparent 70%),
+    radial-gradient(40% 60% at 95% 10%, rgba(20, 150, 110, .25), transparent 70%),
+    linear-gradient(110deg, #013a40 0%, #01474a 45%, #00292d 100%);
   color: var(--hero-ink);
 }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 1.25rem; box-shadow: var(--shadow); }
@@ -94,3 +85,12 @@ body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); 
 
 .prose-legal h2 { font-weight: 700; font-size: 1.125rem; margin-top: 2rem; }
 .prose-legal p { margin-top: .5rem; color: var(--muted); line-height: 1.7; }
+}
+
+/* The designs are drawn for a 1024 px wide page. Wider screens show the same
+   layout scaled up, so proportions stay exactly as designed. */
+@media (min-width: 1100px) { body { zoom: 1.08; } }
+@media (min-width: 1180px) { body { zoom: 1.15; } }
+@media (min-width: 1270px) { body { zoom: 1.22; } }
+@media (min-width: 1400px) { body { zoom: 1.32; } }
+@media (min-width: 1560px) { body { zoom: 1.45; } }

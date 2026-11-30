@@ -1,5 +1,14 @@
 # M6 – Webseite nach Thomas' Entwürfen
 
+**Runde 2 (30.11.2026):** Thomas fand Runde 1 zu weit weg vom Entwurf. Jetzt: Schriften wie im
+Entwurf (Montserrat Überschriften, Nunito Sans Text), Maße aus dem 1024-px-Entwurf übernommen und
+auf breiten Bildschirmen per `zoom` mitskaliert (`globals.css`), Illustrationen (Laptop, Schild,
+iPhone, Handy, Chat-Blase, Schritt-Grafiken) direkt aus den Entwürfen ausgeschnitten
+(`public/design/*.webp`), Logo als SVG nachgebaut. Neu nach den lila Ansichten: `/about`,
+`/help` (Suche + Kategorien), `/contact` (Formular öffnet das Mailprogramm, kein Backend).
+Startseiten-Eingabefeld „Anzeigentext einfügen“ gibt den Text per `sessionStorage` an `/check`.
+Vergleich Entwurf/Umsetzung: Screenshots in der Projektablage `webseite/design-v2/`.
+
 ## So sieht es aus
 
 - Startseite `/de`: dunkelgrüner Hero mit Laptop, Ergebniskarte und Schild; „So hilft dir
@@ -12,7 +21,7 @@
 - Neues Logo (Lupe mit grünem Haken), Kopfzeile mit Pill-Navigation und Menü auf dem Handy,
   dunkelgrüne Fußzeile mit DE/EN.
 
-Screenshots: `docs/m6-start.png`, `docs/m6-pruefen.png`, `docs/m6-so-funktionierts.png`.
+Screenshots: `docs/m6-start.png`, `docs/m6-pruefen.png`, `docs/m6-so-funktionierts.png`, `docs/m6-ueber-hilfe-kontakt.png`.
 
 Bewusste Abweichungen vom Entwurf:
 
@@ -22,7 +31,8 @@ Bewusste Abweichungen vom Entwurf:
 - **Keine Nutzerstimmen, Sterne oder Nutzerzahlen.** Es gibt noch keine echten; erfundene
   wären irreführend (UWG). An ihrer Stelle steht „Ehrlich gebaut“.
 - Vinted, willhaben nur als „geplant“; eBay/Facebook nicht genannt. „Ratgeber“,
-  Newsletter, Social-Icons und Unternehmens-Spalte fehlen, bis es Inhalte dafür gibt.
+  Newsletter (bräuchte Double-Opt-in und Speicherung), Social-Icons und Teamfotos fehlen,
+  bis es echte Inhalte dafür gibt. Footer-Spalte zeigt stattdessen die Erweiterung.
 - Der Tacho zeigt den echten Risikowert 0–100 (Farbgrenzen = `MEDIUM_FROM`/`HIGH_FROM`),
   keine Prozent-Wahrscheinlichkeit.
 
