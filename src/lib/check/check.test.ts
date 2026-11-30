@@ -111,7 +111,7 @@ describe("runCheck", () => {
       const engine = new URL(String(input)).searchParams.get("engine");
       const body =
         engine === "google_lens"
-          ? { visual_matches: [{ title: "Rennrad", link: "https://www.amazon.de/dp/1", source: "Amazon" }] }
+          ? { exact_matches: [{ title: "Rennrad", link: "https://www.amazon.de/dp/1", source: "Amazon" }] }
           : {
                 organic_results: [
                   {
