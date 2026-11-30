@@ -1,35 +1,59 @@
 import { getTranslations } from "next-intl/server";
+import { Menu, UserRound } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { getCurrentUser } from "@/lib/auth/session";
-import { InstallButton } from "./install-button";
 import { Logo } from "./logo";
+import { NavLinks, type NavItem } from "./nav-links";
 
 export async function SiteHeader({ minimal = false }: { minimal?: boolean }) {
   const t = await getTranslations("nav");
   const user = minimal ? null : await getCurrentUser();
+  const items: NavItem[] = [
+    { href: "/", label: t("start") },
+    { href: "/check", label: t("check") },
+    { href: "/how-it-works", label: t("how") },
+    { href: "/#funktionen", label: t("features") },
+    { href: "/#preise", label: t("pricing") },
+    { href: "/#fragen", label: t("faq") },
+  ];
+  const account = (
+    <Link href={user ? "/account" : "/login"} className="btn btn-ghost px-3.5 py-2 text-sm">
+      <UserRound className="size-4" aria-hidden /> {user ? t("account") : t("login")}
+    </Link>
+  );
   return (
-    <header className="sticky top-0 z-30 border-b border-line/70 bg-bg/85 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-        <Link href="/" aria-label="Anzeigenlupe">
+    <header className="sticky top-0 z-30 border-b border-line bg-surface/90 backdrop-blur">
+      <div className="mx-auto flex h-[4.25rem] max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+        <Link href="/" aria-label="Anzeigenlupe" className="shrink-0">
           <Logo />
         </Link>
         {!minimal && (
-          <nav className="hidden items-center gap-6 text-sm font-medium text-muted md:flex">
-            <Link href="/#so-gehts" className="hover:text-ink">{t("how")}</Link>
-            <Link href="/#pruefungen" className="hover:text-ink">{t("checks")}</Link>
-            <Link href="/#preise" className="hover:text-ink">{t("pricing")}</Link>
-            <Link href="/#fragen" className="hover:text-ink">{t("faq")}</Link>
+          <nav className="hidden items-center gap-1 lg:flex" aria-label={t("menu")}>
+            <NavLinks items={items} variant="bar" />
           </nav>
         )}
         <div className="flex items-center gap-2">
-          <Link href={user ? "/account" : "/login"} className="btn btn-ghost text-sm">
-            {user ? t("account") : t("login")}
-          </Link>
+          <span className="hidden sm:inline-flex">{account}</span>
           {!minimal && (
-            <span className="hidden lg:inline-flex">
-              <InstallButton />
-            </span>
+            <Link href="/check" className="btn btn-primary hidden whitespace-nowrap px-4 py-2 text-sm sm:inline-flex">
+              {t("tryFree")}
+            </Link>
           )}
+          {!minimal && (
+            <details className="group relative lg:hidden">
+              <summary className="btn btn-ghost list-none px-3 py-2" aria-label={t("menu")}>
+                <Menu className="size-5" aria-hidden />
+              </summary>
+              <nav className="card absolute right-0 top-12 w-64 p-2" aria-label={t("menu")}>
+                <NavLinks items={items} variant="menu" />
+                <div className="mt-2 grid gap-2 border-t border-line p-2 sm:hidden">
+                  {account}
+                  <Link href="/check" className="btn btn-primary text-sm">{t("tryFree")}</Link>
+                </div>
+              </nav>
+            </details>
+          )}
+          {minimal && <span className="sm:hidden">{account}</span>}
         </div>
       </div>
     </header>

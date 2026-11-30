@@ -1,7 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SiteFooter } from "@/components/site/footer";
 import { SiteHeader } from "@/components/site/header";
-import { TrafficLight } from "@/components/site/logo";
+import { LogoMark } from "@/components/site/logo";
 import { getCurrentUser } from "@/lib/auth/session";
 import { ConnectFlow } from "./connect-flow";
 
@@ -16,7 +16,7 @@ export default async function ConnectPage({ params }: { params: Promise<{ locale
     <>
       <SiteHeader minimal />
       <main className="mx-auto w-full max-w-md flex-1 px-4 py-16">
-        <TrafficLight active="go" />
+        <LogoMark className="size-12" />
         <h1 className="mt-4 mb-6 text-3xl font-extrabold tracking-tight">{t("title")}</h1>
         <ConnectFlow signedIn={user !== null} />
       </main>

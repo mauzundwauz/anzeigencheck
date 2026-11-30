@@ -21,7 +21,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
         <h1 className="text-3xl font-extrabold tracking-tight">{t("title")}</h1>
         <p className="!mt-1 text-sm">{t("updated")}</p>
         {sections.map((i) => (
-          <section key={i}>
+          <section key={i} id={`s${i}`} className="scroll-mt-24">
             <h2>{t(`s${i}t`)}</h2>
             <p>{t(`s${i}b`)}</p>
           </section>
