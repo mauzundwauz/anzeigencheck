@@ -3,6 +3,14 @@
  * never reaches server logs; the page links it to the signed-in account.
  */
 export function connectUrl(base: string, id: string, uiLanguage: string): string {
-  const locale = uiLanguage.toLowerCase().startsWith("de") ? "de" : "en";
-  return `${base}/${locale}/connect#device=${encodeURIComponent(id)}`;
+  return `${base}/${localeOf(uiLanguage)}/connect#device=${encodeURIComponent(id)}`;
+}
+
+/** Account page section where a single AI analysis (1,99 €) is bought; works for devices linked to the account. */
+export function creditUrl(base: string, uiLanguage: string): string {
+  return `${base}/${localeOf(uiLanguage)}/account#einzelanalyse`;
+}
+
+function localeOf(uiLanguage: string): "de" | "en" {
+  return uiLanguage.toLowerCase().startsWith("de") ? "de" : "en";
 }

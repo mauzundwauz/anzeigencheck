@@ -99,7 +99,7 @@
     "message": "Typische Geschichte: Die Person ist angeblich im Ausland und kann nur versenden."
   },
   "plan_pro": {
-    "message": "Pro: unbegrenzt prüfen (fair use)"
+    "message": "Pro: 150 Prüfungen und 30 KI-Analysen im Monat"
   },
   "connect_account": {
     "message": "Mit Konto verbinden oder Pro holen"
@@ -205,5 +205,26 @@
   },
   "links_error_unavailable": {
     "message": "Die Link-Prüfung ist gerade nicht verfügbar."
+  },
+  "remaining_month": {
+    "message": "Diesen Monat noch $1 von $2 Prüfungen."
+  },
+  "error_limit_reached_month": {
+    "message": "Dein Monatskontingent von $1 Prüfungen ist aufgebraucht. Am 1. gibt es ein neues."
+  },
+  "ai_error_limit_reached_month": {
+    "message": "Deine $1 KI-Analysen für diesen Monat sind aufgebraucht. Am 1. gibt es neue."
+  },
+  "ai_remaining_month": {
+    "message": "Diesen Monat noch $1 von $2 KI-Analysen."
+  },
+  "ai_remaining_credits": {
+    "message": "Noch $1 gekaufte Einzelanalysen."
+  },
+  "credit_buy": {
+    "message": "KI-Einzelanalyse für 1,99 € kaufen"
+  },
+  "credit_hint": {
+    "message": "Gilt für Geräte, die mit Deinem Konto verbunden sind."
   }
 }

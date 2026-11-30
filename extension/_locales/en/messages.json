@@ -99,7 +99,7 @@
     "message": "Typical story: the person is supposedly abroad and can only ship."
   },
   "plan_pro": {
-    "message": "Pro: unlimited checks (fair use)"
+    "message": "Pro: 150 checks and 30 AI analyses per month"
   },
   "connect_account": {
     "message": "Connect your account or get Pro"
@@ -205,5 +205,26 @@
   },
   "links_error_unavailable": {
     "message": "The link check is not available right now."
+  },
+  "remaining_month": {
+    "message": "$1 of $2 checks left this month."
+  },
+  "error_limit_reached_month": {
+    "message": "You have used your $1 checks for this month. New ones on the 1st."
+  },
+  "ai_error_limit_reached_month": {
+    "message": "You have used your $1 AI analyses for this month. New ones on the 1st."
+  },
+  "ai_remaining_month": {
+    "message": "$1 of $2 AI analyses left this month."
+  },
+  "ai_remaining_credits": {
+    "message": "$1 bought single analyses left."
+  },
+  "credit_buy": {
+    "message": "Buy a single AI analysis for €1.99"
+  },
+  "credit_hint": {
+    "message": "Works on devices linked to your account."
   }
 }
