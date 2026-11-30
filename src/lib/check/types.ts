@@ -50,7 +50,8 @@ export type FindingCode =
   | "phishing_link"
   | "new_seller_expensive"
   | "shipping_only_expensive"
-  | "foreign_seller_story";
+  | "foreign_seller_story"
+  | "courier_story";
 
 export type SearchHit = {
   title: string;

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { evaluateHeuristics } from "./heuristics";
-import { imageFindings, pickSearchPhrase, relevantImageHits, sharesPhrase, verifiedTextHits, withoutOwnListing } from "./matches";
+import { imageFindings, pickSearchPhrase, relevantImageHits, sharesPhrase, textFindings, verifiedTextHits, withoutOwnListing } from "./matches";
 import { runCheck } from "./run-check";
 import { scoreFindings } from "./scoring";
 import type { AdSnapshot } from "./types";
@@ -35,6 +35,12 @@ describe("heuristics", () => {
       ["foreign_seller_story", "friends_payment", "new_seller_expensive", "off_platform_contact", "shipping_only_expensive"].sort(),
     );
     expect(scoreFindings(evaluateHeuristics(ad, today)).level).toBe("high");
+  });
+
+  it("detects courier stories and game or gift card payments", () => {
+    expect(codes({ ...base, description: "Mein Kurier holt die Ware ab und bringt das Geld." })).toEqual(["courier_story"]);
+    expect(codes({ ...base, description: "Zahlung gern per Steam-Guthaben." })).toEqual(["off_platform_payment"]);
+    expect(codes({ ...base, description: "Versand mit DHL, Abholung in Köln möglich." })).toEqual([]);
   });
 
   it("flags external links but not kleinanzeigen links", () => {
@@ -88,6 +94,20 @@ describe("match verification", () => {
     ];
     expect(verifiedTextHits(hits, phrase).map((h) => h.title)).toEqual(["c"]);
     expect(verifiedTextHits(hits, null)).toEqual([]);
+  });
+
+  it("recognises shops behind Google redirect links by their source", () => {
+    const hits = [{ title: "x", url: "https://www.google.com/goto?url=CAES", source: "Amazon.de" }];
+    expect(imageFindings(hits).map((f) => f.code)).toEqual(["image_found_on_shop"]);
+    const rebuy = [{ title: "x", url: "https://www.google.com/goto?url=CAES", source: "Rebuy", snippet: phrase }];
+    expect(verifiedTextHits(rebuy, phrase)).toEqual([]);
+  });
+
+  it("commercial sellers reusing their own material weigh little", () => {
+    const hits = [{ title: "x", url: "https://www.example-shop.de/rad", source: "example-shop.de" }];
+    expect(imageFindings(hits, true)).toEqual([{ code: "image_found_elsewhere", weight: 5, params: { count: 1 } }]);
+    expect(textFindings(hits, true)[0].weight).toBe(5);
+    expect(textFindings(hits, false)[0].weight).toBe(25);
   });
 
   it("image hits skip Kleinanzeigen search pages but keep listings", () => {
