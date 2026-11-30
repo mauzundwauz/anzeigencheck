@@ -27,7 +27,7 @@ export function FaqBrowser({ categories, labels }: {
   return (
     <>
       <form
-        className="mt-6 flex max-w-[40rem] items-center gap-2 rounded-xl border border-line bg-white p-1.5 pl-4 shadow-sm"
+        className="mt-6 flex max-w-[40rem] items-center gap-2 rounded-xl border border-line bg-surface p-1.5 pl-4 shadow-sm"
         onSubmit={(e) => {
           e.preventDefault();
           setApplied(query);
@@ -54,7 +54,7 @@ export function FaqBrowser({ categories, labels }: {
           <button
             type="button"
             onClick={() => setActive(null)}
-            className={`rounded-lg px-3.5 py-2.5 text-left font-semibold ${active === null ? "bg-[#e3f6ea] text-[#0a6b30] shadow-[inset_3px_0_0_#0c9a3e]" : "text-ink/85 hover:bg-soft"}`}
+            className={`rounded-lg px-3.5 py-2.5 text-left font-semibold ${active === null ? "bg-tint text-tint-ink shadow-[inset_3px_0_0_#0c9a3e]" : "text-ink/85 hover:bg-soft"}`}
           >
             {labels.all}
           </button>
@@ -65,7 +65,7 @@ export function FaqBrowser({ categories, labels }: {
               key={id}
               type="button"
               onClick={() => setActive(id)}
-              className={`flex items-center gap-2.5 rounded-lg px-3.5 py-2.5 text-left font-semibold ${active === id ? "bg-[#e3f6ea] text-[#0a6b30] shadow-[inset_3px_0_0_#0c9a3e]" : "text-ink/85 hover:bg-soft"}`}
+              className={`flex items-center gap-2.5 rounded-lg px-3.5 py-2.5 text-left font-semibold ${active === id ? "bg-tint text-tint-ink shadow-[inset_3px_0_0_#0c9a3e]" : "text-ink/85 hover:bg-soft"}`}
             >
               <Icon className="size-[18px]" aria-hidden /> {label}
             </button>
@@ -75,7 +75,7 @@ export function FaqBrowser({ categories, labels }: {
         <div className="space-y-2">
           {items.length === 0 && <p className="rounded-lg border border-line p-4 text-ink/75">{labels.noResults}</p>}
           {items.map(({ q, a }, i) => (
-            <details key={q} open={i === 0} className="group rounded-lg border border-line bg-white px-4 py-2.5 shadow-[0_1px_2px_rgba(0,0,0,.04)]">
+            <details key={q} open={i === 0} className="group rounded-lg border border-line bg-surface px-4 py-2.5 shadow-[0_1px_2px_rgba(0,0,0,.04)]">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[14.5px] font-bold">
                 {q}
                 <ChevronDown className="size-4 shrink-0 transition group-open:rotate-180" aria-hidden />

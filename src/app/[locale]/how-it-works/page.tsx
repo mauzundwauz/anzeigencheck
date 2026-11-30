@@ -4,6 +4,7 @@ import { ChevronRight, MousePointer2, Puzzle, Settings } from "lucide-react";
 import { SiteFooter } from "@/components/site/footer";
 import { SiteHeader } from "@/components/site/header";
 import { Sparks, Swoosh } from "@/components/site/illustrations";
+import { PlatformLogos } from "@/components/site/platform-logos";
 import { CheckDot, CheckTiles, CtaBanner, Section } from "@/components/site/sections";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -15,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 /** Step 1 art: a browser bar with the extension icon being clicked (no link pasting). */
 function InstallArt({ label }: { label: string }) {
   return (
-    <div className="relative mx-auto flex w-full max-w-[17rem] items-center gap-3 rounded-2xl border border-line bg-white px-4 py-3.5 shadow-[0_10px_24px_-10px_rgba(1,45,43,.25)]" aria-hidden>
+    <div className="relative mx-auto flex w-full max-w-[17rem] items-center gap-3 rounded-2xl border border-line bg-surface px-4 py-3.5 shadow-[0_10px_24px_-10px_rgba(1,45,43,.25)]" aria-hidden>
       <Puzzle className="size-5 text-brand" />
       <span className="flex-1 truncate text-[12.5px] text-ink/80">{label}</span>
       <span className="grid size-8 place-items-center rounded-lg bg-gradient-to-b from-[#13a947] to-[#038129] text-white"><Puzzle className="size-4" /></span>
@@ -29,10 +30,11 @@ export default async function HowItWorksPage({ params }: { params: Promise<{ loc
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("howPage");
+  const tp = await getTranslations("platformBar");
   const steps = [
     { n: 1, title: t("s1t"), body: t("s1b"), art: <InstallArt label={t("s1art")} /> },
-    { n: 2, title: t("s2t"), body: t("s2b"), art: <Image src="/design/step-analyse.webp" alt="" width={460} height={250} className="mx-auto w-52" /> },
-    { n: 3, title: t("s3t"), body: t("s3b"), art: <Image src="/design/step-result.webp" alt="" width={510} height={254} className="mx-auto w-56" /> },
+    { n: 2, title: t("s2t"), body: t("s2b"), art: <Image src="/design/step-analyse.webp" alt="" width={460} height={250} className="art mx-auto w-52" /> },
+    { n: 3, title: t("s3t"), body: t("s3b"), art: <Image src="/design/step-result.webp" alt="" width={510} height={254} className="art mx-auto w-56" /> },
   ];
 
   return (
@@ -75,7 +77,7 @@ export default async function HowItWorksPage({ params }: { params: Promise<{ loc
           <p className="mx-auto mt-3 max-w-2xl text-[15.5px] leading-snug text-ink/80">{t("stepsLead")}</p>
           <ol className="mt-9 grid gap-8 text-left md:grid-cols-3 md:gap-10">
             {steps.map(({ n, title, body, art }) => (
-              <li key={n} className="card relative flex flex-col rounded-2xl bg-[linear-gradient(180deg,#ffffff_0%,#effaf3_100%)] px-6 pb-8 pt-6">
+              <li key={n} className="card relative flex flex-col rounded-2xl bg-[linear-gradient(180deg,var(--surface)_0%,var(--band-b)_100%)] px-6 pb-8 pt-6">
                 <div className="flex items-center gap-3">
                   <span className="grid size-9 shrink-0 place-items-center rounded-full bg-gradient-to-b from-[#13a947] to-[#038129] font-display text-[16.5px] font-bold text-white">{n}</span>
                   <h3 className="font-display text-[17px] font-bold">{title}</h3>
@@ -93,18 +95,15 @@ export default async function HowItWorksPage({ params }: { params: Promise<{ loc
         </Section>
 
         <section className="mx-auto max-w-[1024px] px-4 sm:px-9">
-          <div className="grid items-center gap-6 rounded-2xl bg-[linear-gradient(90deg,#e6f7ec_0%,#f1fbf5_100%)] px-6 py-6 md:grid-cols-[1fr_2fr]">
+          <div className="grid items-center gap-6 rounded-2xl bg-[linear-gradient(90deg,var(--band-a)_0%,var(--band-b)_100%)] px-6 py-6 md:grid-cols-[1fr_2fr]">
             <div>
               <h2 className="font-display text-[21.5px] font-extrabold leading-tight tracking-[-0.02em]">{t("platformsTitle")}</h2>
               <p className="mt-1.5 text-[14px] leading-snug text-ink/80">{t("platformsLead")}</p>
             </div>
-            <ul className="flex flex-wrap gap-2.5 md:justify-end">
-              {["Kleinanzeigen", "willhaben", "markt.de", "Vinted"].map((name) => (
-                <li key={name} className="flex items-center gap-2 whitespace-nowrap rounded-xl border border-line bg-white px-3.5 py-3 font-display font-bold shadow-sm">
-                  <span className="size-2.5 rounded-full bg-go" aria-hidden /> {name}
-                </li>
-              ))}
-            </ul>
+            <div>
+              <PlatformLogos className="md:justify-end" />
+              <p className="mt-3 text-[12px] leading-snug text-muted md:text-right">{tp("note")}</p>
+            </div>
           </div>
         </section>
 

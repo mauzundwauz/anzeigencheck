@@ -6,6 +6,7 @@ import { ListChecks, Lock, Puzzle, Search, ShieldAlert, ShieldCheck, ShieldQuest
 import { evaluateChat, MAX_CHAT_CHARS, type ChatResult } from "@/lib/check/chat";
 import { RiskGauge } from "@/components/site/illustrations";
 import { PENDING_TEXT_KEY } from "@/components/site/hero-text-form";
+import { PlatformLogos } from "@/components/site/platform-logos";
 
 type Tab = "text" | "extension";
 
@@ -45,8 +46,8 @@ export function TextCheck({ installButton }: { installButton: ReactNode }) {
 
   const verdict = result
     ? {
-        high: { icon: ShieldAlert, box: "bg-[#fde8e8] text-[#d61f1f]", title: t("high") },
-        medium: { icon: ShieldQuestion, box: "bg-[#fff3d6] text-[#9a6a00]", title: t("medium") },
+        high: { icon: ShieldAlert, box: "bg-danger-bg text-danger-ink", title: t("high") },
+        medium: { icon: ShieldQuestion, box: "bg-warn-bg text-warn-ink", title: t("medium") },
         low: { icon: ShieldCheck, box: "bg-soft text-brand", title: t("low") },
       }[result.level]
     : null;
@@ -79,7 +80,7 @@ export function TextCheck({ installButton }: { installButton: ReactNode }) {
           <div className="flex flex-col gap-3 md:flex-row md:items-stretch">
             <label htmlFor="ad-text" className="sr-only">{t("label")}</label>
             <div className="relative flex-1">
-              <ListChecks className="pointer-events-none absolute left-4 top-4 size-5 text-[#7a8981]" aria-hidden />
+              <ListChecks className="pointer-events-none absolute left-4 top-4 size-5 text-muted" aria-hidden />
               <textarea
                 id="ad-text"
                 rows={2}
@@ -109,7 +110,7 @@ export function TextCheck({ installButton }: { installButton: ReactNode }) {
                   <ul className="mt-2 divide-y divide-line">
                     {result.findings.map((x) => (
                       <li key={x.code} className="flex gap-2.5 py-2 text-[13px] leading-snug">
-                        <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-[#fde8e8] text-[10px] font-bold text-[#e02424]">!</span>
+                        <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-danger-bg text-[10px] font-bold text-danger-ink">!</span>
                         {f(x.code)}
                       </li>
                     ))}
@@ -138,9 +139,7 @@ export function TextCheck({ installButton }: { installButton: ReactNode }) {
 
       <div className="mt-4 flex flex-wrap items-center gap-2.5 text-[14px]">
         <span className="mr-1 text-ink/80">{t("platforms")}</span>
-        {["Kleinanzeigen", "willhaben", "markt.de", "Vinted"].map((name) => (
-          <span key={name} className="rounded-lg border border-line bg-white px-3 py-1.5 font-bold shadow-sm">{name}</span>
-        ))}
+        <PlatformLogos size="sm" />
         <span className="ml-auto flex items-center gap-1.5 text-ink/80"><Lock className="size-4" aria-hidden /> {t("local")}</span>
       </div>
     </div>

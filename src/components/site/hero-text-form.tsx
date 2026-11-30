@@ -33,7 +33,7 @@ export function HeroTextForm() {
       <label htmlFor="hero-text" className="sr-only">{t("inputLabel")}</label>
       <input
         id="hero-text"
-        className="min-w-0 flex-1 bg-transparent py-2 text-[13px] text-ink placeholder:text-[#6b7a72] focus:outline-none"
+        className="min-w-0 flex-1 bg-transparent py-2 text-[13px] text-[#0d1b14] placeholder:text-[#6b7a72] focus:outline-none"
         placeholder={t("inputPlaceholder")}
         value={text}
         onChange={(e) => setText(e.target.value)}

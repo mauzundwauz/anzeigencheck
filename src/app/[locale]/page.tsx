@@ -7,6 +7,7 @@ import { SiteFooter } from "@/components/site/footer";
 import { SiteHeader } from "@/components/site/header";
 import { HeroTextForm } from "@/components/site/hero-text-form";
 import { InstallButton } from "@/components/site/install-button";
+import { PlatformLogos } from "@/components/site/platform-logos";
 import { CheckDot, Section } from "@/components/site/sections";
 import { Swoosh } from "@/components/site/illustrations";
 
@@ -76,6 +77,15 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           </div>
         </section>
 
+        {/* Unterstützte Plattformen: nur Nennung, keine Partnerschaft */}
+        <section className="mx-auto max-w-[1024px] px-4 pt-6 sm:px-6" aria-label={t("platformBar.title")}>
+          <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center sm:gap-5">
+            <p className="font-display text-[14px] font-bold text-muted">{t("platformBar.title")}</p>
+            <PlatformLogos size="sm" className="justify-center" />
+          </div>
+          <p className="mt-2 text-center text-[11.5px] leading-snug text-muted">{t("platformBar.note")}</p>
+        </section>
+
         {/* So hilft dir Anzeigenlupe */}
         <Section className="pt-6 text-center">
           <h2 className="font-display text-[24.5px] font-extrabold tracking-[-0.02em] sm:text-[31px]">
@@ -85,7 +95,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <div className="mt-5 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
             {helps.map(({ icon: Icon, title, body }) => (
               <div key={title} className="card rounded-xl px-2 pb-4 pt-3">
-                <span className="mx-auto grid size-16 place-items-center rounded-full bg-[radial-gradient(circle,#e3f8ea_0%,#f4fcf7_60%,transparent_72%)] text-brand">
+                <span className="mx-auto grid size-16 place-items-center rounded-full bg-[radial-gradient(circle,var(--band-a)_0%,var(--band-b)_60%,transparent_72%)] text-brand">
                   <Icon className="size-10" strokeWidth={1.6} aria-hidden />
                 </span>
                 <h3 className="mt-1 font-display text-[16.5px] font-bold leading-tight">{title}</h3>
@@ -97,7 +107,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
         {/* 3 Schritte */}
         <section id="so-gehts" className="mx-auto max-w-[1040px] scroll-mt-24 px-4 sm:px-2">
-          <div className="grid items-center gap-4 rounded-2xl bg-[linear-gradient(90deg,#e3f6ea_0%,#eef9f2_100%)] px-5 py-4 lg:grid-cols-[1.15fr_2.6fr]">
+          <div className="grid items-center gap-4 rounded-2xl bg-[linear-gradient(90deg,var(--band-a)_0%,var(--band-b)_100%)] px-5 py-4 lg:grid-cols-[1.15fr_2.6fr]">
             <h2 className="font-display text-[19.5px] font-extrabold leading-[1.15] tracking-[-0.02em] sm:text-[21px]">{t("how.title")}</h2>
             <ol className="grid gap-6 md:grid-cols-3">
               {steps.map(({ icon: Icon, title, body }, i) => (
@@ -118,7 +128,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         {/* Beispielergebnis */}
         <Section className="grid items-center gap-6 lg:grid-cols-[0.72fr_1.9fr]">
           <div>
-            <span className="rounded-lg bg-[#d9f3e2] px-3 py-1 font-display text-[12.5px] font-bold text-[#0a6b30]">{t("example.badge")}</span>
+            <span className="rounded-lg bg-tint px-3 py-1 font-display text-[12.5px] font-bold text-tint-ink">{t("example.badge")}</span>
             <h2 className="mt-3 font-display text-[23px] font-extrabold leading-[1.12] tracking-[-0.02em]">{t("example.title")}</h2>
             <p className="mt-4 text-[14.5px] leading-snug text-ink/75">{t("example.lead")}</p>
           </div>
@@ -182,7 +192,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             <h2 className="font-display text-[21.5px] font-extrabold tracking-[-0.02em]">{t("faq.title")}</h2>
             <div className="mt-3 space-y-1.5">
               {faq.map(({ q, a }) => (
-                <details key={q} className="group rounded-lg border border-line bg-white px-4 py-2 shadow-[0_1px_2px_rgba(0,0,0,.04)]">
+                <details key={q} className="group rounded-lg border border-line bg-surface px-4 py-2 shadow-[0_1px_2px_rgba(0,0,0,.04)]">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[14px] font-bold">
                     {q}
                     <ChevronDown className="size-4 shrink-0 transition group-open:rotate-180" aria-hidden />
@@ -195,8 +205,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               {t("faq.more")} <ChevronRight className="size-4" aria-hidden />
             </Link>
           </div>
-          <div className="relative overflow-hidden rounded-2xl bg-[linear-gradient(120deg,#e6f7ec_0%,#d2f0de_100%)] p-7 lg:mt-10">
-            <Image src="/design/contact-chat.webp" alt="" width={214} height={190} className="absolute right-5 top-6 w-24 sm:w-28" />
+          <div className="relative overflow-hidden rounded-2xl bg-[linear-gradient(120deg,var(--band-a)_0%,var(--band-b)_100%)] p-7 lg:mt-10">
+            <Image src="/design/contact-chat.webp" alt="" width={214} height={190} className="art absolute right-5 top-6 w-24 sm:w-28" />
             <h2 className="max-w-[70%] font-display text-[21.5px] font-extrabold leading-[1.15] tracking-[-0.02em] sm:text-[23px]">{t("contact.title")}</h2>
             <p className="mt-3 max-w-[80%] text-[14px] leading-snug text-ink/85">{t("contact.lead")}</p>
             <Link href="/contact" className="btn btn-primary mt-5 rounded-xl px-6 font-display">

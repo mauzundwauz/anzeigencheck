@@ -17,7 +17,8 @@
     "menu": "Menü",
     "help": "Hilfe",
     "about": "Über uns",
-    "contact": "Kontakt"
+    "contact": "Kontakt",
+    "themeToggle": "Hell oder dunkel umschalten"
   },
   "hero": {
     "eyebrow": "Dein Betrugsschutz im Online-Handel",
@@ -583,5 +584,9 @@
     "messagePlaceholder": "Schreib uns dein Anliegen …",
     "send": "Nachricht senden",
     "mailHint": "Der Knopf öffnet dein E-Mail-Programm mit der fertigen Nachricht. Wir speichern über dieses Formular nichts."
+  },
+  "platformBar": {
+    "title": "Funktioniert auf",
+    "note": "Marken und Logos gehören den jeweiligen Inhabern. Anzeigenlupe ist unabhängig und gehört zu keiner dieser Plattformen."
   }
 }

@@ -64,7 +64,7 @@ export async function CtaBanner() {
   return (
     <section className="mx-auto max-w-[1024px] px-4 py-10 sm:px-9">
       <div className="bg-hero-glow relative flex flex-col items-center gap-6 overflow-hidden rounded-2xl px-6 py-7 text-center md:flex-row md:gap-8 md:px-10 md:text-left">
-        <Image src="/design/cta-shield.webp" alt="" width={340} height={270} className="w-40 shrink-0 [mask-image:radial-gradient(closest-side,#000_70%,transparent)]" />
+        <Image src="/design/cta-shield.webp" alt="" width={340} height={270} className="art w-40 shrink-0 [mask-image:radial-gradient(closest-side,#000_70%,transparent)]" />
         <h2 className="flex-1 font-display text-[26px] font-extrabold leading-[1.1] tracking-[-0.02em] text-white sm:text-[30px] md:border-l md:border-white/25 md:pl-10">
           {t("titleBefore")}{" "}
           <span className="relative inline-block whitespace-nowrap text-accent">
