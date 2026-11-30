@@ -123,7 +123,7 @@
     "message": "We found no typical scam tricks in the marked chat. Stay careful anyway: do not open links and never share codes or card details."
   },
   "chat_local": {
-    "message": "Checked right in your browser. The chat is only sent if you start the AI analysis, and then without names, numbers and addresses."
+    "message": "Checked right in your browser. Only what you start is sent: links without parameters to the link check, the chat without names, numbers and addresses to the AI analysis."
   },
   "close": {
     "message": "Close"
@@ -172,5 +172,35 @@
   },
   "ai_error_unavailable": {
     "message": "The AI analysis is unavailable right now. Please try again later."
+  },
+  "finding_dangerous_link": {
+    "message": "Google Safe Browsing lists the link to $1 as dangerous (phishing or malware). Do not open it or enter anything there."
+  },
+  "provider_links_missing": {
+    "message": "The link check was not reachable just now."
+  },
+  "links_button": {
+    "message": "Check $1 link(s) with Google Safe Browsing"
+  },
+  "links_running": {
+    "message": "Checking links …"
+  },
+  "links_title": {
+    "message": "Link check"
+  },
+  "links_none": {
+    "message": "Google does not list any of the $1 links as dangerous. That does not make them safe: new scam sites are often not known yet."
+  },
+  "links_error_limit_reached": {
+    "message": "All $1 link checks for today are used up."
+  },
+  "links_error_invalid_request": {
+    "message": "We cannot check these links."
+  },
+  "links_error_network": {
+    "message": "No connection. Please try again in a moment."
+  },
+  "links_error_unavailable": {
+    "message": "The link check is not available right now."
   }
 }

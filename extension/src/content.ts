@@ -3,7 +3,17 @@ import type { AnalyzeResult } from "../../src/lib/ai/schema";
 import { evaluateChat } from "../../src/lib/check/chat";
 import { redactPII } from "../../src/lib/check/redact";
 import type { AdSnapshot } from "../../src/lib/check/types";
-import type { AnalyzeMessage, AnalyzeReply, ChatMessage, CheckMessage, CheckReply, ConnectMessage } from "./background";
+import { extractLinks, linkFindings } from "../../src/lib/check/webrisk";
+import type {
+  AnalyzeMessage,
+  AnalyzeReply,
+  ChatMessage,
+  CheckMessage,
+  CheckReply,
+  ConnectMessage,
+  LinksMessage,
+  LinksReply,
+} from "./background";
 import { extractAd } from "./extract";
 
 /**
@@ -165,6 +175,39 @@ function aiButton(request: () => AnalyzeMessage["request"]): HTMLElement {
   return wrap;
 }
 
+/**
+ * Chat links are only sent when the user asks for it, and only as
+ * scheme://host/path (query strings can carry tokens or names).
+ */
+function linkButton(urls: string[]): HTMLElement {
+  const wrap = el("div");
+  const button = el("button", "link", t("links_button", [String(urls.length)]));
+  button.type = "button";
+  const box = el("div");
+  wrap.append(button, box);
+  button.addEventListener("click", async () => {
+    button.disabled = true;
+    box.replaceChildren(el("p", "muted", t("links_running")));
+    const reply = (await chrome.runtime.sendMessage({ type: "links", urls } satisfies LinksMessage)) as LinksReply;
+    button.disabled = false;
+    if (!reply.ok) {
+      box.replaceChildren(el("p", undefined, t(`links_error_${reply.error}`, reply.limit ? [String(reply.limit)] : undefined)));
+      return;
+    }
+    button.hidden = true;
+    box.replaceChildren(el("h4", undefined, t("links_title")));
+    const findings = linkFindings({ status: "ok", dangerous: reply.dangerous });
+    if (findings.length === 0) {
+      box.append(el("p", undefined, t("links_none", [String(reply.checked)])));
+      return;
+    }
+    const ul = el("ul");
+    for (const v of reply.dangerous) ul.append(el("li", undefined, t("finding_dangerous_link", [v.host])));
+    box.append(ul);
+  });
+  return wrap;
+}
+
 function renderResult(panel: HTMLElement, r: CheckResult, ad: AdSnapshot) {
   panel.replaceChildren();
   renderLevel(panel, r, "no_findings");
@@ -177,6 +220,7 @@ function renderResult(panel: HTMLElement, r: CheckResult, ad: AdSnapshot) {
   const notes: string[] = [];
   if (r.providers.reverseImage !== "ok") notes.push(t("provider_image_missing"));
   if (r.providers.textMatch !== "ok") notes.push(t("provider_text_missing"));
+  if (r.providers.linkCheck === "error") notes.push(t("provider_links_missing"));
   const pro = r.usage.plan === "pro";
   if (!pro) notes.push(t("remaining", [String(r.usage.remaining), String(r.usage.limit)]));
   notes.push(t("disclaimer"));
@@ -262,6 +306,8 @@ function showChatResult(text: string) {
   }
   const result = evaluateChat(text);
   renderLevel(panel, result, "chat_no_findings");
+  const links = extractLinks(text);
+  if (links.length > 0) panel.append(linkButton(links));
   panel.append(el("div", "muted", t("chat_local")), el("div", "muted", t("disclaimer")));
   panel.append(aiButton(() => chatRequest(text, result.findings)));
 }

@@ -45,3 +45,9 @@ export const checkRequestSchema = z.object({
 });
 
 export type CheckRequest = z.infer<typeof checkRequestSchema>;
+
+/** Chat link check: only normalised links (scheme, host, path) are accepted. */
+export const linksRequestSchema = z.object({
+  deviceId: z.string().uuid(),
+  urls: z.array(z.string().max(2048)).min(1).max(5),
+});

@@ -55,7 +55,8 @@ export type FindingCode =
   | "fake_payment_confirmation"
   | "sensitive_data_request"
   | "identity_request"
-  | "overpayment";
+  | "overpayment"
+  | "dangerous_link";
 
 export type SearchHit = {
   title: string;
@@ -77,6 +78,8 @@ export type CheckResult = {
   providers: {
     reverseImage: ProviderStatus;
     textMatch: ProviderStatus;
+    /** Google Web Risk for links in the description; absent on older API versions. */
+    linkCheck?: ProviderStatus;
   };
   usage: {
     remaining: number;

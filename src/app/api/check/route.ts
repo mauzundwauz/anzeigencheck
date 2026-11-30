@@ -37,7 +37,10 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "limit_reached", limit: usage.limit, plan }, { status: 429 });
   }
 
-  const result = await runCheck(parsed.data.ad, { serpApiKey: process.env.SERPAPI_API_KEY });
+  const result = await runCheck(parsed.data.ad, {
+    serpApiKey: process.env.SERPAPI_API_KEY,
+    webRiskApiKey: process.env.WEB_RISK_API_KEY,
+  });
   const response: CheckResult = { ...result, usage: { remaining: usage.remaining, limit: usage.limit, plan } };
   return NextResponse.json(response, { headers: { "Cache-Control": "no-store" } });
 }
