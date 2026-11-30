@@ -1,11 +1,79 @@
 @import "tailwindcss";
+@import "@fontsource-variable/figtree";
 
+/* Design tokens: calm, trustworthy, traffic-light accents. */
 :root {
-  --bg: #f7f7f5;
-  --fg: #1d1d1b;
-  --accent: #0f7b4a;
+  --bg: #f6f7f3;
+  --surface: #ffffff;
+  --soft: #eef2ec;
+  --ink: #13201a;
+  --muted: #5a6760;
+  --line: #e1e6df;
+  --brand: #0f7b4a;
+  --brand-hover: #0c6a3f;
+  --brand-ink: #ffffff;
+  --go: #2e9e5b;
+  --wait: #e0a100;
+  --stop: #d23c2c;
+  --hero: #0f2a1e;
+  --hero-ink: #eaf3ee;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #141413; --fg: #ececea; --accent: #3fbf7f; }
+  :root {
+    --bg: #0f1513;
+    --surface: #161e1b;
+    --soft: #1b2622;
+    --ink: #e8eeea;
+    --muted: #9aa8a0;
+    --line: #26332e;
+    --brand: #3fbf7f;
+    --brand-hover: #5ccf93;
+    --brand-ink: #08140e;
+    --hero: #0a1d15;
+    --hero-ink: #eaf3ee;
+  }
 }
-body { background: var(--bg); color: var(--fg); }
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-soft: var(--soft);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-ink: var(--brand-ink);
+  --color-go: var(--go);
+  --color-wait: var(--wait);
+  --color-stop: var(--stop);
+  --color-hero: var(--hero);
+  --color-hero-ink: var(--hero-ink);
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+html, body { overflow-x: clip; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); }
+::selection { background: color-mix(in srgb, var(--brand) 25%, transparent); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  border-radius: .75rem; padding: .75rem 1.15rem; font-weight: 600; line-height: 1.2;
+  transition: background-color .15s, border-color .15s, transform .15s;
+}
+.btn:focus-visible { outline: 3px solid color-mix(in srgb, var(--brand) 45%, transparent); outline-offset: 2px; }
+.btn-primary { background: var(--brand); color: var(--brand-ink); }
+.btn-primary:hover { background: var(--brand-hover); }
+.btn-ghost { border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+.btn-ghost:hover { border-color: var(--muted); }
+.btn[aria-disabled="true"] { opacity: .65; pointer-events: none; }
+
+.field {
+  width: 100%; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  border-radius: .75rem; padding: .75rem .9rem;
+}
+.field:focus { outline: 3px solid color-mix(in srgb, var(--brand) 35%, transparent); border-color: var(--brand); }
+
+.prose-legal h2 { font-weight: 700; font-size: 1.125rem; margin-top: 2rem; }
+.prose-legal p { margin-top: .5rem; color: var(--muted); line-height: 1.7; }

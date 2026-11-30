@@ -1,6 +1,6 @@
 import "server-only";
 import { createHmac } from "node:crypto";
-import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { serviceClient } from "@/lib/supabase/service";
 
 /**
  * Daily check limit per device (free tier). The device id is a random UUID
@@ -9,22 +9,47 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
  * Without Supabase configuration (local dev) an in-memory counter is used.
  */
 
+export type Plan = "free" | "pro";
 export type UsageDecision = { allowed: boolean; used: number; remaining: number; limit: number };
 
 export const FREE_CHECKS_PER_DAY = Number(process.env.FREE_CHECKS_PER_DAY ?? 3);
+/** Pro is "unlimited" for people; this fair-use cap only stops abuse of the paid search API. */
+export const PRO_CHECKS_PER_DAY = Number(process.env.PRO_CHECKS_PER_DAY ?? 100);
+
+export function limitFor(plan: Plan): number {
+  return plan === "pro" ? PRO_CHECKS_PER_DAY : FREE_CHECKS_PER_DAY;
+}
+
+function usageSecret(): string | null {
+  return process.env.USAGE_HASH_SECRET || null;
+}
+
+/** HMAC of the device id as stored in the database, or null without configuration. */
+export function deviceHash(deviceId: string): string | null {
+  const secret = usageSecret();
+  return secret ? hashDeviceId(deviceId, secret) : null;
+}
+
+/**
+ * Plan of a device (0002: linked to an account with an active subscription).
+ * Without database configuration every device is free.
+ */
+export async function devicePlan(deviceId: string): Promise<Plan> {
+  const db = serviceClient();
+  const hash = deviceHash(deviceId);
+  if (!db || !hash) {
+    if (process.env.NODE_ENV === "production") throw new Error("usage limit not configured");
+    return "free";
+  }
+  const { data, error } = await db.rpc("anzeigencheck_device_plan", { p_device_hash: hash });
+  if (error) throw new Error(`anzeigencheck_device_plan: ${error.message}`);
+  return data === "pro" ? "pro" : "free";
+}
 
 export function hashDeviceId(deviceId: string, secret: string): string {
   return createHmac("sha256", secret).update(deviceId).digest("hex");
 }
 
-let client: SupabaseClient | null = null;
-function serviceClient(): SupabaseClient | null {
-  const url = process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !key) return null;
-  client ??= createClient(url, key, { auth: { persistSession: false } });
-  return client;
-}
 
 const memory = new Map<string, number>();
 export function consumeInMemory(hash: string, limit: number, day = new Date().toISOString().slice(0, 10)): UsageDecision {
@@ -36,7 +61,7 @@ export function consumeInMemory(hash: string, limit: number, day = new Date().to
 }
 
 export async function consumeCheck(deviceId: string, limit = FREE_CHECKS_PER_DAY): Promise<UsageDecision> {
-  const secret = process.env.USAGE_HASH_SECRET;
+  const secret = usageSecret();
   const db = serviceClient();
   if (!db || !secret) {
     if (process.env.NODE_ENV === "production") throw new Error("usage limit not configured");

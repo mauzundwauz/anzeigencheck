@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { runCheck } from "@/lib/check/run-check";
 import { checkRequestSchema } from "@/lib/check/schema";
 import type { CheckResult } from "@/lib/check/types";
-import { consumeCheck } from "@/lib/usage/limit";
+import { consumeCheck, devicePlan, limitFor, type Plan } from "@/lib/usage/limit";
 
 export const runtime = "nodejs";
 export const maxDuration = 30;
@@ -26,16 +26,18 @@ export async function POST(req: Request) {
   }
 
   let usage;
+  let plan: Plan;
   try {
-    usage = await consumeCheck(parsed.data.deviceId);
+    plan = await devicePlan(parsed.data.deviceId);
+    usage = await consumeCheck(parsed.data.deviceId, limitFor(plan));
   } catch {
     return NextResponse.json({ error: "unavailable" }, { status: 503 });
   }
   if (!usage.allowed) {
-    return NextResponse.json({ error: "limit_reached", limit: usage.limit }, { status: 429 });
+    return NextResponse.json({ error: "limit_reached", limit: usage.limit, plan }, { status: 429 });
   }
 
   const result = await runCheck(parsed.data.ad, { serpApiKey: process.env.SERPAPI_API_KEY });
-  const response: CheckResult = { ...result, usage: { remaining: usage.remaining, limit: usage.limit } };
+  const response: CheckResult = { ...result, usage: { remaining: usage.remaining, limit: usage.limit, plan } };
   return NextResponse.json(response, { headers: { "Cache-Control": "no-store" } });
 }
