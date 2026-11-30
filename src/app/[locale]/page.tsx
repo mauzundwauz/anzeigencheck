@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { BadgeCheck, Check, ChevronDown, ChevronRight, Layers, Lightbulb, Lock, Mail, Puzzle, Scale, Search, ShieldCheck, ShieldHalf, EyeOff, Zap } from "lucide-react";
+import { BadgeCheck, Check, ChevronDown, ChevronRight, Layers, Lightbulb, Lock, Mail, Puzzle, Scale, Search, ShieldCheck, ShieldHalf, Sparkles, EyeOff, Zap } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { ExampleResult } from "@/components/site/example-result";
 import { SiteFooter } from "@/components/site/footer";
@@ -182,6 +182,13 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               </ul>
               <Link href="/account" className="btn btn-primary mt-5 self-start">{t("pricing.proCta")}</Link>
             </div>
+          </div>
+          <div className="card mx-auto mt-5 flex max-w-3xl flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h3 className="flex items-center gap-2 font-display text-[16.5px] font-bold"><Sparkles className="size-5 text-brand" aria-hidden /> {t("pricing.singleTitle")}</h3>
+              <p className="mt-1 text-[14.5px] leading-snug text-ink/75">{t("pricing.singleBody")}</p>
+            </div>
+            <Link href="/account#einzelanalyse" className="btn btn-ghost shrink-0 self-start sm:self-center">{t("pricing.singleCta")}</Link>
           </div>
           <p className="mx-auto mt-6 max-w-3xl text-center text-sm text-ink/75">{t("pricing.note")}</p>
         </Section>

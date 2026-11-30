@@ -25,7 +25,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Admin · Anzeigenlupe", robots: { index: false, follow: false } };
 
 /** Monthly price of Pro in euros, for the revenue estimate. */
-const PRO_PRICE_EUR = 3.99;
+const PRO_PRICE_EUR = 4.99;
 const DAYS = 30;
 const NOTICES = ["gifted", "revoked", "invalid", "past", "error"] as const;
 
