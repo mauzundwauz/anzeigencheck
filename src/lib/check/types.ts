@@ -67,6 +67,8 @@ export type SearchHit = {
   source: string;
   /** Text excerpt from the search engine; only used server-side to verify a text match. */
   snippet?: string;
+  /** Lens thumbnail of the hit; only used server-side to compare it with the listing photo. */
+  thumbnail?: string;
 };
 
 export type ProviderStatus = "ok" | "skipped" | "error";

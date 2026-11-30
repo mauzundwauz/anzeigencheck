@@ -7,6 +7,7 @@ import {
   verifiedTextHits,
   withoutOwnListing,
 } from "./matches";
+import { samePhotoHits } from "./photo-compare";
 import { exactTextSearch, reverseImageSearch } from "./providers";
 import { scoreFindings, sortFindings } from "./scoring";
 import type { AdSnapshot, CheckResult, SearchHit } from "./types";
@@ -24,7 +25,7 @@ export type CheckDeps = {
  * fail independently; the result then says which ones were missing.
  * The snapshot only lives for this call — nothing is persisted.
  */
-/** Snippets are third-party text and only needed for verification; they are not sent back. */
+/** Snippets and thumbnails are third-party data and only needed for verification; they are not sent back. */
 const publicHit = ({ title, url, source }: SearchHit): SearchHit => ({ title, url, source });
 
 export async function runCheck(ad: AdSnapshot, deps: CheckDeps): Promise<Omit<CheckResult, "usage">> {
@@ -37,7 +38,8 @@ export async function runCheck(ad: AdSnapshot, deps: CheckDeps): Promise<Omit<Ch
     checkLinks(extractLinks(`${ad.title}\n${ad.description}`), deps.webRiskApiKey, fetchImpl),
   ]);
 
-  const imageMatches = withoutOwnListing(relevantImageHits(image.hits), ad.url, ad.adId).map(publicHit);
+  const candidates = withoutOwnListing(relevantImageHits(image.hits), ad.url, ad.adId);
+  const imageMatches = (await samePhotoHits(ad.imageUrls[0], candidates, fetchImpl)).map(publicHit);
   const textMatches = withoutOwnListing(verifiedTextHits(text.hits, phrase), ad.url, ad.adId).map(publicHit);
 
   const findings = sortFindings([
