@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "__MSG_ext_name__",
   "description": "__MSG_ext_description__",
-  "version": "0.6.1",
+  "version": "0.7.0",
   "default_locale": "de",
   "permissions": [
     "storage",
@@ -21,11 +21,24 @@
         "https://www.willhaben.at/*",
         "https://www.markt.de/*",
         "https://www.vinted.de/*",
-        "https://www.vinted.at/*"
+        "https://www.vinted.at/*",
+        "https://www.ebay.de/*",
+        "https://www.ebay.at/*"
       ],
       "js": [
         "content.js"
       ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://itm.ebaydesc.com/*",
+        "https://vi.vipr.ebaydesc.com/*"
+      ],
+      "js": [
+        "ebay-desc.js"
+      ],
+      "all_frames": true,
       "run_at": "document_idle"
     }
   ],

@@ -3,7 +3,7 @@
     "message": "{{PRODUCT_NAME}} – scam check for classified ads"
   },
   "ext_description": {
-    "message": "Checks listings on Kleinanzeigen, willhaben, markt.de and Vinted in one click: image search, text match, scam patterns."
+    "message": "Checks listings on Kleinanzeigen, willhaben, markt.de, Vinted and eBay in one click: image search, text match, scam patterns."
   },
   "button_check": {
     "message": "Check listing for scams"
@@ -238,5 +238,26 @@
   },
   "finding_pickup_cash_only": {
     "message": "Pickup with cash only: a prepayment scam is hardly possible. Inspect the item before you pay."
+  },
+  "finding_payment_outside_platform": {
+    "message": "The listing asks for payment or contact outside eBay (e.g. bank transfer, PayPal directly, e-mail before buying). eBay buyer protection does not cover that."
+  },
+  "finding_account_takeover_signs": {
+    "message": "The account has $1 ratings, but this listing does not fit (expensive item abroad or payment outside eBay). That is what hijacked accounts look like. Check the profile for whether the seller usually sells very different things."
+  },
+  "finding_item_abroad": {
+    "message": "According to eBay the item is located in: $1. For expensive items from private sellers, a reason to look closer."
+  },
+  "finding_few_ratings_expensive": {
+    "message": "The seller has only $1 ratings, but the item is expensive."
+  },
+  "finding_price_far_below_market": {
+    "message": "The price is far below the market price (usually about €$1). Bait prices are a typical scam pattern."
+  },
+  "finding_buyer_protection": {
+    "message": "Purchase and payment run through eBay, so eBay buyer protection applies. Never pay outside eBay."
+  },
+  "provider_price_missing": {
+    "message": "The price comparison was not reachable just now."
   }
 }

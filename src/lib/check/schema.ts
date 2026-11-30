@@ -10,7 +10,7 @@ export const adSnapshotSchema = z
   .object({
     platform: z.enum(PLATFORM_IDS).default("kleinanzeigen"), // extensions before 0.5.0 send no platform
     url: z.string().url().max(2048),
-    // Kleinanzeigen/willhaben/Vinted use digits, markt.de short hex ids
+    // Kleinanzeigen/willhaben/Vinted/eBay use digits, markt.de short hex ids
     adId: z.string().regex(/^[0-9a-z]{6,14}$/).nullable(),
     title: z.string().max(300),
     price: z.number().int().min(0).max(10_000_000).nullable(),
@@ -20,6 +20,7 @@ export const adSnapshotSchema = z
       name: z.string().max(200).nullable(),
       activeSince: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable(),
       isCommercial: z.boolean(),
+      ratingCount: z.number().int().min(0).max(100_000_000).nullable().optional(),
     }),
     shippingOnly: z.boolean(),
     location: z.string().max(120).nullable().optional(),

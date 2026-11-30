@@ -79,11 +79,17 @@ export function adIdFromUrl(url: string): string | null {
   return m ? m[1] : null;
 }
 
+/** eBay item id from /itm/123456789012 or /itm/slug/123456789012. */
+export function ebayItemId(url: string): string | null {
+  if (!/(^|\.)ebay\.[a-z.]+$/.test(hostOf(url))) return null;
+  return /\/itm\/(?:[^/?#]+\/)?(\d{9,14})(?:[/?#]|$)/.exec(url)?.[1] ?? null;
+}
+
 export function withoutOwnListing(hits: SearchHit[], ownUrl: string, ownAdId: string | null): SearchHit[] {
-  const own = ownAdId ?? adIdFromUrl(ownUrl);
+  const own = ownAdId ?? adIdFromUrl(ownUrl) ?? ebayItemId(ownUrl);
   const seen = new Set<string>();
   return hits.filter((h) => {
-    const id = adIdFromUrl(h.url);
+    const id = adIdFromUrl(h.url) ?? ebayItemId(h.url);
     if (own && id === own) return false;
     if (h.url.split("?")[0] === ownUrl.split("?")[0]) return false;
     if (seen.has(h.url)) return false;
@@ -182,7 +188,7 @@ const LISTING_TITLE = new RegExp(`\\sin\\s+(?:${STATES.join("|")})\\s+-\\s+\\S`)
 const LISTING_PLACE = new RegExp(`\\sin\\s+(?:${STATES.join("|")})\\s+-\\s+([^|]+?)\\s*(?:\\||$)`);
 
 export function isOtherListing(h: SearchHit): boolean {
-  return adIdFromUrl(h.url) !== null || onSite(h, CLASSIFIEDS_HOSTS) || LISTING_TITLE.test(h.title);
+  return adIdFromUrl(h.url) !== null || ebayItemId(h.url) !== null || onSite(h, CLASSIFIEDS_HOSTS) || LISTING_TITLE.test(h.title);
 }
 
 /**
@@ -193,7 +199,7 @@ export function isOtherListing(h: SearchHit): boolean {
 const OVERVIEW_TITLE = /gebraucht kaufen|kaufen (?:&|und) verkaufen|günstig kaufen|^in [^:]{2,40}:/i;
 
 export function isOverviewPage(h: SearchHit): boolean {
-  return adIdFromUrl(h.url) === null && !LISTING_TITLE.test(h.title) && OVERVIEW_TITLE.test(h.title);
+  return adIdFromUrl(h.url) === null && ebayItemId(h.url) === null && !LISTING_TITLE.test(h.title) && OVERVIEW_TITLE.test(h.title);
 }
 
 /** Place of a listing hit, from the Kleinanzeigen title "… in <Bundesland> - <Ort>". */

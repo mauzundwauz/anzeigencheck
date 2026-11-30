@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { evaluateHeuristics } from "./heuristics";
+import { evaluateHeuristics, locationCountry } from "./heuristics";
+import { median, priceFindings, priceQuery } from "./price";
 import { adPlace, imageFindings, isOtherListing, pickSearchPhrase, relevantImageHits, sharesPhrase, textFindings, verifiedTextHits, withoutOwnListing } from "./matches";
 import { runCheck } from "./run-check";
 import { scoreFindings } from "./scoring";
@@ -200,6 +201,114 @@ describe("match verification", () => {
       { title: "b", url: "https://www.kleinanzeigen.de/s-anzeige/rad/2999999999-217-1", source: "" },
     ];
     expect(relevantImageHits(hits).map((h) => h.title)).toEqual(["b"]);
+  });
+});
+
+const ebay: AdSnapshot = {
+  platform: "ebay",
+  url: "https://www.ebay.de/itm/123456789012",
+  adId: "123456789012",
+  title: "DJI Osmo Pocket 3 Creator Combo",
+  price: 450,
+  description: "Wie neu, mit Rechnung. Versand versichert mit DHL.",
+  imageUrls: ["https://i.ebayimg.com/images/g/AbC/s-l1600.jpg"],
+  seller: { name: "kamera_fan", activeSince: "2013-05-01", isCommercial: false, ratingCount: 240 },
+  shippingOnly: false,
+  location: "Köln, Deutschland",
+};
+
+describe("eBay", () => {
+  it("a normal eBay listing only gets the buyer protection note", () => {
+    const f = evaluateHeuristics(ebay, today);
+    expect(f.map((x) => x.code)).toEqual(["buyer_protection"]);
+    expect(scoreFindings(f)).toMatchObject({ level: "low", score: 0 });
+  });
+
+  it("payment outside eBay on an established account looks like a hijacked account", () => {
+    const ad = { ...ebay, description: "Bitte vor dem Kauf per E-Mail melden: kamera@example.org. Zahlung nur per Überweisung." };
+    expect(codes(ad)).toEqual(["account_takeover_signs", "advance_payment", "off_platform_contact", "payment_outside_platform"].sort());
+    expect(scoreFindings(evaluateHeuristics(ad, today)).level).toBe("high");
+  });
+
+  it("an expensive item abroad from a private account with many ratings", () => {
+    const ad = { ...ebay, location: "Shenzhen, China" };
+    const f = evaluateHeuristics(ad, today);
+    expect(f.map((x) => x.code).sort()).toEqual(["account_takeover_signs", "buyer_protection", "item_abroad"].sort());
+    expect(f.find((x) => x.code === "item_abroad")?.params).toEqual({ host: "China" });
+    expect(scoreFindings(f).level).toBe("medium");
+  });
+
+  it("few ratings and an expensive item", () => {
+    expect(codes({ ...ebay, seller: { ...ebay.seller, ratingCount: 0 } })).toEqual(["buyer_protection", "few_ratings_expensive"]);
+  });
+
+  it("dealers are judged milder: imprint contact, item abroad and few ratings do not count", () => {
+    const ad = {
+      ...ebay,
+      description: "Fragen gern an service@shop.example oder 0221 1234567.",
+      location: "Shenzhen, China",
+      seller: { ...ebay.seller, isCommercial: true, ratingCount: 1 },
+    };
+    const f = evaluateHeuristics(ad, today);
+    expect(f.map((x) => x.code).sort()).toEqual(["buyer_protection", "off_platform_contact"]);
+    expect(f.find((x) => x.code === "off_platform_contact")?.weight).toBe(5);
+  });
+
+  it("eBay rules stay off on other platforms", () => {
+    expect(codes({ ...base, description: `${base.description} Zahlung per Überweisung.`, location: "Shenzhen, China" })).toEqual([]);
+  });
+
+  it("knows the item location country", () => {
+    expect(locationCountry("Köln, Deutschland")).toBe("Deutschland");
+    expect(locationCountry("Köln")).toBeNull();
+  });
+});
+
+describe("market price", () => {
+  it("builds a shopping query from the title", () => {
+    expect(priceQuery("DJI Osmo Pocket 3 Creator Combo NEU OVP mit Rechnung!")).toBe("DJI Osmo Pocket 3 Creator Combo");
+    expect(priceQuery("Neu")).toBeNull();
+  });
+
+  it("only a price under 40 % of the median of at least 3 offers counts", () => {
+    expect(priceFindings(150, [499, 520, 540])).toEqual([{ code: "price_far_below_market", weight: 25, params: { median: 520 } }]);
+    expect(priceFindings(250, [499, 520, 540])).toEqual([]);
+    expect(priceFindings(150, [499, 520])).toEqual([]);
+    expect(median([1, 3, 2, 4])).toBe(2.5);
+  });
+
+  it("runs only for expensive items of private eBay sellers", async () => {
+    const engines: string[] = [];
+    const fakeFetch = (async (input: URL | RequestInfo) => {
+      const engine = new URL(String(input)).searchParams.get("engine") ?? "";
+      engines.push(engine);
+      const body = engine === "google_shopping" ? { shopping_results: [{ extracted_price: 499 }, { extracted_price: 529 }, { extracted_price: 549 }, { title: "x" }] } : {};
+      return new Response(JSON.stringify(body), { status: 200 });
+    }) as typeof fetch;
+    const cheap = { ...ebay, price: 179 };
+    const r = await runCheck(cheap, { serpApiKey: "k", fetchImpl: fakeFetch, today });
+    expect(engines).not.toContain("google_shopping");
+    expect(r.providers.priceCheck).toBeUndefined();
+
+    const bait = { ...ebay, price: 200 };
+    const r2 = await runCheck(bait, { serpApiKey: "k", fetchImpl: fakeFetch, today });
+    expect(engines).toContain("google_shopping");
+    expect(r2.providers.priceCheck).toBe("ok");
+    expect(r2.findings.find((f) => f.code === "price_far_below_market")?.params).toEqual({ median: 529 });
+
+    engines.length = 0;
+    await runCheck({ ...bait, seller: { ...bait.seller, isCommercial: true } }, { serpApiKey: "k", fetchImpl: fakeFetch, today });
+    expect(engines).not.toContain("google_shopping");
+  });
+
+  it("eBay item URLs count as listings and the own item is dropped", () => {
+    const hits = [
+      { title: "Osmo", url: "https://www.ebay.de/itm/dji-osmo/123456789012?x=1", source: "eBay" },
+      { title: "Osmo", url: "https://www.ebay.de/itm/987654321098", source: "eBay" },
+    ];
+    const rest = withoutOwnListing(hits, ebay.url, ebay.adId);
+    expect(rest.map((h) => h.url)).toEqual(["https://www.ebay.de/itm/987654321098"]);
+    expect(isOtherListing(rest[0])).toBe(true);
   });
 });
 

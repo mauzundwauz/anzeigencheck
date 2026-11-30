@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from "vitest";
 import { adSnapshotSchema } from "../../src/lib/check/schema";
-import { extractAd, listingPlatform, parseActiveSince, parsePrice } from "../src/extract";
+import { extractAd, listingPlatform, parseActiveSince, parsePrice, parseRatingCount } from "../src/extract";
 
 /** Markup reduced from real pages (30.11.2026), names and texts replaced. */
 const doc = (html: string) => new DOMParser().parseFromString(html, "text/html");
@@ -40,6 +40,27 @@ const VINTED = `<html><head>
 <span data-testid="profile-username">bordeauxsquirrel</span>
 </body></html>`;
 
+const EBAY = `<html><head>
+<meta property="og:title" content="DJI Osmo Pocket 3 Creator Combo | eBay">
+<meta property="og:image" content="https://i.ebayimg.com/images/g/AbC/s-l1600.jpg"></head><body>
+<div class="x-item-title"><h1 class="x-item-title__mainTitle"><span class="ux-textspans">DJI Osmo Pocket 3 Creator Combo</span></h1></div>
+<div class="x-item-subtitle">Wie neu, mit Rechnung</div>
+<div class="x-price-primary"><span class="ux-textspans">EUR 289,00</span></div>
+<div class="ux-image-carousel">
+  <div class="ux-image-carousel-item"><img src="https://i.ebayimg.com/images/g/AbC/s-l500.jpg" data-zoom-src="https://i.ebayimg.com/images/g/AbC/s-l1600.jpg"></div>
+  <div class="ux-image-carousel-item"><img data-src="https://i.ebayimg.com/images/g/DeF/s-l1600.jpg"></div>
+  <div class="ux-image-carousel-item"><img src="https://tracking.example/pixel.gif"></div>
+</div>
+<div data-testid="x-sellercard-atf" class="x-sellercard-atf">
+  <div class="x-sellercard-atf__info__about-seller"><a href="/str/x"><span class="ux-textspans">kamera_fan</span></a></div>
+  <span class="ux-textspans">(1.234)</span> <span class="ux-textspans">99,5% positive Bewertungen</span>
+</div>
+<div class="x-about-this-seller"><span class="ux-textspans">Mitglied seit Mai 2013</span></div>
+<div class="ux-labels-values"><span class="ux-textspans">Standort: Köln, Deutschland</span></div>
+<p>Privatverkäufer: Für diesen Kauf gelten keine Verbraucherrechte.</p>
+<iframe id="desc_ifr" src="https://itm.ebaydesc.com/itmdesc/123456789012"></iframe>
+</body></html>`;
+
 describe("listingPlatform", () => {
   it("knows listing pages and nothing else", () => {
     expect(listingPlatform("https://www.willhaben.at/iad/kaufen-und-verkaufen/d/dji-phantom-3-1882721047/")).toBe("willhaben");
@@ -48,6 +69,9 @@ describe("listingPlatform", () => {
     expect(listingPlatform("https://www.vinted.at/items/11035366948")).toBe("vinted");
     expect(listingPlatform("https://www.willhaben.at/iad/kaufen-und-verkaufen/marktplatz?keyword=x")).toBeNull();
     expect(listingPlatform("https://www.vinted.de/catalog?search_text=x")).toBeNull();
+    expect(listingPlatform("https://www.ebay.de/itm/123456789012?hash=x")).toBe("ebay");
+    expect(listingPlatform("https://www.ebay.at/itm/dji-osmo/123456789012")).toBe("ebay");
+    expect(listingPlatform("https://www.ebay.de/sch/i.html?_nkw=osmo")).toBeNull();
   });
 });
 
@@ -97,6 +121,30 @@ describe("extractAd on other platforms", () => {
   });
 });
 
+describe("extractAd on eBay", () => {
+  it("reads title, price, photos, seller, ratings and location", () => {
+    const ad = extractAd(doc(EBAY), "https://www.ebay.de/itm/123456789012?hash=item1c&var=0");
+    expect(ad).toMatchObject({
+      platform: "ebay",
+      url: "https://www.ebay.de/itm/123456789012",
+      adId: "123456789012",
+      title: "DJI Osmo Pocket 3 Creator Combo",
+      price: 289,
+      shippingOnly: false,
+      location: "Köln, Deutschland",
+      seller: { name: "kamera_fan", activeSince: "2013-05-01", isCommercial: false, ratingCount: 1234 },
+    });
+    expect(ad!.description).toContain("Wie neu");
+    expect(ad!.imageUrls).toEqual(["https://i.ebayimg.com/images/g/AbC/s-l1600.jpg", "https://i.ebayimg.com/images/g/AbC/s-l500.jpg", "https://i.ebayimg.com/images/g/DeF/s-l1600.jpg"]);
+    expect(adSnapshotSchema.safeParse(ad).success).toBe(true);
+  });
+
+  it("recognises business sellers", () => {
+    const html = EBAY.replace("<p>Privatverkäufer: Für diesen Kauf gelten keine Verbraucherrechte.</p>", "<h2>Rechtliche Informationen des Verkäufers</h2>");
+    expect(extractAd(doc(html), "https://www.ebay.de/itm/123456789012")!.seller.isCommercial).toBe(true);
+  });
+});
+
 describe("API input stays tied to the platform", () => {
   it("rejects images or URLs from another platform", () => {
     const ad = extractAd(doc(VINTED), "https://www.vinted.de/items/11035366948-d40-handbuch")!;
@@ -122,5 +170,12 @@ describe("parsers for other platforms", () => {
     expect(parsePrice("€ 150")).toBe(150);
     expect(parseActiveSince("User:in seit 08/2015")).toBe("2015-08-01");
     expect(parseActiveSince("Mitglied seit: 06.10.2021")).toBe("2021-10-06");
+    expect(parsePrice("EUR 289,00")).toBe(289);
+    expect(parsePrice("1.299,00 EUR")).toBe(1299);
+    expect(parseActiveSince("Mitglied seit März 2024")).toBe("2024-03-01");
+    expect(parseActiveSince("Joined Oct 2019")).toBe("2019-10-01");
+    expect(parseRatingCount("kamera_fan (0)")).toBe(0);
+    expect(parseRatingCount("12.345 Bewertungen")).toBe(12345);
+    expect(parseRatingCount("99,5% positive Bewertungen")).toBeNull();
   });
 });

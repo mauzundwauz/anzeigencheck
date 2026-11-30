@@ -131,6 +131,8 @@ const CONTENT_PAGES = [
   "https://www.markt.de/*",
   "https://www.vinted.de/*",
   "https://www.vinted.at/*",
+  "https://www.ebay.de/*",
+  "https://www.ebay.at/*",
 ];
 
 // Context menu on marked text: the chat is checked in the page itself, nothing is sent anywhere.

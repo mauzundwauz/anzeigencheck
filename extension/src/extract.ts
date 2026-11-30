@@ -2,7 +2,7 @@ import { isPlatformImage, type Platform } from "../../src/lib/check/platforms";
 import type { AdSnapshot } from "../../src/lib/check/types";
 
 /**
- * Reads a listing page (Kleinanzeigen, willhaben, markt.de, Vinted) into an
+ * Reads a listing page (Kleinanzeigen, willhaben, markt.de, Vinted, eBay) into an
  * AdSnapshot. Only what the page already shows in the browser is read.
  * Selectors first, Open Graph meta tags as fallback, because markup changes
  * now and then. Pure functions over a Document, testable with fixtures.
@@ -16,8 +16,9 @@ const meta = (doc: Document, prop: string): string =>
 
 export function parsePrice(raw: string): number | null {
   if (/zu verschenken/i.test(raw)) return 0;
-  // "1.050 € VB", "12,50 €" and willhaben's "€ 1.500,-"
-  const m = /(\d{1,3}(?:\.\d{3})+|\d+)(?:,\d{1,2})?\s*€/.exec(raw) ?? /€\s*(\d{1,3}(?:\.\d{3})+|\d+)/.exec(raw);
+  // "1.050 € VB", "12,50 €", willhaben's "€ 1.500,-" and eBay's "EUR 289,00"
+  const m =
+    /(\d{1,3}(?:\.\d{3})+|\d+)(?:,\d{1,2})?\s*(?:€|EUR\b)/.exec(raw) ?? /(?:€|\bEUR)\s*(\d{1,3}(?:\.\d{3})+|\d+)/.exec(raw);
   return m ? Number(m[1].replace(/\./g, "")) : null;
 }
 
@@ -27,8 +28,15 @@ export function parseActiveSince(raw: string): string | null {
   if (d) return `${d[3]}-${d[2]}-${d[1]}`;
   // willhaben "User:in seit 08/2015"
   const m = /seit:?\s*(\d{2})\/(\d{4})/i.exec(raw);
-  return m ? `${m[2]}-${m[1]}-01` : null;
+  if (m) return `${m[2]}-${m[1]}-01`;
+  // eBay "Mitglied seit Mai 2013", "Joined May 2013"
+  const w = /(?:mitglied\s+seit|joined):?\s*([a-zäé]+)\.?\s+(\d{4})/i.exec(raw);
+  const month = w ? MONTHS.findIndex((names) => names.includes(w[1].toLowerCase().slice(0, 3))) : -1;
+  return w && month >= 0 ? `${w[2]}-${String(month + 1).padStart(2, "0")}-01` : null;
 }
+
+/** First three letters of German and English month names. */
+const MONTHS = [["jan"], ["feb"], ["mär", "mar", "mae"], ["apr"], ["mai", "may"], ["jun"], ["jul"], ["aug"], ["sep"], ["okt", "oct"], ["nov"], ["dez", "dec"]];
 
 const description = (doc: Document, sel: string): string =>
   (doc.querySelector(sel) as HTMLElement | null)?.innerText?.trim() || text(doc, sel);
@@ -72,6 +80,7 @@ export function listingPlatform(pageUrl: string): Platform | null {
   if (/^https:\/\/(www\.)?willhaben\.at\/iad\/kaufen-und-verkaufen\/d\//.test(pageUrl)) return "willhaben";
   if (/^https:\/\/(www\.)?markt\.de\/[^?#]+\/a\/[0-9a-z]+\//.test(pageUrl)) return "markt";
   if (/^https:\/\/(www\.)?vinted\.(de|at)\/items\/\d+/.test(pageUrl)) return "vinted";
+  if (/^https:\/\/(www\.)?ebay\.(de|at)\/itm\/(?:[^/?#]+\/)?\d{9,14}/.test(pageUrl)) return "ebay";
   return null;
 }
 
@@ -86,6 +95,8 @@ export function extractAd(doc: Document, pageUrl: string): AdSnapshot | null {
       return extractMarkt(doc, url);
     case "vinted":
       return extractVinted(doc, url);
+    case "ebay":
+      return extractEbay(doc, url);
     default:
       return null;
   }
@@ -210,5 +221,76 @@ function extractVinted(doc: Document, url: string): AdSnapshot | null {
       isCommercial: false,
     },
     shippingOnly: false,
+  };
+}
+
+/** Seller areas of the eBay item page (layouts from 2024 and 2025). */
+const EBAY_SELLER = [
+  '[data-testid="x-sellercard-atf"]',
+  ".x-sellercard-atf",
+  '[data-testid="x-store-information"]',
+  ".x-store-information",
+  '[data-testid="x-about-this-seller"]',
+  ".x-about-this-seller",
+].join(", ");
+
+/** "(1.234)" next to the seller name, or "1.234 Bewertungen" / "1,234 feedback". */
+export function parseRatingCount(raw: string): number | null {
+  const m = /\((\d{1,3}(?:[.,]\d{3})+|\d+)\)/.exec(raw) ?? /(\d{1,3}(?:[.,]\d{3})+|\d+)\s+(?:Bewertungen|feedback)/i.exec(raw);
+  return m ? Number(m[1].replace(/[.,]/g, "")) : null;
+}
+
+/** "Standort: Köln, Deutschland" / "Located in: Cologne, Germany" in the shipping section. */
+function ebayLocation(doc: Document): string | null {
+  for (const span of Array.from(doc.querySelectorAll(".ux-textspans, .ux-labels-values__values"))) {
+    const m = /^(?:Artikelstandort|Standort|Located in):\s*(.{2,120})$/i.exec((span.textContent ?? "").replace(/\s+/g, " ").trim());
+    if (m) return m[1];
+  }
+  return null;
+}
+
+/**
+ * ebay.de/.at item pages. The seller's description sits in an iframe on
+ * another host (ebaydesc.com); the content script fills it in afterwards
+ * (see ebay-desc.ts). Payment and shipping run through eBay, so "shipping
+ * only" is normal there and not flagged.
+ */
+function extractEbay(doc: Document, url: string): AdSnapshot | null {
+  const title = text(doc, "h1.x-item-title__mainTitle") || text(doc, ".x-item-title h1") || meta(doc, "og:title").replace(/\s*\|\s*eBay.*$/i, "");
+  if (!title) return null;
+  const images = Array.from(doc.querySelectorAll<HTMLImageElement>(".ux-image-carousel-item img, .ux-image-carousel img")).flatMap((img) => [
+    img.getAttribute("data-zoom-src"),
+    img.getAttribute("src"),
+    img.getAttribute("data-src"),
+  ]);
+  const sellerBoxes = Array.from(doc.querySelectorAll(EBAY_SELLER)).map((e) => (e.textContent ?? "").replace(/\s+/g, " "));
+  const seller = sellerBoxes.join(" ");
+  const page = (doc.body?.textContent ?? "").replace(/\s+/g, " ");
+  const privateSeller = /privatverkäufer|privater verkäufer|private seller/i.test(page);
+  const commercial = !privateSeller && /gewerblicher verkäufer|rechtliche informationen des verkäufers|business seller/i.test(page);
+  const name =
+    text(doc, ".x-sellercard-atf__info__about-seller a") ||
+    text(doc, '[data-testid="x-sellercard-atf"] a') ||
+    text(doc, ".x-store-information__store-name") ||
+    "";
+  const subtitle = text(doc, ".x-item-subtitle");
+  const specifics = text(doc, '[data-testid="ux-layout-section-evo"]') || text(doc, ".ux-layout-section-evo");
+  return {
+    platform: "ebay",
+    url: url.split("?")[0],
+    adId: /\/itm\/(?:[^/?#]+\/)?(\d{9,14})/.exec(url)?.[1] ?? null,
+    title: title.slice(0, 300),
+    price: parsePrice(text(doc, ".x-price-primary") || text(doc, '[data-testid="x-price-primary"]')),
+    // replaced by the iframe description when the content script can read it
+    description: [subtitle, specifics].filter(Boolean).join("\n").slice(0, 10_000),
+    imageUrls: collectImages(doc, "ebay", [...images, meta(doc, "og:image")]),
+    seller: {
+      name: name.replace(/\s*\(\d[\d.,]*\).*$/, "").trim() || null,
+      activeSince: parseActiveSince(seller),
+      isCommercial: commercial,
+      ratingCount: parseRatingCount(seller),
+    },
+    shippingOnly: false,
+    location: ebayLocation(doc),
   };
 }
