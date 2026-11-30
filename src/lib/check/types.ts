@@ -4,7 +4,9 @@
  * answers with a `CheckResult`. Nothing of either is stored server-side.
  */
 
-export type Platform = "kleinanzeigen";
+import type { Platform } from "./platforms";
+
+export type { Platform };
 
 export type AdSnapshot = {
   platform: Platform;

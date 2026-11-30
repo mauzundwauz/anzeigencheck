@@ -1,3 +1,4 @@
+import { OWN_HOSTS } from "./platforms";
 import type { Finding } from "./types";
 
 /**
@@ -12,8 +13,6 @@ const ENDPOINT = "https://webrisk.googleapis.com/v1/uris:search";
 const THREAT_TYPES = ["MALWARE", "SOCIAL_ENGINEERING", "UNWANTED_SOFTWARE"];
 export const MAX_LINKS = 5;
 export const DANGEROUS_LINK_WEIGHT = 50;
-
-const OWN_HOSTS = /(^|\.)kleinanzeigen\.de$/i;
 
 /** Normalises a link to scheme://host/path, or null if it is not an external http(s) link. */
 export function normalizeLink(raw: string): string | null {

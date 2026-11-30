@@ -117,6 +117,15 @@ chrome.runtime.onMessage.addListener((msg: CheckMessage | ConnectMessage | Analy
   return true; // async response
 });
 
+/** Same pages as the content script in manifest.json. */
+const CONTENT_PAGES = [
+  "https://www.kleinanzeigen.de/*",
+  "https://www.willhaben.at/*",
+  "https://www.markt.de/*",
+  "https://www.vinted.de/*",
+  "https://www.vinted.at/*",
+];
+
 // Context menu on marked text: the chat is checked in the page itself, nothing is sent anywhere.
 const CHAT_MENU_ID = "check-chat";
 chrome.runtime.onInstalled.addListener(() => {
@@ -124,7 +133,7 @@ chrome.runtime.onInstalled.addListener(() => {
     id: CHAT_MENU_ID,
     title: chrome.i18n.getMessage("chat_menu"),
     contexts: ["selection"],
-    documentUrlPatterns: ["https://www.kleinanzeigen.de/*"],
+    documentUrlPatterns: CONTENT_PAGES,
   });
 });
 

@@ -15,8 +15,8 @@ abgefragt wird. Das Paket baut `npm run ext:zip` (→ `extension/anzeigenlupe-<v
 
 - **Entwicklerkonto:** einmalig 5 US-$, auf P² Ventures UG (Anbietername, Adresse, E-Mail).
 - **Datenschutzerklärung:** `https://anzeigenlupe.de/de/privacy` (en: `/en/privacy`), Impressum `/de/imprint`. Live mit dem Webseiten-PR.
-- **Kleinanzeigen nur beschreibend:** nicht im Namen, nur im Text („funktioniert auf Kleinanzeigen.de“)
-  mit dem Hinweis „gehört nicht zu Kleinanzeigen“.
+- **Plattformen nur beschreibend:** Kleinanzeigen, willhaben, markt.de und Vinted nie im Namen, nur im
+  Text („funktioniert auf …“) mit dem Hinweis „unabhängig, gehört zu keiner dieser Plattformen“.
 
 ## Grunddaten
 
@@ -33,12 +33,12 @@ abgefragt wird. Das Paket baut `npm run ext:zip` (→ `extension/anzeigenlupe-<v
 **Name:** Anzeigenlupe – Betrugsprüfung für Inserate
 
 **Kurzbeschreibung (max. 132 Zeichen):**
-Prüft eine Kleinanzeige mit einem Klick: Bildersuche, Textabgleich und typische Betrugsmuster.
+Prüft Inserate auf Kleinanzeigen, willhaben, markt.de und Vinted per Klick: Bildersuche, Text und Betrugsmuster.
 
 **Beschreibung:**
 
 Schon mal fast auf eine Fake-Anzeige reingefallen? Anzeigenlupe prüft ein Inserat auf
-Kleinanzeigen mit einem Klick und zeigt dir, was verdächtig ist.
+Kleinanzeigen, willhaben, markt.de oder Vinted mit einem Klick und zeigt dir, was verdächtig ist.
 
 So funktioniert's
 • Öffne eine Anzeige und klick auf „Anzeige auf Betrug prüfen“.
@@ -71,18 +71,18 @@ Datenschutz
   einem Chat nur, wenn du auf „Links prüfen“ klickst.
 
 Hinweis: Das Ergebnis ist eine Einschätzung, kein Urteil. Anzeigenlupe ist ein unabhängiges
-Angebot und gehört nicht zu Kleinanzeigen.
+Angebot und gehört weder zu Kleinanzeigen noch zu willhaben, markt.de oder Vinted.
 
 ## Texte Englisch
 
 **Name:** Anzeigenlupe – scam check for classified ads
 
 **Short description:**
-Checks a Kleinanzeigen listing in one click: reverse image search, text match and typical scam patterns.
+Checks listings on Kleinanzeigen, willhaben, markt.de and Vinted in one click: image search, text and scam patterns.
 
 **Description:**
 
-Almost fell for a fake listing? Anzeigenlupe checks a listing on Kleinanzeigen in one click and
+Almost fell for a fake listing? Anzeigenlupe checks a listing on Kleinanzeigen, willhaben, markt.de or Vinted in one click and
 shows you what looks suspicious.
 
 How it works
@@ -112,12 +112,12 @@ Privacy
 • Link check: we only ask Google about a link's address and path, without parameters. Links from a
   chat only when you click "Check links".
 
-Note: the result is an assessment, not a verdict. Anzeigenlupe is independent and not affiliated with Kleinanzeigen.
+Note: the result is an assessment, not a verdict. Anzeigenlupe is independent and not affiliated with Kleinanzeigen, willhaben, markt.de or Vinted.
 
 ## Datenschutz-Angaben im Dashboard („Privacy practices“)
 
 **Einziger Zweck (single purpose):**
-Kleinanzeigen-Inserate auf Betrugsmerkmale prüfen und das Ergebnis auf der Anzeigenseite anzeigen.
+Inserate auf Kleinanzeigen, willhaben, markt.de und Vinted auf Betrugsmerkmale prüfen und das Ergebnis auf der Anzeigenseite anzeigen.
 
 **Begründung der Berechtigungen:**
 
@@ -125,8 +125,8 @@ Kleinanzeigen-Inserate auf Betrugsmerkmale prüfen und das Ergebnis auf der Anze
 |---|---|
 | `storage` | Speichert lokal eine zufällige Geräte-ID für das kostenlose Tageslimit und die Verbindung zum Pro-Konto. |
 | Host `https://anzeigenlupe.de/*` | Die Erweiterung schickt die geöffnete Anzeige zur Prüfung an unsere API und erhält das Ergebnis. |
-| `contextMenus` | Eintrag „Markierten Chat prüfen“ im Rechtsklick-Menü, nur auf kleinanzeigen.de und nur bei markiertem Text. |
-| Content Script auf `https://www.kleinanzeigen.de/*` | Auf Anzeigenseiten: liest Titel, Preis, Beschreibung, Foto-URL und Verkäuferangaben und zeigt Knopf und Ergebnis an. Auf Nachrichtenseiten: prüft vom Nutzer markierten Chat-Text direkt im Browser; gesendet wird er nur, wenn ein Pro-Nutzer die KI-Analyse startet, und dann ohne Namen, Nummern und Adressen. Links daraus (ohne Parameter) nur auf Klick „Links prüfen“. |
+| `contextMenus` | Eintrag „Markierten Chat prüfen“ im Rechtsklick-Menü, nur auf den unterstützten Plattformen und nur bei markiertem Text. |
+| Content Script auf `https://www.kleinanzeigen.de/*`, `https://www.willhaben.at/*`, `https://www.markt.de/*`, `https://www.vinted.de/*`, `https://www.vinted.at/*` | Auf Anzeigenseiten: liest Titel, Preis, Beschreibung, Foto-URL und Verkäuferangaben und zeigt Knopf und Ergebnis an. Auf Nachrichtenseiten: prüft vom Nutzer markierten Chat-Text direkt im Browser; gesendet wird er nur, wenn ein Pro-Nutzer die KI-Analyse startet, und dann ohne Namen, Nummern und Adressen. Links daraus (ohne Parameter) nur auf Klick „Links prüfen“. |
 
 **Remote Code:** Nein. Der gesamte Code ist im Paket enthalten.
 
@@ -141,5 +141,5 @@ Kleinanzeigen-Inserate auf Betrugsmerkmale prüfen und das Ergebnis auf der Anze
 
 ## Testanleitung für die Prüfer (optional)
 
-Eine beliebige Anzeige auf https://www.kleinanzeigen.de öffnen und unter dem Titel auf
+Eine beliebige Anzeige auf https://www.kleinanzeigen.de (oder willhaben.at, markt.de, vinted.de) öffnen und unter dem Titel auf
 „Anzeige auf Betrug prüfen“ klicken. Ohne Konto sind 3 Prüfungen pro Tag frei.

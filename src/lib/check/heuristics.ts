@@ -69,7 +69,7 @@ export const TEXT_RULES: Rule[] = [
     weight: 35,
     patterns: [
       // links in listing texts are unusual; payment "confirmation" links are the classic
-      /https?:\/\/(?!(www\.)?kleinanzeigen\.de)[^\s]+/i,
+      /https?:\/\/(?!(www\.)?(kleinanzeigen\.de|willhaben\.at|markt\.de|vinted\.(de|at))(?:[/:?#\s]|$))[^\s]+/i,
       /\b(bit\.ly|tinyurl|t\.me|wa\.me)\//i,
     ],
   },

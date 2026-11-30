@@ -3,7 +3,7 @@
     "message": "{{PRODUCT_NAME}} – scam check for classified ads"
   },
   "ext_description": {
-    "message": "Checks a classified listing in one click: image search, text match and typical scam patterns."
+    "message": "Checks listings on Kleinanzeigen, willhaben, markt.de and Vinted in one click: image search, text match, scam patterns."
   },
   "button_check": {
     "message": "Check listing for scams"
@@ -42,7 +42,7 @@
     "message": "$1 of $2 free checks left today."
   },
   "disclaimer": {
-    "message": "A hint, not a verdict. {{PRODUCT_NAME}} is not affiliated with Kleinanzeigen."
+    "message": "A hint, not a verdict. {{PRODUCT_NAME}} is independent and not affiliated with any classifieds platform."
   },
   "error_limit_reached": {
     "message": "You have used all $1 free checks for today. See you tomorrow."
@@ -72,7 +72,7 @@
     "message": "The description appears word for word in $1 other listings or pages."
   },
   "finding_off_platform_contact": {
-    "message": "The conversation is supposed to move off Kleinanzeigen (WhatsApp, email, phone)."
+    "message": "The conversation is supposed to move off the platform (WhatsApp, email, phone)."
   },
   "finding_off_platform_payment": {
     "message": "An unusual payment method is mentioned (gift or credit card like Steam or Paysafe, crypto, Western Union)."
@@ -132,13 +132,13 @@
     "message": "Close"
   },
   "finding_fake_payment_confirmation": {
-    "message": "You are asked to follow a link to “receive” or unlock money. Real payments on Kleinanzeigen never need that."
+    "message": "You are asked to follow a link to “receive” or unlock money. Real payments through the platform never need that."
   },
   "finding_sensitive_data_request": {
     "message": "Someone asks for card details, a PIN or an SMS code. Never share these."
   },
   "finding_identity_request": {
-    "message": "Someone asks for a photo of your ID. A purchase on Kleinanzeigen does not need that."
+    "message": "Someone asks for a photo of your ID. A purchase on a classifieds platform does not need that."
   },
   "finding_overpayment": {
     "message": "Allegedly too much was paid and you should send back the difference. This is a known scam."
