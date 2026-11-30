@@ -8,13 +8,13 @@ import type { AdSnapshot, Finding } from "./types";
  * Weights are a first guess and get tuned with real cases.
  */
 
-type Rule = {
+export type Rule = {
   code: Finding["code"];
   weight: number;
   patterns: RegExp[];
 };
 
-const TEXT_RULES: Rule[] = [
+export const TEXT_RULES: Rule[] = [
   {
     code: "off_platform_contact",
     weight: 20,
@@ -90,7 +90,7 @@ const TEXT_RULES: Rule[] = [
       /\b(mein|ein|unser|der)\s+(kurier|kurierdienst|spediteur|fahrer|transportunternehmen|spedition)\b/i,
       /\b(kurier|spedition|spediteur)\w*\s+(holt|abholt|bringt|kommt|liefert)/i,
       /\b(dhl|dpd|ups|hermes|gls)\s+(holt|abholt|bringt\s+das\s+geld|bezahlt)/i,
-      /\b(per|über|mit)\s+(kurier|spedition)\b/i,
+      /(\bper|über|\bmit)\s+(kurier|spedition)\b/i,
     ],
   },
 ];
@@ -99,15 +99,13 @@ const TEXT_RULES: Rule[] = [
 export const EXPENSIVE_EUR = 200;
 const NEW_ACCOUNT_DAYS = 60;
 
-export function evaluateHeuristics(ad: AdSnapshot, today: Date = new Date()): Finding[] {
-  const text = `${ad.title}\n${ad.description}`;
-  const findings: Finding[] = [];
+/** One finding per rule whose patterns match anywhere in `text`. */
+export function matchRules(text: string, rules: Rule[] = TEXT_RULES): Finding[] {
+  return rules.filter((rule) => rule.patterns.some((p) => p.test(text))).map((rule) => ({ code: rule.code, weight: rule.weight }));
+}
 
-  for (const rule of TEXT_RULES) {
-    if (rule.patterns.some((p) => p.test(text))) {
-      findings.push({ code: rule.code, weight: rule.weight });
-    }
-  }
+export function evaluateHeuristics(ad: AdSnapshot, today: Date = new Date()): Finding[] {
+  const findings = matchRules(`${ad.title}\n${ad.description}`);
 
   const expensive = ad.price !== null && ad.price >= EXPENSIVE_EUR;
 

@@ -51,7 +51,11 @@ export type FindingCode =
   | "new_seller_expensive"
   | "shipping_only_expensive"
   | "foreign_seller_story"
-  | "courier_story";
+  | "courier_story"
+  | "fake_payment_confirmation"
+  | "sensitive_data_request"
+  | "identity_request"
+  | "overpayment";
 
 export type SearchHit = {
   title: string;

@@ -10,6 +10,8 @@ declare const __API_BASE_URL__: string;
 
 export type CheckMessage = { type: "check"; ad: AdSnapshot };
 export type ConnectMessage = { type: "connect" };
+/** Background -> content script: the user marked text and picked "check chat". */
+export type ChatMessage = { type: "chat"; text: string };
 export type CheckReply =
   | { ok: true; result: CheckResult }
   | { ok: false; error: "limit_reached" | "invalid_request" | "network" | "unavailable"; limit?: number };
@@ -53,4 +55,20 @@ chrome.runtime.onMessage.addListener((msg: CheckMessage | ConnectMessage, _sende
   if (msg?.type !== "check") return false;
   check(msg.ad).then(sendResponse);
   return true; // async response
+});
+
+// Context menu on marked text: the chat is checked in the page itself, nothing is sent anywhere.
+const CHAT_MENU_ID = "check-chat";
+chrome.runtime.onInstalled.addListener(() => {
+  chrome.contextMenus.create({
+    id: CHAT_MENU_ID,
+    title: chrome.i18n.getMessage("chat_menu"),
+    contexts: ["selection"],
+    documentUrlPatterns: ["https://www.kleinanzeigen.de/*"],
+  });
+});
+
+chrome.contextMenus.onClicked.addListener((info, tab) => {
+  if (info.menuItemId !== CHAT_MENU_ID || tab?.id === undefined || !info.selectionText) return;
+  void chrome.tabs.sendMessage(tab.id, { type: "chat", text: info.selectionText } satisfies ChatMessage);
 });
