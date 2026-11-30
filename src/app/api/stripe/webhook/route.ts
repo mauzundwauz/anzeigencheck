@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import type Stripe from "stripe";
 import { creditsOf, customerIdOf, getStripe, periodEnd, stripeConfig, userIdOf } from "@/lib/billing/stripe";
+import { sendOrderConfirmation } from "@/lib/legal/order-mail";
 import { serviceClient } from "@/lib/supabase/service";
 
 export const runtime = "nodejs";
@@ -46,8 +47,10 @@ export async function POST(req: Request) {
     const buyer = userIdOf(session.metadata) ?? userIdOf({ user_id: session.client_reference_id ?? "" });
     // unpaid (e.g. bank transfer still running): async_payment_succeeded follows
     if (!credits || !buyer || session.payment_status !== "paid") return NextResponse.json({ received: true });
-    const { error } = await db.rpc("anzeigencheck_grant_credits", { p_user_id: buyer, p_session_id: session.id, p_credits: credits });
+    const { data: granted, error } = await db.rpc("anzeigencheck_grant_credits", { p_user_id: buyer, p_session_id: session.id, p_credits: credits });
     if (error) return NextResponse.json({ error: "unavailable" }, { status: 500 });
+    // granted is true only the first time per session: one confirmation per purchase
+    if (granted === true) await confirmOrder(session, "single");
     return NextResponse.json({ received: true });
   }
 
@@ -81,5 +84,21 @@ export async function POST(req: Request) {
   });
   // 500 makes Stripe retry later; a database hiccup must not lose a payment.
   if (error) return NextResponse.json({ error: "unavailable" }, { status: 500 });
+  if (event.type === "checkout.session.completed") await confirmOrder(event.data.object, "pro");
   return NextResponse.json({ received: true });
+}
+
+/** Contract confirmation by e-mail (§ 312f BGB); a failed mail must not make Stripe retry the event. */
+async function confirmOrder(session: Stripe.Checkout.Session, kind: "pro" | "single"): Promise<void> {
+  const to = session.customer_details?.email ?? session.customer_email;
+  if (!to) return;
+  await sendOrderConfirmation({
+    to,
+    kind,
+    locale: session.metadata?.locale === "en" ? "en" : "de",
+    amount: session.amount_total,
+    currency: session.currency,
+    at: new Date(session.created * 1000),
+    ref: session.id.slice(-12).toUpperCase(),
+  });
 }
