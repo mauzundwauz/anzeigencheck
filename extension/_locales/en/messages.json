@@ -65,6 +65,9 @@
   "finding_image_found_elsewhere": {
     "message": "The photo appears in $1 other places on the web, possibly copied."
   },
+  "finding_image_in_other_listing": {
+    "message": "The same photo appears in $1 other listing(s), often in another town. Private sellers take their own photos: this is a strong sign of a copied listing."
+  },
   "finding_text_found_elsewhere": {
     "message": "The description appears word for word in $1 other listings or pages."
   },

@@ -41,6 +41,7 @@ export type Finding = {
 export type FindingCode =
   | "image_found_elsewhere"
   | "image_found_on_shop"
+  | "image_in_other_listing"
   | "text_found_elsewhere"
   | "off_platform_contact"
   | "off_platform_payment"

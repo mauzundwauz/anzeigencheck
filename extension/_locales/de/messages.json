@@ -65,6 +65,9 @@
   "finding_image_found_elsewhere": {
     "message": "Das Foto findet sich an $1 anderen Stellen im Netz, möglicherweise kopiert."
   },
+  "finding_image_in_other_listing": {
+    "message": "Dasselbe Foto steckt in $1 anderen Inserat(en), oft an einem anderen Ort. Private Verkäufer fotografieren selbst: Das ist ein starkes Zeichen für eine kopierte Anzeige."
+  },
   "finding_text_found_elsewhere": {
     "message": "Der Beschreibungstext steht wortgleich in $1 anderen Anzeigen oder Seiten."
   },

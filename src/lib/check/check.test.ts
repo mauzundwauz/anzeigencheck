@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { evaluateHeuristics } from "./heuristics";
-import { imageFindings, pickSearchPhrase, relevantImageHits, sharesPhrase, textFindings, verifiedTextHits, withoutOwnListing } from "./matches";
+import { imageFindings, isOtherListing, pickSearchPhrase, relevantImageHits, sharesPhrase, textFindings, verifiedTextHits, withoutOwnListing } from "./matches";
 import { runCheck } from "./run-check";
 import { scoreFindings } from "./scoring";
 import type { AdSnapshot } from "./types";
@@ -108,6 +108,35 @@ describe("match verification", () => {
     expect(imageFindings(hits, true)).toEqual([{ code: "image_found_elsewhere", weight: 5, params: { count: 1 } }]);
     expect(textFindings(hits, true)[0].weight).toBe(5);
     expect(textFindings(hits, false)[0].weight).toBe(25);
+  });
+
+  it("the same photo in another listing is enough for high risk", () => {
+    const hits = [
+      // Lens redirect: only the Kleinanzeigen title shows it is a listing
+      { title: "DJI Osmo Pocket 3 Creator Combo in Bayern - Hammelburg", url: "https://www.google.com/goto?url=CAES", source: "" },
+      { title: "DJI Osmo Pocket 3 + DJI MIC + Akkugrif", url: "https://www.example.org/a", source: "example.org" },
+      { title: "DJI Osmo Pocket 3 + DJI MIC + Akkugrif", url: "https://www.example.org/b", source: "example.org" },
+      { title: "DJI Osmo Pocket 3 + DJI MIC + Akkugrif", url: "https://www.example.org/c", source: "example.org" },
+    ];
+    const f = imageFindings(hits);
+    expect(f).toEqual([
+      { code: "image_in_other_listing", weight: 50, params: { count: 1 } },
+      { code: "image_found_elsewhere", weight: 30, params: { count: 3 } },
+    ]);
+    expect(scoreFindings(f).level).toBe("high");
+  });
+
+  it("recognises listings by ad URL, classifieds host or title, not by any 'in … -'", () => {
+    expect(isOtherListing({ title: "x", url: "https://www.kleinanzeigen.de/s-anzeige/rad/2999999999-217-1", source: "" })).toBe(true);
+    expect(isOtherListing({ title: "x", url: "https://www.willhaben.at/iad/123", source: "" })).toBe(true);
+    expect(isOtherListing({ title: "x", url: "https://www.google.com/goto?url=CAES", source: "Kleinanzeigen" })).toBe(true);
+    expect(isOtherListing({ title: "Rad in Nordrhein-Westfalen - Köln", url: "https://www.google.com/goto?url=1", source: "" })).toBe(true);
+    expect(isOtherListing({ title: "Fahrrad in Rot - Neu", url: "https://www.example.org/x", source: "example.org" })).toBe(false);
+  });
+
+  it("dealers' photos in other listings stay a small hint", () => {
+    const hits = [{ title: "x", url: "https://www.kleinanzeigen.de/s-anzeige/rad/2999999999-217-1", source: "" }];
+    expect(imageFindings(hits, true)).toEqual([{ code: "image_found_elsewhere", weight: 5, params: { count: 1 } }]);
   });
 
   it("image hits skip Kleinanzeigen search pages but keep listings", () => {
