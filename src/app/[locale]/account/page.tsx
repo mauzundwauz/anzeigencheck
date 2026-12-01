@@ -100,8 +100,9 @@ export default async function AccountPage({
                   <p className="text-sm font-semibold text-muted">{t("monthTitle")}</p>
                   {usage ? (
                     <>
-                      <p className="mt-2 text-xl font-extrabold">{t("monthChecks", { used: usage.checksUsed, limit: PRO_CHECKS_PER_MONTH })}</p>
-                      <p className="mt-1 text-xl font-extrabold">{t("monthAi", { used: usage.aiUsed, limit: PRO_AI_PER_MONTH })}</p>
+                      <p className="mt-2 text-xl font-extrabold">{t("monthChecks", { remaining: Math.max(PRO_CHECKS_PER_MONTH - usage.checksUsed, 0), limit: PRO_CHECKS_PER_MONTH })}</p>
+                      <p className="mt-1 text-xl font-extrabold">{t("monthAi", { remaining: Math.max(PRO_AI_PER_MONTH - usage.aiUsed, 0), limit: PRO_AI_PER_MONTH })}</p>
+                      <p className="mt-2 text-sm text-muted">{t("monthUsed", { checks: usage.checksUsed, ai: usage.aiUsed })}</p>
                     </>
                   ) : (
                     <p className="mt-2 text-sm font-medium text-stop">{t("usageUnavailable")}</p>
