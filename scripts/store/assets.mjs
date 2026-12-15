@@ -31,13 +31,13 @@ const scenes = [
      { code: 'friends_payment', weight: 30 }, { code: 'off_platform_contact', weight: 20 },
      { code: 'new_seller_expensive', weight: 20, params: { days: 10 } }, { code: 'foreign_seller_story', weight: 15 }],
      imageMatches: [{ title: 'Apple iPhone 15 Pro 256 GB Titan Natur', url: 'https://www.amazon.de/dp/B0CHX1W1XY', source: 'Amazon.de' }],
-     textMatches: [], providers: { reverseImage: 'ok', textMatch: 'ok' }, usage: { remaining: 2, limit: 3 } } },
+     textMatches: [], providers: { reverseImage: 'ok', textMatch: 'ok' }, usage: { remaining: 4, limit: 5 } } },
  { name: '2-unauffaellig', title: 'Rennrad Carbon RH 56', price: '900 € VB', seller: 'Eva', since: '01.05.2018', ship: 'Abholung',
    desc: 'Gut gepflegtes Rennrad, wurde nur bei schönem Wetter gefahren und immer trocken gelagert.\nAbholung in Köln, gerne Probefahrt.',
-   status: 200, body: { level: 'low', score: 0, findings: [], imageMatches: [], textMatches: [], providers: { reverseImage: 'ok', textMatch: 'ok' }, usage: { remaining: 1, limit: 3 } } },
+   status: 200, body: { level: 'low', score: 0, findings: [], imageMatches: [], textMatches: [], providers: { reverseImage: 'ok', textMatch: 'ok' }, usage: { remaining: 3, limit: 5 } } },
  { name: '3-limit-pro', title: 'PlayStation 5 mit 2 Controllern', price: '380 €', seller: 'Jonas', since: '12.03.2020', ship: 'Versand möglich',
    desc: 'PS5 Disc-Version, läuft einwandfrei. Zwei Controller und Ladestation dabei.',
-   status: 429, body: { error: 'limit_reached', limit: 3 } },
+   status: 429, body: { error: 'limit_reached', limit: 5 } },
 ];
 
 async function tiles() {
