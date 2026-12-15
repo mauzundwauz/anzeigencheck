@@ -16,7 +16,7 @@ Team: Thomas und Claude. Ziel: zuerst nur Chrome-Erweiterung, App später; Geld 
 - Bezahlte Suchen (SerpApi) nur nach bestandenem Limit-Check.
 - Rechte und Limits nur mit Invariantentests (SQL-Suite unter `test/`).
 - Kein Service-Rolle-Zugriff außer über gekapselte Funktionen (`consume_check`,
-  `device_plan`, `link_device`, `sync_subscription`).
+  `device_plan`, `link_device`, `sync_subscription`, `fake_shop_list`).
 - Anleihen aus Sirnox/KUPPLR (Struktur, Gate, Regeln) und WMIT (guest/trial/pro,
   Credits, Job-Muster), aber kein Fork: dieses Repo bleibt schlank.
 

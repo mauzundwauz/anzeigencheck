@@ -3,7 +3,7 @@
     "message": "{{PRODUCT_NAME}} – Betrugsprüfung für Inserate"
   },
   "ext_description": {
-    "message": "Prüft Inserate auf Kleinanzeigen, willhaben, markt.de, Vinted und eBay per Klick: Bildersuche, Textabgleich, Betrugsmuster."
+    "message": "Prüft Inserate auf Kleinanzeigen, willhaben, markt.de, Vinted und eBay: Bildersuche, Textabgleich, Betrugsmuster, Fake-Shops."
   },
   "button_check": {
     "message": "Anzeige auf Betrug prüfen"
@@ -259,5 +259,56 @@
   },
   "provider_price_missing": {
     "message": "Der Preisvergleich war gerade nicht erreichbar."
+  },
+  "shop_popup_title": {
+    "message": "Shop prüfen"
+  },
+  "shop_warning_title": {
+    "message": "Achtung: bekannter Fake-Shop"
+  },
+  "shop_listed": {
+    "message": "$1 steht auf der Liste betrügerischer Online-Shops von $2."
+  },
+  "shop_listed_on": {
+    "message": "Dort gelistet seit $1."
+  },
+  "shop_advice": {
+    "message": "Nichts bestellen, nicht im Voraus zahlen und keine Daten eingeben."
+  },
+  "shop_source_link": {
+    "message": "Mehr dazu bei $1"
+  },
+  "shop_not_listed": {
+    "message": "$1 steht nicht auf unserer Fake-Shop-Liste."
+  },
+  "shop_not_listed_hint": {
+    "message": "Die Liste umfasst $1 Shops (Stand $2). Neue Fake-Shops entstehen täglich: nicht gelistet heißt nicht sicher."
+  },
+  "shop_no_list": {
+    "message": "Die Fake-Shop-Liste ist noch nicht geladen. Prüf deine Internetverbindung und öffne das Fenster gleich noch einmal."
+  },
+  "shop_no_shop": {
+    "message": "Öffne einen Online-Shop und klick dann auf das Lupen-Symbol."
+  },
+  "shop_webrisk": {
+    "message": "Bei Google Safe Browsing prüfen"
+  },
+  "shop_webrisk_clean": {
+    "message": "Google kennt die Seite nicht als gefährlich. Das heißt nicht, dass sie sicher ist."
+  },
+  "shop_vz": {
+    "message": "Beim Fakeshop-Finder der Verbraucherzentrale prüfen (Adresse wird kopiert)"
+  },
+  "shop_auto": {
+    "message": "Automatisch warnen, wenn ich einen gelisteten Shop öffne"
+  },
+  "shop_auto_hint": {
+    "message": "Der Abgleich läuft nur in deinem Browser. Chrome fragt dafür nach dem Zugriff auf deine Tabs; besuchte Seiten werden nicht gesendet."
+  },
+  "shop_notify_title": {
+    "message": "Warnung: bekannter Fake-Shop"
+  },
+  "finding_fake_shop_link": {
+    "message": "Die Anzeige verlinkt auf $1. Dieser Shop steht auf der Liste betrügerischer Online-Shops von $2. Dort nichts bestellen oder bezahlen."
   }
 }

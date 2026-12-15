@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      :root { color-scheme: light dark; --fg: #1a1a1a; --muted: #666; --bg: #fff; --line: #e3e3e3; --red: #c62828; --redbg: #fdecea; --green: #0f7b4a; --link: #0b5cad; }
+      @media (prefers-color-scheme: dark) { :root { --fg: #eee; --muted: #aaa; --bg: #1e1f22; --line: #3a3b3f; --redbg: #3b1d1d; --red: #ff8a80; --green: #6fd3a0; --link: #8ab4f8; } }
+      body { margin: 0; width: 340px; font: 14px/1.45 system-ui, sans-serif; color: var(--fg); background: var(--bg); }
+      main { padding: 14px 16px 16px; }
+      h1 { font-size: 15px; margin: 0 0 10px; }
+      .box { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; }
+      .box.listed { border-color: var(--red); background: var(--redbg); }
+      .box.listed strong { color: var(--red); }
+      .muted { color: var(--muted); font-size: 12px; }
+      a, button.link { color: var(--link); }
+      button.link { background: none; border: 0; padding: 0; font: inherit; text-decoration: underline; cursor: pointer; text-align: left; }
+      .actions { display: grid; gap: 8px; margin-bottom: 12px; }
+      label { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; }
+      label input { margin-top: 3px; }
+      .ok { color: var(--green); }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1 data-i18n="shop_popup_title"></h1>
+      <div id="status" class="box"></div>
+      <div id="actions" class="actions" hidden>
+        <button id="webrisk" class="link" type="button" data-i18n="shop_webrisk"></button>
+        <div id="webrisk-result" class="muted"></div>
+        <button id="vz" class="link" type="button" data-i18n="shop_vz"></button>
+      </div>
+      <label><input id="auto" type="checkbox" /> <span data-i18n="shop_auto"></span></label>
+      <p class="muted" data-i18n="shop_auto_hint"></p>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

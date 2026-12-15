@@ -364,4 +364,16 @@ describe("runCheck", () => {
     expect(r.providers.linkCheck).toBe("ok");
     expect(r.findings.find((f) => f.code === "dangerous_link")?.params).toEqual({ host: "rad-info.example" });
   });
+
+  it("a link to a listed fake shop becomes a finding that names the source", async () => {
+    const ad = { ...base, description: `${base.description} Bestellen bei https://www.shop.billig-rad.example/kaufen?id=7` };
+    const fakeShops = [{ domain: "billig-rad.example", source: "Watchlist Internet", sourceUrl: null, listedOn: "2026-12-01" }];
+    const r = await runCheck(ad, { serpApiKey: undefined, fakeShops, today });
+    expect(r.findings.find((f) => f.code === "fake_shop_link")).toEqual({
+      code: "fake_shop_link",
+      weight: 50,
+      params: { host: "billig-rad.example", source: "Watchlist Internet" },
+    });
+    expect(r.level).toBe("high");
+  });
 });

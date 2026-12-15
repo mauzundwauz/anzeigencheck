@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { loadFakeShops } from "@/lib/shops/list";
 import { runCheck } from "@/lib/check/run-check";
 import { checkRequestSchema } from "@/lib/check/schema";
 import type { CheckResult } from "@/lib/check/types";
@@ -56,6 +57,7 @@ export async function POST(req: Request) {
   const result = await runCheck(parsed.data.ad, {
     serpApiKey: process.env.SERPAPI_API_KEY,
     webRiskApiKey: process.env.WEB_RISK_API_KEY,
+    fakeShops: await loadFakeShops(),
   });
   const response: CheckResult = { ...result, usage };
   return NextResponse.json(response, { headers: { "Cache-Control": "no-store" } });

@@ -42,7 +42,18 @@ export type AdminUser = {
   checksToday: number;
 };
 
-export type LogEntry = { at: string; action: string; adminEmail: string | null; targetEmail: string | null; until: string | null; note: string | null };
+export type LogEntry = {
+  at: string;
+  action: string;
+  adminEmail: string | null;
+  targetEmail: string | null;
+  until: string | null;
+  note: string | null;
+  /** Fake-shop list changes (0005): how many domains, from which source, or the removed domain. */
+  count: number;
+  source: string | null;
+  domain: string | null;
+};
 
 type Row = Record<string, unknown>;
 const num = (v: unknown) => (typeof v === "number" ? v : Number(v ?? 0) || 0);
@@ -140,6 +151,9 @@ export async function loadLog(db: SupabaseClient, limit = 20): Promise<LogEntry[
       targetEmail: str(r.target_email),
       until: str(detail.until),
       note: str(detail.note),
+      count: num(detail.count),
+      source: str(detail.source),
+      domain: str(detail.domain) ?? str(detail.first),
     };
   });
 }
@@ -165,4 +179,21 @@ function berlinOffsetMinutes(at: Date): number {
   if (!match) return 60;
   const hours = Number(match[1]);
   return hours * 60 + Math.sign(hours) * Number(match[2] ?? 0);
+}
+
+export type ShopRow = { domain: string; source: string; sourceUrl: string | null; listedOn: string | null; addedAt: string };
+
+/** Fake-shop list for the admin page, newest first. */
+export async function loadShops(db: SupabaseClient, query: string, limit = 200): Promise<{ shops: ShopRow[]; total: number }> {
+  const rows = await rpc(db, "anzeigencheck_admin_shops", { p_query: query || null, p_limit: limit });
+  return {
+    total: rows.length ? num(rows[0].total) : 0,
+    shops: rows.map((r) => ({
+      domain: String(r.domain),
+      source: String(r.source),
+      sourceUrl: str(r.source_url),
+      listedOn: str(r.listed_on),
+      addedAt: String(r.added_at),
+    })),
+  };
 }
