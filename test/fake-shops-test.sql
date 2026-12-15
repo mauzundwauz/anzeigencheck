@@ -1,4 +1,5 @@
--- Invariants F1–F6 of 0005_fake_shops. One transaction, rolled back.
+-- Invariants F1–F6 of 0005_fake_shops (run against the schema after 0006:
+-- one row per domain and source). One transaction, rolled back.
 -- Last line must read: ALL OK | t
 begin;
 
@@ -49,14 +50,16 @@ select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000a1
 insert into results select 'F2 add returns count',
   public.anzeigencheck_admin_shop_add(array['billig-shop.de', 'xn--mbel-5qa.de', 'billig-shop.de'], 'Watchlist Internet',
     'https://www.watchlist-internet.at/', '2026-12-01') = 2;
-insert into results select 'F2 add again updates', public.anzeigencheck_admin_shop_add(array['billig-shop.de'], 'Verbraucherzentrale', null, null) = 1;
+insert into results select 'F2 add again updates', public.anzeigencheck_admin_shop_add(array['billig-shop.de'], 'Watchlist Internet', null, null) = 1;
 insert into results
-  select 'F2 list shows one row per domain', count(*) = 2 and min(total) = 2
-    and bool_or(domain = 'billig-shop.de' and source = 'Verbraucherzentrale' and source_url is null and listed_on is null)
+  select 'F2 list shows one row per domain and source', count(*) = 2 and min(total) = 2
+    and bool_or(domain = 'billig-shop.de' and source = 'Watchlist Internet' and source_url is null and listed_on is null)
   from public.anzeigencheck_admin_shops(null, 50);
 insert into results
-  select 'F2 search by source', count(*) = 1 and min(domain) = 'xn--mbel-5qa.de'
-  from public.anzeigencheck_admin_shops('watchlist', 50);
+  select 'F2 search by domain', count(*) = 1 and min(domain) = 'xn--mbel-5qa.de'
+  from public.anzeigencheck_admin_shops('mbel', 50);
+insert into results
+  select 'F2 search by source', count(*) = 2 from public.anzeigencheck_admin_shops('watchlist', 50);
 insert into results
   select 'F2 search treats _ literally', count(*) = 0 from public.anzeigencheck_admin_shops('billig_shop', 50);
 
@@ -105,7 +108,7 @@ insert into results values ('F5 list only service_role',
   and has_function_privilege('service_role', 'public.anzeigencheck_fake_shop_list()', 'execute'));
 set local role service_role;
 insert into results
-  select 'F5 list content', count(*) = 1 and min(domain) = 'billig-shop.de' and min(source) = 'Verbraucherzentrale'
+  select 'F5 list content', count(*) = 1 and min(domain) = 'billig-shop.de' and min(source) = 'Watchlist Internet'
   from public.anzeigencheck_fake_shop_list();
 reset role;
 

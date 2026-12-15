@@ -300,9 +300,23 @@
         "shop_added": "{count} shop(s) added. The extension reloads the list within 6 hours.",
         "shop_removed": "The shop has been removed.",
         "shop_invalid": "The input was invalid. At least one domain and a source are needed; the link must start with https://.",
-        "error": "That did not work. Please try again."
-      }
-    }
+        "error": "That did not work. Please try again.",
+        "shop_unexcluded": "The exclusion is lifted. The next import adds the domain again if a source lists it."
+      },
+      "kindFake": "fraudulent",
+      "kindRisky": "risky",
+      "feed": "imported automatically",
+      "removeHint": "Removes the domain from all sources and excludes it from imports.",
+      "feeds": "Automatic sources",
+      "feedsLead": "Daily at 5:15 am: list of risky shops by the Czech consumer authority ČOI (commercial use allowed with attribution). What the source withdraws disappears here too.",
+      "feedsNone": "No import has run yet.",
+      "feedRun": "{source}: +{added} new, −{removed} withdrawn, {total} total",
+      "exclusions": "Excluded ({count})",
+      "exclusionsLead": "Domains you removed. The import will not add them again.",
+      "unexclude": "Lift exclusion"
+    },
+    "logShopUnexclude": "Lifted exclusion of {domain}",
+    "logFeedImport": "Import “{source}”: +{added}, −{removed}, {total} total"
   },
   "connect": {
     "title": "Connect the extension to your account",

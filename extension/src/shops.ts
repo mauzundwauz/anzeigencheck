@@ -70,11 +70,12 @@ async function warnTab(tabId: number, url: string): Promise<void> {
   const seen = await chrome.storage.session.get(key);
   if (seen[key]) return;
   await chrome.storage.session.set({ [key]: true });
+  const risky = status.match.source.kind === "risky";
   chrome.notifications.create(`shop:${tabId}`, {
     type: "basic",
     iconUrl: "icons/icon-128.png",
-    title: chrome.i18n.getMessage("shop_notify_title"),
-    message: chrome.i18n.getMessage("shop_listed", [status.match.domain, status.match.source.name]),
+    title: chrome.i18n.getMessage(risky ? "shop_notify_title_risky" : "shop_notify_title"),
+    message: chrome.i18n.getMessage(risky ? "shop_listed_risky" : "shop_listed", [status.match.domain, status.match.source.name]),
     priority: 2,
   });
 }

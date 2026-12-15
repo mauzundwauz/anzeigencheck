@@ -57,8 +57,14 @@ export function parseDomainList(text: string): { domains: string[]; invalid: str
   return { domains: [...domains], invalid };
 }
 
-/** What /api/shops serves: sources once, then [hash, source index, listed on] per domain. */
-export type ShopSource = { name: string; url: string | null };
+/**
+ * "fake": the source lists the shop as fraudulent; "risky": as risky (e.g. the
+ * Czech ČOI list). The warning is worded by kind, so the source's meaning is kept.
+ */
+export type ShopKind = "fake" | "risky";
+
+/** What /api/shops serves: sources once, then [hash, source index, listed on] per domain and source. */
+export type ShopSource = { name: string; url: string | null; kind?: ShopKind };
 export type ShopListPayload = {
   version: 1;
   generatedAt: string;
@@ -67,13 +73,15 @@ export type ShopListPayload = {
 };
 
 /** One list entry as the API reads it from the database. */
-export type FakeShop = { domain: string; source: string; sourceUrl: string | null; listedOn: string | null };
+export type FakeShop = { domain: string; source: string; sourceUrl: string | null; listedOn: string | null; kind?: ShopKind };
 
 export type ShopMatch = { domain: string; source: ShopSource; listedOn: string | null };
 
 /** Looks a visited domain up in a downloaded list. */
 export async function matchShop(domain: string, list: ShopListPayload): Promise<ShopMatch | null> {
-  const byHash = new Map(list.entries.map((e) => [e[0], e]));
+  // a domain can be listed by several sources; "fake" entries come first in the list and win
+  const byHash = new Map<string, ShopListPayload["entries"][number]>();
+  for (const e of list.entries) if (!byHash.has(e[0])) byHash.set(e[0], e);
   for (const candidate of domainCandidates(domain)) {
     const entry = byHash.get(await hashDomain(candidate));
     if (entry) {
@@ -85,6 +93,8 @@ export async function matchShop(domain: string, list: ShopListPayload): Promise<
 }
 
 export const FAKE_SHOP_LINK_WEIGHT = 50;
+/** Listed as risky (not as fraudulent): on its own a "medium" warning. */
+export const RISKY_SHOP_LINK_WEIGHT = 35;
 
 /**
  * Links (already normalised by the link check) that lead to a listed shop.
@@ -92,7 +102,11 @@ export const FAKE_SHOP_LINK_WEIGHT = 50;
  */
 export function fakeShopLinks(links: string[], shops: FakeShop[]): FakeShop[] {
   if (shops.length === 0) return [];
-  const byDomain = new Map(shops.map((s) => [s.domain, s]));
+  const byDomain = new Map<string, FakeShop>();
+  for (const s of shops) {
+    const known = byDomain.get(s.domain);
+    if (!known || (known.kind === "risky" && s.kind !== "risky")) byDomain.set(s.domain, s);
+  }
   const found = new Map<string, FakeShop>();
   for (const link of links) {
     const domain = shopDomain(link);

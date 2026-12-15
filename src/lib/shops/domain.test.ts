@@ -56,13 +56,24 @@ describe("hashed list", () => {
     const payload = await buildPayload(shops);
     expect(await matchShop("checkout.fake-shop.de", payload)).toEqual({
       domain: "fake-shop.de",
-      source: { name: "Watchlist Internet", url: "https://www.watchlist-internet.at/" },
+      source: { name: "Watchlist Internet", url: "https://www.watchlist-internet.at/", kind: "fake" },
       listedOn: "2026-12-01",
     });
     expect(await matchShop("de", payload)).toBeNull();
     expect(await matchShop("echter-shop.de", payload)).toBeNull();
     const sub = await buildPayload([{ domain: "shop.example.de", source: "X", sourceUrl: null, listedOn: null }]);
     expect(await matchShop("example.de", sub)).toBeNull();
+  });
+
+  it("prefers a fake entry over a risky one for the same domain", async () => {
+    const both = [
+      { domain: "beide.cz", source: "Watchlist Internet", sourceUrl: null, listedOn: null, kind: "fake" as const },
+      { domain: "beide.cz", source: "ČOI", sourceUrl: null, listedOn: null, kind: "risky" as const },
+    ];
+    const payload = await buildPayload(both);
+    expect(payload.entries).toHaveLength(2);
+    expect((await matchShop("beide.cz", payload))?.source.kind).toBe("fake");
+    expect(fakeShopLinks(["https://beide.cz/"], [...both].reverse())[0].kind).toBe("fake");
   });
 
   it("finds listing links to listed shops", () => {

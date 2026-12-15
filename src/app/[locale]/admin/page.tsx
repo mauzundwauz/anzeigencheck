@@ -279,10 +279,14 @@ export default async function AdminPage({ params, searchParams }: { params: Prom
                           ? t("logShopAdd", { count: l.count, source: l.source ?? "–", domain: l.domain ?? "" })
                           : l.action === "shop_remove"
                             ? t("logShopRemove", { domain: l.domain ?? "" })
-                            : t("logRevoke", { target: l.targetEmail ?? t("deleted") })}
+                            : l.action === "shop_unexclude"
+                              ? t("logShopUnexclude", { domain: l.domain ?? "" })
+                              : l.action === "feed_import"
+                                ? t("logFeedImport", { source: l.source ?? "–", added: l.added, removed: l.removed, total: l.total })
+                                : t("logRevoke", { target: l.targetEmail ?? t("deleted") })}
                       {l.note ? ` („${l.note}“)` : ""}
                     </span>
-                    <span className="text-muted">{t("logBy", { admin: l.adminEmail ?? t("deleted") })}</span>
+                    {l.action !== "feed_import" && <span className="text-muted">{t("logBy", { admin: l.adminEmail ?? t("deleted") })}</span>}
                   </li>
                 ))}
               </ul>
