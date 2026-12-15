@@ -26,6 +26,7 @@ abgefragt wird. Das Paket baut `npm run ext:zip` (→ `extension/anzeigenlupe-<v
 | Sprachen | Deutsch (Standard), Englisch |
 | Symbol | `extension/icons/icon-128.png` |
 | Kleine Werbekachel 440×280 | `docs/store/promo-de-440x280.png` / `promo-en-440x280.png` |
+| Große Werbekachel 1400×560 (optional) | `docs/store/marquee-de-1400x560.png` / `marquee-en-1400x560.png` |
 | Screenshots 1280×800 | `docs/store/screenshots/de-*.png` / `en-*.png` |
 
 ## Texte Deutsch

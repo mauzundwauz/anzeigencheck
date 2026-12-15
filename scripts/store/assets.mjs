@@ -81,12 +81,33 @@ async function screenshots(lang) {
   }
 }
 
+// Marquee tile 1400x560: name and tagline left, the high-risk result panel from the screenshot right.
+async function marquee() {
+  const b = await chromium.launch();
+  for (const lang of Object.keys(taglines)) {
+    const shot = path.join(out, "screenshots", `${lang}-1-hohes-risiko.png`);
+    if (!fs.existsSync(shot)) continue;
+    const img = `data:image/png;base64,${fs.readFileSync(shot).toString("base64")}`;
+    const p = await b.newPage({ viewport: { width: 1400, height: 560 }, deviceScaleFactor: 1 });
+    await p.setContent(
+      `<html><body style="margin:0;width:1400px;height:560px;background:linear-gradient(135deg,#f4f7f5,#dfeee5);display:flex;align-items:center;justify-content:space-between;padding:0 80px;box-sizing:border-box;font-family:system-ui,sans-serif;overflow:hidden">` +
+        `<div style="display:flex;align-items:center;gap:36px">${icon.replace('width="120" height="120"', 'width="170" height="170"')}<div><div style="font-size:64px;font-weight:800;color:#0f3d27">${name}</div><div style="font-size:30px;color:#2b4a3a;margin-top:14px;line-height:1.3;max-width:460px">${taglines[lang]}</div></div></div>` +
+        `<div style="width:556px;height:418px;border-radius:14px;box-shadow:0 18px 50px rgba(15,61,39,.25);background:url(${img}) -658px -239px no-repeat;flex:none"></div>` +
+        `</body></html>`,
+    );
+    await p.screenshot({ path: path.join(out, `marquee-${lang}-1400x560.png`) });
+  }
+  await b.close();
+}
+
 (async () => {
   await tiles();
+  if (process.env.STORE_MARQUEE) return marquee();
   // Chromium picks the extension UI language from the process locale.
   const lang = process.env.STORE_LANG;
   if (lang) return screenshots(lang);
   for (const l of ["de", "en"]) execFileSync(process.execPath, [self], { stdio: "inherit", env: { ...process.env, STORE_LANG: l, LANGUAGE: l, LANG: `${l}_DE.UTF-8` } });
+  await marquee();
 })().catch((e) => {
   console.error(e);
   process.exit(1);
