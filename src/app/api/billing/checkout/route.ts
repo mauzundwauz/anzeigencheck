@@ -44,7 +44,11 @@ export async function POST(req: Request) {
     custom_text: { submit: { message: legal("consent.stripeNote") } },
     success_url: `${origin}/${locale}/account?billing=success`,
     cancel_url: `${origin}/${locale}/account?billing=canceled`,
+  }).catch((err: unknown) => {
+    // e.g. a one-off price in subscription mode: show "unavailable" instead of a 500 page
+    console.error("stripe checkout failed", err);
+    return null;
   });
-  if (!session.url) return NextResponse.redirect(`${origin}/${locale}/account?billing=unavailable`, 303);
+  if (!session?.url) return NextResponse.redirect(`${origin}/${locale}/account?billing=unavailable`, 303);
   return NextResponse.redirect(session.url, 303);
 }
