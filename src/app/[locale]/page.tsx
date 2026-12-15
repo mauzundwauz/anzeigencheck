@@ -41,7 +41,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <main>
         {/* Hero */}
         <section className="bg-hero-glow overflow-hidden">
-          <div className="mx-auto grid max-w-[1024px] items-center gap-6 px-4 pb-10 pt-8 sm:px-6 lg:grid-cols-[0.95fr_1.05fr] lg:pb-2">
+          <div className="mx-auto grid max-w-[1024px] items-center gap-6 px-4 pb-10 pt-8 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:pb-8">
             <div className="lg:pb-6">
               <p className="inline-flex items-center gap-2 rounded-lg bg-[#0e6b4a]/70 px-3 py-1.5 font-display text-[14px] font-semibold text-white">
                 <BadgeCheck className="size-[18px] text-accent" aria-hidden /> {t("hero.eyebrow")}
@@ -65,13 +65,15 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               </p>
             </div>
             <div className="relative -mx-4 sm:mx-0">
+              {/* Soft glow below the laptop so it sits on the hero instead of floating */}
+              <div aria-hidden className="pointer-events-none absolute inset-x-[8%] bottom-[2%] h-[22%] rounded-[50%] bg-accent/25 blur-3xl" />
               <Image
                 src="/design/hero-laptop.webp"
                 alt={t("hero.visualAlt")}
                 width={1200}
                 height={737}
                 priority
-                className="w-full"
+                className="relative w-full drop-shadow-[0_24px_30px_rgba(0,0,0,0.45)] lg:-ml-[6%] lg:w-[110%] lg:max-w-none"
               />
             </div>
           </div>
