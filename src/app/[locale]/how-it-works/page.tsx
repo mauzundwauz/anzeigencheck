@@ -64,10 +64,10 @@ export default async function HowItWorksPage({ params }: { params: Promise<{ loc
             <Image
               src="/design/hero-laptop.webp"
               alt=""
-              width={1008}
-              height={760}
+              width={1200}
+              height={737}
               priority
-              className="w-full [mask-image:radial-gradient(ellipse_72%_70%_at_52%_50%,#000_72%,transparent_100%)]"
+              className="w-full"
             />
           </div>
         </section>

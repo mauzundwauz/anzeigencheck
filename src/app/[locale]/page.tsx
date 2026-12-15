@@ -68,10 +68,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               <Image
                 src="/design/hero-laptop.webp"
                 alt={t("hero.visualAlt")}
-                width={1008}
-                height={760}
+                width={1200}
+                height={737}
                 priority
-                className="w-full lg:ml-[-4%] lg:w-[112%] lg:max-w-none [mask-image:radial-gradient(ellipse_72%_70%_at_52%_50%,#000_72%,transparent_100%)]"
+                className="w-full"
               />
             </div>
           </div>
