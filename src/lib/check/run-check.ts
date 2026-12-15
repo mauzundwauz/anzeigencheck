@@ -13,7 +13,7 @@ import { exactTextSearch, marketPrices, reverseImageSearch } from "./providers";
 import { priceFindings, priceQuery } from "./price";
 import { scoreFindings, sortFindings } from "./scoring";
 import type { AdSnapshot, CheckResult, SearchHit } from "./types";
-import { FAKE_SHOP_LINK_WEIGHT, fakeShopLinks, type FakeShop } from "../shops/domain";
+import { FAKE_SHOP_LINK_WEIGHT, fakeShopLinks, RISKY_SHOP_LINK_WEIGHT, type FakeShop } from "../shops/domain";
 import { checkLinks, extractLinks, linkFindings } from "./webrisk";
 
 export type CheckDeps = {
@@ -59,7 +59,13 @@ export async function runCheck(ad: AdSnapshot, deps: CheckDeps): Promise<Omit<Ch
     ...imageFindings(imageMatches, ad.seller.isCommercial, place),
     ...textFindings(textMatches, ad.seller.isCommercial, place),
     ...linkFindings(links),
-    ...(fakeShop ? [{ code: "fake_shop_link" as const, weight: FAKE_SHOP_LINK_WEIGHT, params: { host: fakeShop.domain, source: fakeShop.source } }] : []),
+    ...(fakeShop
+      ? [
+          fakeShop.kind === "risky"
+            ? { code: "risky_shop_link" as const, weight: RISKY_SHOP_LINK_WEIGHT, params: { host: fakeShop.domain, source: fakeShop.source } }
+            : { code: "fake_shop_link" as const, weight: FAKE_SHOP_LINK_WEIGHT, params: { host: fakeShop.domain, source: fakeShop.source } },
+        ]
+      : []),
     ...(market ? priceFindings(ad.price, market.prices) : []),
   ]);
 

@@ -310,5 +310,17 @@
   },
   "finding_fake_shop_link": {
     "message": "The listing links to $1. This shop is on the list of fraudulent online shops by $2. Do not order or pay there."
+  },
+  "shop_warning_title_risky": {
+    "message": "Caution: risky shop"
+  },
+  "shop_listed_risky": {
+    "message": "$1 is on the list of risky online shops by $2."
+  },
+  "shop_notify_title_risky": {
+    "message": "Caution: risky shop"
+  },
+  "finding_risky_shop_link": {
+    "message": "The listing links to $1. This shop is on the list of risky online shops by $2. Better not to order there."
   }
 }

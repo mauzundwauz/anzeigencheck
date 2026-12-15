@@ -24,8 +24,9 @@ function renderStatus(status: ShopStatus) {
   if (status.kind === "listed") {
     const { match } = status;
     box.classList.add("listed");
-    box.append(el("strong", t("shop_warning_title")));
-    box.append(el("p", t("shop_listed", [match.domain, match.source.name])));
+    const risky = match.source.kind === "risky";
+    box.append(el("strong", t(risky ? "shop_warning_title_risky" : "shop_warning_title")));
+    box.append(el("p", t(risky ? "shop_listed_risky" : "shop_listed", [match.domain, match.source.name])));
     if (match.listedOn) box.append(el("p", t("shop_listed_on", [date(match.listedOn)])));
     box.append(el("p", t("shop_advice")));
     if (match.source.url) {

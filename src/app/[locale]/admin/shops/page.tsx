@@ -4,14 +4,14 @@ import { getFormatter, getTranslations, setRequestLocale } from "next-intl/serve
 import { Link, redirect } from "@/i18n/navigation";
 import { SiteHeader } from "@/components/site/header";
 import { isAdmin } from "@/lib/account/account";
-import { loadShops, type ShopRow } from "@/lib/admin/admin";
+import { loadExclusions, loadFeedImports, loadShops, type LogEntry, type ShopRow } from "@/lib/admin/admin";
 import { createClient } from "@/lib/supabase/server";
-import { addShops, removeShop } from "../actions";
+import { addShops, removeShop, unexcludeShop } from "../actions";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Fake-Shops · Admin · Anzeigenlupe", robots: { index: false, follow: false } };
 
-const NOTICES = ["shop_added", "shop_removed", "shop_invalid", "error"] as const;
+const NOTICES = ["shop_added", "shop_removed", "shop_unexcluded", "shop_invalid", "error"] as const;
 type Search = { q?: string; notice?: string; count?: string; skipped?: string };
 
 export default async function AdminShopsPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<Search> }) {
@@ -34,14 +34,16 @@ export default async function AdminShopsPage({ params, searchParams }: { params:
   const skipped = (sp.skipped ?? "").trim().slice(0, 1000);
   let shops: ShopRow[] = [];
   let total = 0;
+  let exclusions: { domain: string; excludedAt: string }[] = [];
+  let imports: LogEntry[] = [];
   let failed = false;
   try {
-    ({ shops, total } = await loadShops(supabase, query));
+    [{ shops, total }, exclusions, imports] = await Promise.all([loadShops(supabase, query), loadExclusions(supabase), loadFeedImports(supabase)]);
   } catch {
     failed = true;
   }
   const date = (iso: string | null) => (iso ? format.dateTime(new Date(iso), { dateStyle: "medium", timeZone: "Europe/Berlin" }) : "–");
-  const ok = notice === "shop_added" || notice === "shop_removed";
+  const ok = notice === "shop_added" || notice === "shop_removed" || notice === "shop_unexcluded";
 
   return (
     <>
@@ -113,12 +115,55 @@ export default async function AdminShopsPage({ params, searchParams }: { params:
                           s.source
                         )}
                         {" · "}
+                        {t(s.kind === "risky" ? "kindRisky" : "kindFake")}
+                        {s.feed ? ` · ${t("feed")}` : ""}
+                        {" · "}
                         {t("rowDates", { listed: date(s.listedOn), added: date(s.addedAt) })}
                       </p>
                     </div>
                     <form action={removeShop}>
                       <input type="hidden" name="domain" value={s.domain} />
+                      <span className="sr-only">{t("removeHint")}</span>
                       <button type="submit" className="btn btn-ghost text-sm">{t("remove")}</button>
+                    </form>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        )}
+
+        {!failed && (
+          <section className="mt-10 rounded-2xl border border-line bg-surface p-5 sm:p-6" aria-labelledby="feeds">
+            <h2 id="feeds" className="text-lg font-bold">{t("feeds")}</h2>
+            <p className="mt-1 text-sm text-muted">{t("feedsLead")}</p>
+            {imports.length === 0 ? (
+              <p className="mt-3 text-sm text-muted">{t("feedsNone")}</p>
+            ) : (
+              <ul className="mt-3 space-y-1 text-sm">
+                {imports.map((l, i) => (
+                  <li key={`${l.at}-${i}`}>
+                    <span className="text-muted">{format.dateTime(new Date(l.at), { dateStyle: "short", timeStyle: "short", timeZone: "Europe/Berlin" })}</span>{" "}
+                    {t("feedRun", { source: l.source ?? "–", added: l.added, removed: l.removed, total: l.total })}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        )}
+
+        {!failed && (
+          <section className="mt-10" aria-labelledby="exclusions">
+            <h2 id="exclusions" className="text-lg font-bold">{t("exclusions", { count: exclusions.length })}</h2>
+            <p className="mt-1 text-sm text-muted">{t("exclusionsLead")}</p>
+            {exclusions.length > 0 && (
+              <ul className="mt-3 divide-y divide-line rounded-2xl border border-line bg-surface">
+                {exclusions.map((e) => (
+                  <li key={e.domain} className="flex flex-wrap items-center justify-between gap-3 px-4 py-2 text-sm">
+                    <span className="font-mono">{e.domain}</span>
+                    <form action={unexcludeShop}>
+                      <input type="hidden" name="domain" value={e.domain} />
+                      <button type="submit" className="btn btn-ghost text-sm">{t("unexclude")}</button>
                     </form>
                   </li>
                 ))}

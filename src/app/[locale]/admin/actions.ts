@@ -86,3 +86,12 @@ export async function removeShop(form: FormData) {
   const { error } = await supabase.rpc("anzeigencheck_admin_shop_remove", { p_domain: domain });
   return shopsDone(error ? "error" : "shop_removed");
 }
+
+export async function unexcludeShop(form: FormData) {
+  const domain = shopDomain(String(form.get("domain") ?? ""));
+  if (!domain) return shopsDone("shop_invalid");
+  const supabase = await createClient();
+  if (!supabase) return shopsDone("error");
+  const { error } = await supabase.rpc("anzeigencheck_admin_shop_unexclude", { p_domain: domain });
+  return shopsDone(error ? "error" : "shop_unexcluded");
+}

@@ -26,6 +26,7 @@ export async function loadFakeShops(now = Date.now()): Promise<FakeShop[]> {
     source: String(r.source),
     sourceUrl: typeof r.source_url === "string" ? r.source_url : null,
     listedOn: typeof r.listed_on === "string" ? r.listed_on : null,
+    kind: r.kind === "risky" ? ("risky" as const) : ("fake" as const),
   }));
   cache = { at: now, shops };
   return shops;
@@ -37,10 +38,11 @@ export async function buildPayload(shops: FakeShop[], now = new Date()): Promise
   const index = new Map<string, number>();
   const entries: ShopListPayload["entries"] = [];
   for (const s of shops) {
-    const key = `${s.source}\n${s.sourceUrl ?? ""}`;
+    const kind = s.kind ?? "fake";
+    const key = `${s.source}\n${s.sourceUrl ?? ""}\n${kind}`;
     let i = index.get(key);
     if (i === undefined) {
-      i = sources.push({ name: s.source, url: s.sourceUrl }) - 1;
+      i = sources.push({ name: s.source, url: s.sourceUrl, kind }) - 1;
       index.set(key, i);
     }
     entries.push([await hashDomain(s.domain), i, s.listedOn]);

@@ -53,6 +53,10 @@ export type LogEntry = {
   count: number;
   source: string | null;
   domain: string | null;
+  /** Daily feed import (0006). */
+  added: number;
+  removed: number;
+  total: number;
 };
 
 type Row = Record<string, unknown>;
@@ -154,6 +158,9 @@ export async function loadLog(db: SupabaseClient, limit = 20): Promise<LogEntry[
       count: num(detail.count),
       source: str(detail.source),
       domain: str(detail.domain) ?? str(detail.first),
+      added: num(detail.added),
+      removed: num(detail.removed),
+      total: num(detail.total),
     };
   });
 }
@@ -181,7 +188,7 @@ function berlinOffsetMinutes(at: Date): number {
   return hours * 60 + Math.sign(hours) * Number(match[2] ?? 0);
 }
 
-export type ShopRow = { domain: string; source: string; sourceUrl: string | null; listedOn: string | null; addedAt: string };
+export type ShopRow = { domain: string; source: string; sourceUrl: string | null; listedOn: string | null; addedAt: string; kind: "fake" | "risky"; feed: string | null };
 
 /** Fake-shop list for the admin page, newest first. */
 export async function loadShops(db: SupabaseClient, query: string, limit = 200): Promise<{ shops: ShopRow[]; total: number }> {
@@ -194,6 +201,19 @@ export async function loadShops(db: SupabaseClient, query: string, limit = 200):
       sourceUrl: str(r.source_url),
       listedOn: str(r.listed_on),
       addedAt: String(r.added_at),
+      kind: r.kind === "risky" ? "risky" : "fake",
+      feed: str(r.feed),
     })),
   };
+}
+
+/** Domains an admin removed; imports skip them until the exclusion is lifted. */
+export async function loadExclusions(db: SupabaseClient, limit = 100): Promise<{ domain: string; excludedAt: string }[]> {
+  const rows = await rpc(db, "anzeigencheck_admin_shop_exclusions", { p_limit: limit });
+  return rows.map((r) => ({ domain: String(r.domain), excludedAt: String(r.excluded_at) }));
+}
+
+/** Latest feed imports from the admin log (newest first). */
+export async function loadFeedImports(db: SupabaseClient): Promise<LogEntry[]> {
+  return (await loadLog(db, 100)).filter((l) => l.action === "feed_import").slice(0, 5);
 }

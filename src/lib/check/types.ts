@@ -65,6 +65,7 @@ export type FindingCode =
   | "overpayment"
   | "dangerous_link"
   | "fake_shop_link"
+  | "risky_shop_link"
   | "image_in_other_listing_unclear"
   | "image_on_overview_pages"
   | "also_listed_nearby"

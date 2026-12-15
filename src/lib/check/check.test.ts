@@ -376,4 +376,15 @@ describe("runCheck", () => {
     });
     expect(r.level).toBe("high");
   });
+
+  it("a link to a shop listed as risky is a medium warning with the source", async () => {
+    const ad = { ...base, description: `${base.description} Bestellen bei https://riskant-shop.cz/` };
+    const fakeShops = [{ domain: "riskant-shop.cz", source: "ČOI", sourceUrl: null, listedOn: null, kind: "risky" as const }];
+    const r = await runCheck(ad, { serpApiKey: undefined, fakeShops, today });
+    expect(r.findings.find((f) => f.code === "risky_shop_link")).toEqual({
+      code: "risky_shop_link",
+      weight: 35,
+      params: { host: "riskant-shop.cz", source: "ČOI" },
+    });
+  });
 });

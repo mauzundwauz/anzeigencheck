@@ -310,5 +310,17 @@
   },
   "finding_fake_shop_link": {
     "message": "Die Anzeige verlinkt auf $1. Dieser Shop steht auf der Liste betrügerischer Online-Shops von $2. Dort nichts bestellen oder bezahlen."
+  },
+  "shop_warning_title_risky": {
+    "message": "Vorsicht: riskanter Shop"
+  },
+  "shop_listed_risky": {
+    "message": "$1 steht auf der Liste riskanter Online-Shops von $2."
+  },
+  "shop_notify_title_risky": {
+    "message": "Vorsicht: riskanter Shop"
+  },
+  "finding_risky_shop_link": {
+    "message": "Die Anzeige verlinkt auf $1. Dieser Shop steht auf der Liste riskanter Online-Shops von $2. Dort lieber nichts bestellen."
   }
 }

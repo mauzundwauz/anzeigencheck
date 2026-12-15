@@ -300,9 +300,23 @@
         "shop_added": "{count} Shop(s) eingetragen. Die Erweiterung lädt die Liste spätestens nach 6 Stunden neu.",
         "shop_removed": "Der Shop ist entfernt.",
         "shop_invalid": "Die Eingabe war ungültig. Es braucht mindestens eine Domain und eine Quelle; der Link muss mit https:// beginnen.",
-        "error": "Das hat nicht geklappt. Bitte noch einmal versuchen."
-      }
-    }
+        "error": "Das hat nicht geklappt. Bitte noch einmal versuchen.",
+        "shop_unexcluded": "Der Ausschluss ist aufgehoben. Beim nächsten Import kommt die Domain wieder, falls eine Quelle sie führt."
+      },
+      "kindFake": "betrügerisch",
+      "kindRisky": "riskant",
+      "feed": "automatisch importiert",
+      "removeHint": "Entfernt die Domain aus allen Quellen und schließt sie vom Import aus.",
+      "feeds": "Automatische Quellen",
+      "feedsLead": "Täglich um 5:15 Uhr: Liste riskanter Shops der tschechischen Verbraucherschutzbehörde ČOI (kommerzielle Nutzung mit Quellenangabe erlaubt). Was die Quelle streicht, verschwindet hier auch.",
+      "feedsNone": "Noch kein Import gelaufen.",
+      "feedRun": "{source}: +{added} neu, −{removed} zurückgezogen, {total} gesamt",
+      "exclusions": "Ausgeschlossen ({count})",
+      "exclusionsLead": "Domains, die du entfernt hast. Der Import trägt sie nicht wieder ein.",
+      "unexclude": "Ausschluss aufheben"
+    },
+    "logShopUnexclude": "Ausschluss für {domain} aufgehoben",
+    "logFeedImport": "Import „{source}“: +{added}, −{removed}, {total} gesamt"
   },
   "connect": {
     "title": "Erweiterung mit Konto verbinden",
