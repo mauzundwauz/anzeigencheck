@@ -52,6 +52,9 @@ Was geprüft wird
 • Chat-Prüfung: Nachrichten markieren, Rechtsklick, prüfen. Erkennt falsche „Geld erhalten“-Links,
   Fragen nach Kartendaten oder SMS-Codes, Ausweisfotos, Kurier- und Überzahlungs-Maschen.
   Läuft direkt in deinem Browser.
+• Fake-Shop-Warnung: Klick auf das Lupen-Symbol in einem Online-Shop zeigt, ob der Shop auf einer
+  öffentlichen Fake-Shop-Liste steht. Auf Wunsch warnt Anzeigenlupe automatisch, sobald du einen
+  gelisteten Shop öffnest. Der Abgleich läuft in deinem Browser.
 • Link-Prüfung: Links in Anzeige oder Chat werden mit Google Safe Browsing (Web Risk) abgeglichen,
   bekannte Phishing- und Schadseiten werden gemeldet.
 
@@ -97,6 +100,9 @@ What is checked
   "I'm abroad right now", brand-new account selling expensive items and more.
 • Chat check: mark messages, right-click, check. Spots fake "receive your money" links, requests for
   card details or SMS codes, ID photos, courier and overpayment tricks. Runs right in your browser.
+• Fake shop warning: click the magnifier icon in an online shop to see whether the shop is on a
+  public fake shop list. If you like, Anzeigenlupe warns you automatically when you open a listed
+  shop. The match runs in your browser.
 • Link check: links in a listing or chat are matched against Google Safe Browsing (Web Risk);
   known phishing and malware sites are flagged.
 
@@ -119,7 +125,8 @@ Note: the result is an assessment, not a verdict. Anzeigenlupe is independent an
 ## Datenschutz-Angaben im Dashboard („Privacy practices“)
 
 **Einziger Zweck (single purpose):**
-Inserate auf Kleinanzeigen, willhaben, markt.de, Vinted und eBay auf Betrugsmerkmale prüfen und das Ergebnis auf der Anzeigenseite anzeigen.
+Käufer beim Online-Kauf vor Betrug schützen: Inserate auf Kleinanzeigen, willhaben, markt.de, Vinted und eBay
+auf Betrugsmerkmale prüfen und vor bekannten Fake-Shops warnen.
 
 **Begründung der Berechtigungen:**
 
@@ -128,8 +135,11 @@ Inserate auf Kleinanzeigen, willhaben, markt.de, Vinted und eBay auf Betrugsmerk
 | `storage` | Speichert lokal eine zufällige Geräte-ID für das kostenlose Tageslimit und die Verbindung zum Pro-Konto. |
 | Host `https://anzeigenlupe.de/*` | Die Erweiterung schickt die geöffnete Anzeige zur Prüfung an unsere API und erhält das Ergebnis. |
 | `contextMenus` | Eintrag „Markierten Chat prüfen“ im Rechtsklick-Menü, nur auf den unterstützten Plattformen und nur bei markiertem Text. |
+| `activeTab` | Prüft nach Klick auf das Lupen-Symbol, ob der Shop im aktuellen Tab auf der Fake-Shop-Liste steht. |
+| `alarms` | Lädt die Fake-Shop-Liste alle 6 Stunden neu. |
+| `notifications` | Warnt, wenn ein gelisteter Fake-Shop geöffnet wird (nur wenn der Nutzer die automatische Warnung einschaltet). |
+| `tabs` (optional) | Wird erst angefragt, wenn der Nutzer die automatische Warnung einschaltet. Die Adresse des Tabs wird nur lokal mit der Liste abgeglichen und nicht gesendet. |
 | Content Script auf `https://www.kleinanzeigen.de/*`, `https://www.willhaben.at/*`, `https://www.markt.de/*`, `https://www.vinted.de/*`, `https://www.vinted.at/*`, `https://www.ebay.de/*`, `https://www.ebay.at/*` | Auf Anzeigenseiten: liest Titel, Preis, Beschreibung, Foto-URL und Verkäuferangaben und zeigt Knopf und Ergebnis an. Auf Nachrichtenseiten: prüft vom Nutzer markierten Chat-Text direkt im Browser; gesendet wird er nur, wenn ein Pro-Nutzer die KI-Analyse startet, und dann ohne Namen, Nummern und Adressen. Links daraus (ohne Parameter) nur auf Klick „Links prüfen“. |
-
 | Content Script auf `https://itm.ebaydesc.com/*`, `https://vi.vipr.ebaydesc.com/*` (in Frames) | eBay zeigt die Artikelbeschreibung in einem eingebetteten Frame auf diesem Host. Das Skript gibt deren sichtbaren Text nur auf Anfrage der eBay-Artikelseite an die Erweiterung zurück, damit sie mitgeprüft wird. |
 
 **Remote Code:** Nein. Der gesamte Code ist im Paket enthalten.
@@ -147,3 +157,17 @@ Inserate auf Kleinanzeigen, willhaben, markt.de, Vinted und eBay auf Betrugsmerk
 
 Eine beliebige Anzeige auf https://www.kleinanzeigen.de (oder willhaben.at, markt.de, vinted.de) öffnen und unter dem Titel auf
 „Anzeige auf Betrug prüfen“ klicken. Ohne Konto sind 5 Prüfungen pro Tag frei.
+Fake-Shop-Warnung: einen beliebigen Online-Shop öffnen und auf das Lupen-Symbol in der Symbolleiste klicken.
+
+## Hochladen Schritt für Schritt
+
+1. Paket bauen: `npm run ext:zip` → `extension/anzeigenlupe-<version>.zip` (spricht `https://anzeigenlupe.de` an).
+2. [Developer Dashboard](https://chrome.google.com/webstore/devconsole) → **Neues Element** → ZIP hochladen.
+3. **Store-Eintrag:** Texte oben (Deutsch), dann unter Sprachen Englisch hinzufügen; Symbol, Werbekachel und
+   Screenshots aus `docs/store/`; Kategorie, Website `https://anzeigenlupe.de`, Support-Adresse.
+4. **Datenschutz:** Einziger Zweck, Begründungen, Remote Code, Datennutzung wie oben; Datenschutz-URL
+   `https://anzeigenlupe.de/de/privacy`.
+5. **Vertrieb:** Öffentlich, alle Länder (oder nur DE/AT/CH), kostenlos.
+6. **Zur Überprüfung einreichen.** Prüfung dauert meist 1–3 Werktage, bei vielen Berechtigungen auch länger.
+7. Nach der Freigabe den Store-Link in Vercel als `NEXT_PUBLIC_CHROME_STORE_URL` (Production) eintragen und neu
+   deployen; dann zeigt die Webseite den Installieren-Knopf.
