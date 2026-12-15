@@ -91,7 +91,10 @@ export default async function AdminPage({ params, searchParams }: { params: Prom
             <h1 className="text-3xl font-extrabold tracking-tight">{t("title")}</h1>
             <p className="mt-1 text-sm text-muted">{t("lead", { email: user.email ?? "" })}</p>
           </div>
-          <Link href="/account" className="btn btn-ghost text-sm">{t("toAccount")}</Link>
+          <div className="flex flex-wrap gap-2">
+            <Link href="/admin/shops" className="btn btn-ghost text-sm">{t("shops.nav")}</Link>
+            <Link href="/account" className="btn btn-ghost text-sm">{t("toAccount")}</Link>
+          </div>
         </div>
 
         {notice && (
@@ -272,7 +275,11 @@ export default async function AdminPage({ params, searchParams }: { params: Prom
                     <span>
                       {l.action === "gift_pro"
                         ? t("logGift", { target: l.targetEmail ?? t("deleted"), until: l.until ? date(l.until) : t("noEnd") })
-                        : t("logRevoke", { target: l.targetEmail ?? t("deleted") })}
+                        : l.action === "shop_add"
+                          ? t("logShopAdd", { count: l.count, source: l.source ?? "–", domain: l.domain ?? "" })
+                          : l.action === "shop_remove"
+                            ? t("logShopRemove", { domain: l.domain ?? "" })
+                            : t("logRevoke", { target: l.targetEmail ?? t("deleted") })}
                       {l.note ? ` („${l.note}“)` : ""}
                     </span>
                     <span className="text-muted">{t("logBy", { admin: l.adminEmail ?? t("deleted") })}</span>

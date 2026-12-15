@@ -13,11 +13,14 @@ import { exactTextSearch, marketPrices, reverseImageSearch } from "./providers";
 import { priceFindings, priceQuery } from "./price";
 import { scoreFindings, sortFindings } from "./scoring";
 import type { AdSnapshot, CheckResult, SearchHit } from "./types";
+import { FAKE_SHOP_LINK_WEIGHT, fakeShopLinks, type FakeShop } from "../shops/domain";
 import { checkLinks, extractLinks, linkFindings } from "./webrisk";
 
 export type CheckDeps = {
   serpApiKey: string | undefined;
   webRiskApiKey?: string;
+  /** Fake-shop list (0005); links to a listed shop are a finding that names the source. */
+  fakeShops?: FakeShop[];
   fetchImpl?: typeof fetch;
   today?: Date;
 };
@@ -37,10 +40,12 @@ export async function runCheck(ad: AdSnapshot, deps: CheckDeps): Promise<Omit<Ch
   // one extra paid search, so only where it matters: expensive items from private eBay sellers
   const comparePrice = ad.platform === "ebay" && !ad.seller.isCommercial && ad.price !== null && ad.price >= EXPENSIVE_EUR;
 
+  const adLinks = extractLinks(`${ad.title}\n${ad.description}`);
+  const fakeShop = fakeShopLinks(adLinks, deps.fakeShops ?? [])[0];
   const [image, text, links, market] = await Promise.all([
     reverseImageSearch(ad.imageUrls[0], deps.serpApiKey, fetchImpl),
     exactTextSearch(phrase, deps.serpApiKey, fetchImpl),
-    checkLinks(extractLinks(`${ad.title}\n${ad.description}`), deps.webRiskApiKey, fetchImpl),
+    checkLinks(adLinks, deps.webRiskApiKey, fetchImpl),
     comparePrice ? marketPrices(priceQuery(ad.title), deps.serpApiKey, fetchImpl) : null,
   ]);
 
@@ -54,6 +59,7 @@ export async function runCheck(ad: AdSnapshot, deps: CheckDeps): Promise<Omit<Ch
     ...imageFindings(imageMatches, ad.seller.isCommercial, place),
     ...textFindings(textMatches, ad.seller.isCommercial, place),
     ...linkFindings(links),
+    ...(fakeShop ? [{ code: "fake_shop_link" as const, weight: FAKE_SHOP_LINK_WEIGHT, params: { host: fakeShop.domain, source: fakeShop.source } }] : []),
     ...(market ? priceFindings(ad.price, market.prices) : []),
   ]);
 

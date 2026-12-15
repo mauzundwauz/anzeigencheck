@@ -273,7 +273,36 @@
     "logRevoke": "Ended gift for {target}",
     "logBy": "by {admin}",
     "noEnd": "further notice",
-    "deleted": "deleted account"
+    "deleted": "deleted account",
+    "logShopAdd": "Added {count} fake shop(s) from “{source}” ({domain} …)",
+    "logShopRemove": "Removed fake shop {domain}",
+    "shops": {
+      "nav": "Fake-shop list",
+      "title": "Fake-shop list",
+      "lead": "The extension warns about these shops and always names the source. Only add domains that a source publicly lists as fake shops and whose data we may use (partnership or permission).",
+      "back": "Back to overview",
+      "error": "The list could not be loaded. Has migration 0005 been applied?",
+      "add": "Add shops",
+      "addHint": "One domain or address per line. www., https:// and paths are removed. If a domain is already listed, its source and date are replaced.",
+      "domains": "Domains",
+      "source": "Source (shown to users)",
+      "sourceUrl": "Link to the source (optional)",
+      "listedOn": "Listed there since (optional)",
+      "submit": "Add",
+      "list": "Listed shops ({count})",
+      "search": "Search",
+      "searchPlaceholder": "Domain or source",
+      "empty": "No shops listed yet.",
+      "rowDates": "listed since {listed}, added {added}",
+      "remove": "Remove",
+      "skipped": "Not recognised and skipped: {list}",
+      "notice": {
+        "shop_added": "{count} shop(s) added. The extension reloads the list within 6 hours.",
+        "shop_removed": "The shop has been removed.",
+        "shop_invalid": "The input was invalid. At least one domain and a source are needed; the link must start with https://.",
+        "error": "That did not work. Please try again."
+      }
+    }
   },
   "connect": {
     "title": "Connect the extension to your account",
@@ -289,7 +318,7 @@
   },
   "privacy": {
     "title": "Privacy policy",
-    "updated": "As of 30 November 2026",
+    "updated": "As of 15 December 2026",
     "s1t": "In short",
     "s1b": "We store no listings, no chats and no check results. For the daily limit we count checks per device, only as an encrypted value and for at most two days. You only need an account for Pro or bought single analyses; then we store your e-mail address, the subscription status, which devices are connected, how many checks and AI analyses were used in the current month and how many single analyses you have left.",
     "s2t": "Controller",
@@ -307,7 +336,9 @@
     "s8t": "Chat check and AI analysis",
     "s8b": "The extension checks selected chat messages locally in your browser; the text is not sent to us. Only when you click “Check link(s) with Google Safe Browsing” are the links it contains sent to us as described under “Link check”. With Pro or a bought single analysis you can additionally start an AI analysis on click. We then send the listing’s title, description and price, or the selected chat text, to Anthropic PBC (Claude API, USA). Before that, names, IBANs, e-mail addresses, phone numbers and postal addresses are removed in the browser and again on our server; the seller name, images and listing address are never sent. We store neither request nor result, only counters as above and your account's monthly counter. Legal basis is Art. 6(1)(b) GDPR; Anthropic processes the data as a processor, transfers to the USA rely on standard contractual clauses.",
     "s9t": "Link check (Google Web Risk)",
-    "s9b": "If a listing contains links, our server checks them on every check against Google’s list of known phishing and malware sites. Links from a chat are only checked when you click “Check link(s) with Google Safe Browsing” in the extension. For each link we pass only scheme, domain and path to Google, without parameters (anything after “?”) or anchors (anything after “#”), and no other details about the listing or about you. The recipient is Google via the Google Cloud Web Risk API (Google Cloud EMEA Ltd., Ireland; processing by Google LLC in the USA is possible, covered by the EU-US Data Privacy Framework or standard contractual clauses). We store neither the links nor the result. Legal basis is Art. 6(1)(b) GDPR (use of the service)."
+    "s9b": "If a listing contains links, our server checks them on every check against Google’s list of known phishing and malware sites. Links from a chat are only checked when you click “Check link(s) with Google Safe Browsing” in the extension. For each link we pass only scheme, domain and path to Google, without parameters (anything after “?”) or anchors (anything after “#”), and no other details about the listing or about you. The recipient is Google via the Google Cloud Web Risk API (Google Cloud EMEA Ltd., Ireland; processing by Google LLC in the USA is possible, covered by the EU-US Data Privacy Framework or standard contractual clauses). We store neither the links nor the result. Legal basis is Art. 6(1)(b) GDPR (use of the service).",
+    "s10t": "Fake-shop warning",
+    "s10b": "The extension regularly downloads our list of known fake shops from our server. The list holds only checksums (SHA-256) of the shop domains and the source of each entry. Whether a shop is on the list is checked only in your browser: nobody learns which pages you visit. When you click the magnifier icon, it checks only the shop in the current tab. The automatic warning while browsing stays off until you turn it on; Chrome then asks for access to your tabs, which you can withdraw there at any time. Only when you click “Check with Google Safe Browsing” is the shop's domain (without path) sent to Google Web Risk, as described in the link check section. The Fakeshop-Finder button opens the consumer centre's page in a new tab and copies the address to your clipboard; whatever you enter there is processed by the consumer centre under its own privacy policy."
   },
   "imprint": {
     "title": "Legal notice",

@@ -3,7 +3,7 @@
     "message": "{{PRODUCT_NAME}} – scam check for classified ads"
   },
   "ext_description": {
-    "message": "Checks listings on Kleinanzeigen, willhaben, markt.de, Vinted and eBay in one click: image search, text match, scam patterns."
+    "message": "Checks listings on Kleinanzeigen, willhaben, markt.de, Vinted and eBay: image search, text match, scam patterns, fake shops."
   },
   "button_check": {
     "message": "Check listing for scams"
@@ -259,5 +259,56 @@
   },
   "provider_price_missing": {
     "message": "The price comparison was not reachable just now."
+  },
+  "shop_popup_title": {
+    "message": "Check shop"
+  },
+  "shop_warning_title": {
+    "message": "Warning: known fake shop"
+  },
+  "shop_listed": {
+    "message": "$1 is on the list of fraudulent online shops by $2."
+  },
+  "shop_listed_on": {
+    "message": "Listed there since $1."
+  },
+  "shop_advice": {
+    "message": "Do not order, do not pay in advance and do not enter any data."
+  },
+  "shop_source_link": {
+    "message": "More at $1"
+  },
+  "shop_not_listed": {
+    "message": "$1 is not on our fake-shop list."
+  },
+  "shop_not_listed_hint": {
+    "message": "The list has $1 shops (as of $2). New fake shops appear every day: not listed does not mean safe."
+  },
+  "shop_no_list": {
+    "message": "The fake-shop list has not loaded yet. Check your connection and open this window again in a moment."
+  },
+  "shop_no_shop": {
+    "message": "Open an online shop, then click the magnifier icon."
+  },
+  "shop_webrisk": {
+    "message": "Check with Google Safe Browsing"
+  },
+  "shop_webrisk_clean": {
+    "message": "Google does not know the site as dangerous. That does not mean it is safe."
+  },
+  "shop_vz": {
+    "message": "Check with the consumer centre's Fakeshop-Finder (address is copied)"
+  },
+  "shop_auto": {
+    "message": "Warn me automatically when I open a listed shop"
+  },
+  "shop_auto_hint": {
+    "message": "Matching happens only in your browser. Chrome asks for access to your tabs for this; visited pages are not sent anywhere."
+  },
+  "shop_notify_title": {
+    "message": "Warning: known fake shop"
+  },
+  "finding_fake_shop_link": {
+    "message": "The listing links to $1. This shop is on the list of fraudulent online shops by $2. Do not order or pay there."
   }
 }

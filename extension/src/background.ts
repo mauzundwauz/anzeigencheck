@@ -2,6 +2,7 @@ import type { AnalyzeRequest, AnalyzeResult } from "../../src/lib/ai/schema";
 import type { AdSnapshot, CheckResult } from "../../src/lib/check/types";
 import type { LinkVerdict } from "../../src/lib/check/webrisk";
 import { connectUrl, creditUrl } from "./connect";
+import { registerShopWarning, shopStatus, type ShopMessage } from "./shops";
 
 /**
  * Service worker: owns the device id and talks to the API, so the content
@@ -106,7 +107,11 @@ async function openSite(target: ConnectMessage["type"]): Promise<void> {
   await chrome.tabs.create({ url });
 }
 
-chrome.runtime.onMessage.addListener((msg: CheckMessage | ConnectMessage | AnalyzeMessage | LinksMessage, _sender, sendResponse) => {
+chrome.runtime.onMessage.addListener((msg: CheckMessage | ConnectMessage | AnalyzeMessage | LinksMessage | ShopMessage, _sender, sendResponse) => {
+  if (msg?.type === "shop") {
+    shopStatus(msg.url).then(sendResponse);
+    return true;
+  }
   if (msg?.type === "links") {
     checkLinks(msg.urls).then(sendResponse);
     return true;
@@ -150,3 +155,5 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
   if (info.menuItemId !== CHAT_MENU_ID || tab?.id === undefined || !info.selectionText) return;
   void chrome.tabs.sendMessage(tab.id, { type: "chat", text: info.selectionText } satisfies ChatMessage);
 });
+
+registerShopWarning();

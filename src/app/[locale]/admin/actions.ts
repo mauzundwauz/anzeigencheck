@@ -3,6 +3,7 @@
 import { getLocale } from "next-intl/server";
 import { redirect } from "@/i18n/navigation";
 import { giftEndOfDay } from "@/lib/admin/admin";
+import { parseDomainList, shopDomain } from "@/lib/shops/domain";
 import { createClient } from "@/lib/supabase/server";
 
 /**
@@ -47,4 +48,41 @@ export async function revokePro(form: FormData) {
   if (!supabase) return done(form, "error");
   const { error } = await supabase.rpc("anzeigencheck_admin_revoke_pro", { p_user_id: userId });
   return done(form, error ? "error" : "revoked");
+}
+
+async function shopsDone(notice: string, extra?: Record<string, string>): Promise<never> {
+  const params = new URLSearchParams({ notice, ...extra });
+  redirect({ href: `/admin/shops?${params.toString()}`, locale: await getLocale() });
+  throw new Error("unreachable");
+}
+
+/** Adds the pasted domains with their source. Invalid lines are reported, valid ones are still added. */
+export async function addShops(form: FormData) {
+  const { domains, invalid } = parseDomainList(String(form.get("domains") ?? ""));
+  const source = String(form.get("source") ?? "").trim();
+  const sourceUrl = String(form.get("sourceUrl") ?? "").trim();
+  const listedOn = String(form.get("listedOn") ?? "").trim();
+  if (domains.length === 0 || domains.length > 5000 || !source || source.length > 100) return shopsDone("shop_invalid");
+  if (sourceUrl && !/^https:\/\/\S{4,490}$/.test(sourceUrl)) return shopsDone("shop_invalid");
+  if (listedOn && !/^\d{4}-\d{2}-\d{2}$/.test(listedOn)) return shopsDone("shop_invalid");
+
+  const supabase = await createClient();
+  if (!supabase) return shopsDone("error");
+  const { data, error } = await supabase.rpc("anzeigencheck_admin_shop_add", {
+    p_domains: domains,
+    p_source: source,
+    p_source_url: sourceUrl || null,
+    p_listed_on: listedOn || null,
+  });
+  if (error) return shopsDone("error");
+  return shopsDone("shop_added", { count: String(data ?? domains.length), skipped: invalid.slice(0, 20).join(" ") });
+}
+
+export async function removeShop(form: FormData) {
+  const domain = shopDomain(String(form.get("domain") ?? ""));
+  if (!domain) return shopsDone("shop_invalid");
+  const supabase = await createClient();
+  if (!supabase) return shopsDone("error");
+  const { error } = await supabase.rpc("anzeigencheck_admin_shop_remove", { p_domain: domain });
+  return shopsDone(error ? "error" : "shop_removed");
 }

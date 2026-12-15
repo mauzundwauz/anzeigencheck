@@ -273,7 +273,36 @@
     "logRevoke": "Geschenk für {target} beendet",
     "logBy": "von {admin}",
     "noEnd": "auf Weiteres",
-    "deleted": "gelöschtes Konto"
+    "deleted": "gelöschtes Konto",
+    "logShopAdd": "{count} Fake-Shop(s) von „{source}“ eingetragen ({domain} …)",
+    "logShopRemove": "Fake-Shop {domain} entfernt",
+    "shops": {
+      "nav": "Fake-Shop-Liste",
+      "title": "Fake-Shop-Liste",
+      "lead": "Die Erweiterung warnt bei diesen Shops und nennt dabei immer die Quelle. Trag nur Domains ein, die eine Quelle öffentlich als Fake-Shop führt und deren Daten wir nutzen dürfen (Kooperation oder Erlaubnis).",
+      "back": "Zur Übersicht",
+      "error": "Die Liste konnte nicht geladen werden. Ist die Migration 0005 ausgeführt?",
+      "add": "Shops eintragen",
+      "addHint": "Eine Domain oder Adresse pro Zeile. www., https:// und Pfade werden entfernt. Ist eine Domain schon eingetragen, werden Quelle und Datum ersetzt.",
+      "domains": "Domains",
+      "source": "Quelle (wird Nutzern angezeigt)",
+      "sourceUrl": "Link zur Quelle (optional)",
+      "listedOn": "Dort gelistet seit (optional)",
+      "submit": "Eintragen",
+      "list": "Eingetragene Shops ({count})",
+      "search": "Suchen",
+      "searchPlaceholder": "Domain oder Quelle",
+      "empty": "Noch keine Shops eingetragen.",
+      "rowDates": "gelistet seit {listed}, eingetragen {added}",
+      "remove": "Entfernen",
+      "skipped": "Nicht erkannt und ausgelassen: {list}",
+      "notice": {
+        "shop_added": "{count} Shop(s) eingetragen. Die Erweiterung lädt die Liste spätestens nach 6 Stunden neu.",
+        "shop_removed": "Der Shop ist entfernt.",
+        "shop_invalid": "Die Eingabe war ungültig. Es braucht mindestens eine Domain und eine Quelle; der Link muss mit https:// beginnen.",
+        "error": "Das hat nicht geklappt. Bitte noch einmal versuchen."
+      }
+    }
   },
   "connect": {
     "title": "Erweiterung mit Konto verbinden",
@@ -289,7 +318,7 @@
   },
   "privacy": {
     "title": "Datenschutzerklärung",
-    "updated": "Stand: 30. November 2026",
+    "updated": "Stand: 15. Dezember 2026",
     "s1t": "Kurz gesagt",
     "s1b": "Wir speichern keine Anzeigen, keine Chats und keine Prüfergebnisse. Für das Tageslimit zählen wir Prüfungen pro Gerät, nur als verschlüsselter Wert und höchstens zwei Tage lang. Ein Konto brauchst du nur für Pro oder gekaufte Einzelanalysen; dann speichern wir deine E-Mail-Adresse, den Abo-Status, welche Geräte verbunden sind, wie viele Prüfungen und KI-Analysen im laufenden Monat verbraucht wurden und wie viele Einzelanalysen du noch hast.",
     "s2t": "Verantwortlicher",
@@ -307,7 +336,9 @@
     "s8t": "Chat-Prüfung und KI-Analyse",
     "s8b": "Markierte Chat-Nachrichten prüft die Erweiterung lokal in deinem Browser; der Text wird nicht an uns gesendet. Nur wenn du auf „Link(s) bei Google Safe Browsing prüfen“ klickst, gehen die darin enthaltenen Links wie unter „Linkprüfung“ beschrieben an uns. Mit Pro oder einer gekauften Einzelanalyse kannst du zusätzlich auf Klick eine KI-Analyse starten. Dann senden wir Titel, Beschreibung und Preis der Anzeige bzw. den markierten Chattext an Anthropic PBC (Claude API, USA). Vorher werden im Browser und noch einmal auf unserem Server Namen, IBAN, E-Mail-Adressen, Telefonnummern und Anschriften entfernt; Verkäufername, Bilder und die Anzeigen-Adresse werden nie gesendet. Wir speichern weder Anfrage noch Ergebnis, nur einen Tageszähler pro Gerät wie oben und den Monatszähler deines Kontos. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO; Anthropic verarbeitet die Daten als Auftragsverarbeiter, die Übermittlung in die USA stützt sich auf Standardvertragsklauseln.",
     "s9t": "Linkprüfung (Google Web Risk)",
-    "s9b": "Enthält eine Anzeige Links, prüft unser Server sie bei jeder Prüfung gegen die Google-Liste bekannter Phishing- und Schadseiten. Links aus einem Chat prüfen wir nur, wenn du in der Erweiterung auf „Link(s) bei Google Safe Browsing prüfen“ klickst. An Google geben wir je Link nur Protokoll, Domain und Pfad weiter, ohne Parameter (alles nach „?“) und ohne Anker (alles nach „#“), und keine weiteren Angaben zur Anzeige oder zu dir. Empfänger ist Google über die Web Risk API der Google Cloud (Google Cloud EMEA Ltd., Irland; eine Verarbeitung durch Google LLC in den USA ist möglich, abgesichert über den EU-US Data Privacy Framework bzw. Standardvertragsklauseln). Wir speichern weder die Links noch das Ergebnis. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Nutzung des Dienstes)."
+    "s9b": "Enthält eine Anzeige Links, prüft unser Server sie bei jeder Prüfung gegen die Google-Liste bekannter Phishing- und Schadseiten. Links aus einem Chat prüfen wir nur, wenn du in der Erweiterung auf „Link(s) bei Google Safe Browsing prüfen“ klickst. An Google geben wir je Link nur Protokoll, Domain und Pfad weiter, ohne Parameter (alles nach „?“) und ohne Anker (alles nach „#“), und keine weiteren Angaben zur Anzeige oder zu dir. Empfänger ist Google über die Web Risk API der Google Cloud (Google Cloud EMEA Ltd., Irland; eine Verarbeitung durch Google LLC in den USA ist möglich, abgesichert über den EU-US Data Privacy Framework bzw. Standardvertragsklauseln). Wir speichern weder die Links noch das Ergebnis. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Nutzung des Dienstes).",
+    "s10t": "Fake-Shop-Warnung",
+    "s10b": "Die Erweiterung lädt regelmäßig unsere Liste bekannter Fake-Shops von unserem Server. Die Liste enthält nur Prüfsummen (SHA-256) der Shop-Domains und die Quelle des Eintrags. Ob ein Shop auf der Liste steht, prüft die Erweiterung ausschließlich in deinem Browser: Welche Seiten du besuchst, erfährt dabei niemand. Klickst du auf das Lupen-Symbol, prüft sie nur den Shop im aktuellen Tab. Die automatische Warnung beim Surfen ist aus, bis du sie einschaltest; Chrome fragt dafür nach dem Zugriff auf deine Tabs, den du dort jederzeit wieder entziehen kannst. Erst wenn du auf „Bei Google Safe Browsing prüfen“ klickst, geht die Domain des Shops (ohne Pfad) an Google Web Risk, wie im Abschnitt Linkprüfung beschrieben. Der Knopf zum Fakeshop-Finder öffnet die Seite der Verbraucherzentrale in einem neuen Tab und kopiert die Adresse in deine Zwischenablage; was du dort eingibst, verarbeitet die Verbraucherzentrale nach ihrer eigenen Datenschutzerklärung."
   },
   "imprint": {
     "title": "Impressum",

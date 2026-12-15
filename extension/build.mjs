@@ -19,6 +19,7 @@ await build({
     content: join(here, "src/content.ts"),
     background: join(here, "src/background.ts"),
     "ebay-desc": join(here, "src/ebay-desc.ts"),
+    popup: join(here, "src/popup.ts"),
   },
   outdir: out,
   bundle: true,
@@ -30,6 +31,7 @@ await build({
 
 const manifest = readFileSync(join(here, "manifest.json"), "utf8").replace("__API_ORIGIN__", new URL(api).origin);
 writeFileSync(join(out, "manifest.json"), manifest);
+cpSync(join(here, "popup.html"), join(out, "popup.html"));
 for (const lang of ["de", "en"]) {
   mkdirSync(join(out, "_locales", lang), { recursive: true });
   const messages = readFileSync(join(here, "_locales", lang, "messages.json"), "utf8").replaceAll("{{PRODUCT_NAME}}", productName);

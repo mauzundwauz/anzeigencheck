@@ -2,15 +2,29 @@
   "manifest_version": 3,
   "name": "__MSG_ext_name__",
   "description": "__MSG_ext_description__",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "default_locale": "de",
   "permissions": [
     "storage",
-    "contextMenus"
+    "contextMenus",
+    "activeTab",
+    "alarms",
+    "notifications"
+  ],
+  "optional_permissions": [
+    "tabs"
   ],
   "host_permissions": [
     "__API_ORIGIN__/*"
   ],
+  "action": {
+    "default_title": "__MSG_shop_popup_title__",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
   "background": {
     "service_worker": "background.js"
   },

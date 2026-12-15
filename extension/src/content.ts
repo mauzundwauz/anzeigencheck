@@ -60,7 +60,8 @@ button.close { background: none; border: 0; font: inherit; font-size: 18px; line
 function findingText(f: Finding): string {
   const p = f.params ?? {};
   const sub = p.count ?? p.days ?? p.host ?? p.median;
-  return t(`finding_${f.code}`, sub === undefined ? undefined : [String(sub)]);
+  if (sub === undefined) return t(`finding_${f.code}`);
+  return t(`finding_${f.code}`, p.source === undefined ? [String(sub)] : [String(sub), String(p.source)]);
 }
 
 function hitList(title: string, hits: SearchHit[]): HTMLElement | null {
