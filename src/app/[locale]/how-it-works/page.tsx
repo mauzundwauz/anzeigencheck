@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { pageAlternates } from "@/lib/seo/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ChevronRight, MousePointer2, Puzzle, Settings } from "lucide-react";
 import { SiteFooter } from "@/components/site/footer";
@@ -10,7 +11,7 @@ import { CheckDot, CheckTiles, CtaBanner, Section } from "@/components/site/sect
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "howPage" });
-  return { title: t("metaTitle"), description: t("lead") };
+  return { title: t("metaTitle"), description: t("lead"), alternates: pageAlternates(locale, "/how-it-works") };
 }
 
 /** Step 1 art: a browser bar with the extension icon being clicked (no link pasting). */

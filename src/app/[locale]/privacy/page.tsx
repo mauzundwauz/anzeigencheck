@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageAlternates } from "@/lib/seo/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SiteFooter } from "@/components/site/footer";
 import { SiteHeader } from "@/components/site/header";
@@ -6,7 +7,7 @@ import { SiteHeader } from "@/components/site/header";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "privacy" });
-  return { title: `${t("title")} · Anzeigenlupe` };
+  return { title: `${t("title")} · Anzeigenlupe`, alternates: pageAlternates(locale, "/privacy") };
 }
 
 export default async function PrivacyPage({ params }: { params: Promise<{ locale: string }> }) {

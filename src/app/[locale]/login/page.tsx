@@ -8,6 +8,9 @@ import { supabasePublicConfig } from "@/lib/supabase/config";
 import { turnstileConfigured, turnstileSiteKey } from "@/lib/turnstile/verify";
 import { LoginForm } from "./login-form";
 
+/** Sign-in pages stay out of the index. */
+export const metadata = { robots: { index: false, follow: true } };
+
 export const dynamic = "force-dynamic";
 
 export default async function LoginPage({

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { pageAlternates } from "@/lib/seo/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SiteFooter } from "@/components/site/footer";
 import { SiteHeader } from "@/components/site/header";
@@ -7,7 +8,7 @@ import { FaqBrowser, type FaqCategory } from "./faq-browser";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "help" });
-  return { title: t("metaTitle"), description: t("lead") };
+  return { title: t("metaTitle"), description: t("lead"), alternates: pageAlternates(locale, "/help") };
 }
 
 type QA = { q: string; a: string };

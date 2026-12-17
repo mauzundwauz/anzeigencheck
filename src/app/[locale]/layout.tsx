@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
+import { SITE_URL } from "@/lib/seo/seo";
 import { THEME_SCRIPT } from "@/components/site/theme-toggle";
 import "../globals.css";
 
@@ -16,8 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return {
     title: t("title"),
     description: t("description"),
-    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://anzeigenlupe.de"),
-    alternates: { languages: { de: "/de", en: "/en" } },
+    metadataBase: new URL(SITE_URL),
   };
 }
 

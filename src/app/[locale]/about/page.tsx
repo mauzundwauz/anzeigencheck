@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { pageAlternates } from "@/lib/seo/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Crosshair, Handshake, Heart, Leaf, UsersRound } from "lucide-react";
 import { SiteFooter } from "@/components/site/footer";
@@ -8,7 +9,7 @@ import { Swoosh } from "@/components/site/illustrations";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "about" });
-  return { title: t("metaTitle"), description: t("lead") };
+  return { title: t("metaTitle"), description: t("lead"), alternates: pageAlternates(locale, "/about") };
 }
 
 export default async function AboutPage({ params }: { params: Promise<{ locale: string }> }) {
