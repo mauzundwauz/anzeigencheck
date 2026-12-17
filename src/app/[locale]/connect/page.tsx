@@ -5,6 +5,9 @@ import { LogoMark } from "@/components/site/logo";
 import { getCurrentUser } from "@/lib/auth/session";
 import { ConnectFlow } from "./connect-flow";
 
+/** Sign-in pages stay out of the index. */
+export const metadata = { robots: { index: false, follow: true } };
+
 export const dynamic = "force-dynamic";
 
 export default async function ConnectPage({ params }: { params: Promise<{ locale: string }> }) {

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { pageAlternates } from "@/lib/seo/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ArrowRight, Check, ChevronRight, House, Lightbulb, Lock, ShieldCheck, Zap } from "lucide-react";
 import { Link } from "@/i18n/navigation";
@@ -12,7 +13,7 @@ import { TextCheck } from "./text-check";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "checkPage" });
-  return { title: t("metaTitle"), description: t("lead") };
+  return { title: t("metaTitle"), description: t("lead"), alternates: pageAlternates(locale, "/check") };
 }
 
 export default async function CheckPage({ params }: { params: Promise<{ locale: string }> }) {

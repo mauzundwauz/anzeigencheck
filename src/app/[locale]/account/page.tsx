@@ -11,6 +11,9 @@ import { signOut } from "./actions";
 import { CleanBillingParam } from "./clean-url";
 import { DeviceList } from "./device-list";
 
+/** Sign-in pages stay out of the index. */
+export const metadata = { robots: { index: false, follow: true } };
+
 export const dynamic = "force-dynamic";
 
 export default async function AccountPage({

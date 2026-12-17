@@ -10,6 +10,12 @@ import { InstallButton } from "@/components/site/install-button";
 import { PlatformLogos } from "@/components/site/platform-logos";
 import { CheckDot, Section } from "@/components/site/sections";
 import { Swoosh } from "@/components/site/illustrations";
+import { pageAlternates } from "@/lib/seo/seo";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  return { alternates: pageAlternates(locale, "") };
+}
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageAlternates } from "@/lib/seo/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { LegalSections, type LegalSection } from "@/components/legal/legal-sections";
 import { SiteFooter } from "@/components/site/footer";
@@ -7,7 +8,7 @@ import { SiteHeader } from "@/components/site/header";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "legal" });
-  return { title: `${t("terms.title")} · Anzeigenlupe` };
+  return { title: `${t("terms.title")} · Anzeigenlupe`, alternates: pageAlternates(locale, "/terms") };
 }
 
 export default async function TermsPage({ params }: { params: Promise<{ locale: string }> }) {

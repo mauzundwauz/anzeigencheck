@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageAlternates } from "@/lib/seo/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { LegalSections, type LegalSection } from "@/components/legal/legal-sections";
 import { SiteFooter } from "@/components/site/footer";
@@ -8,7 +9,7 @@ import { Link } from "@/i18n/navigation";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "legal" });
-  return { title: `${t("withdrawal.title")} · Anzeigenlupe` };
+  return { title: `${t("withdrawal.title")} · Anzeigenlupe`, alternates: pageAlternates(locale, "/withdrawal") };
 }
 
 export default async function WithdrawalNoticePage({ params }: { params: Promise<{ locale: string }> }) {
